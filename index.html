@@ -1362,6 +1362,12 @@ a { color: var(--periwinkle-dark); }
       tick();
     }
 
+        vg.addEventListener('play', () => { cancelAnimationFrame(rafId); rafId = requestAnimationFrame(tick); });
+    va.addEventListener('play', () => { cancelAnimationFrame(rafId); rafId = requestAnimationFrame(tick); });
+    vg.addEventListener('timeupdate', tick);
+    va.addEventListener('timeupdate', tick);
+    vg.addEventListener('loadedmetadata', () => { vg.playbackRate = curSpeed; tick(); });
+    va.addEventListener('loadedmetadata', () => { va.playbackRate = curSpeed; tick(); });
     loadDemo('m8', null);
   </script>
 
