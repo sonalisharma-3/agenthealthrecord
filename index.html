@@ -258,6 +258,19 @@ a { color: var(--periwinkle-dark); }
     </div>
   </section>
 
+  
+  <section class="intro-above-vid" style="max-width: 1140px; margin: 12px auto 18px; padding: 0 32px; font-size: 1.02rem; color: var(--text);">
+    <p>
+      Clinical software has historically been designed around documentation, billing capture, and regulatory compliance, often at the expense of healthcare system workflows and user experience <a href="#ref-1">[1]</a>. Today, computer-use agents are being deployed directly into these environments, operating across electronic health records (EHRs), medical imaging and pathology viewers, pharmacy and laboratory systems, insurance payer portals, and patient-facing applications <a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a>. Although frontier models achieve high accuracy on static medical licensing exams and isolated clinical vignettes, recent clinical agent benchmarks consistently report variable, underwhelming performance on real hospital workflows. As agents attempt to complete tasks across live clinical applications, they inherit design decisions that have long frustrated clinicians and patients, contributing to poor usability, medical errors, fragmented care, and administrative burden <a href="#ref-4">[4]</a>. Usability flaws in data entry, alerting, and cross-system interoperability have been directly linked to hundreds of patient harm events during order placement and medication administration, as well as malpractice claims involving diagnostic, medication, and treatment errors <a href="#ref-5">[5]</a> <a href="#ref-6">[6]</a>.
+    </p>
+    <p>
+      This raises the question: why restrict software agents to graphical user interfaces engineered for human eyes, human working memory, and manual mouse-and-keyboard clicks? Especially when the agent's capability is so dependent on the harness, which in this case becomes the EHR and its surrounding clinical applications.
+    </p>
+    <p style="margin-bottom: 0;">
+      Here, we introduce two open-source clinical platforms—the <strong>GUI Health Record (GHR)</strong> and the <strong>Agent Health Record (AHR)</strong>—alongside a <em>glass-box discovery loop</em> through which agents autonomously construct AHR over existing clinical APIs while leaving every screen in GHR completely unchanged so that clinicians never need to learn a new interface.
+    </p>
+  </section>
+
   <!-- Synchronized Side-by-Side Race Player + Rolling Terminal Traces -->
   <section class="video-section">
         <div class="video-banner">
@@ -359,43 +372,10 @@ a { color: var(--periwinkle-dark); }
   </section>
 
   
-  <section class="apple-strip">
-    <a href="gui.html" class="apple-card c-blush">
-      <div class="ac-kicker">Baseline Environment</div>
-      <div class="ac-title">GUI Health Record</div>
-      <p class="ac-desc">13 standards-compliant hospital apps built on FHIR, HL7, DICOM &amp; IHE.</p>
-    </a>
-    <a href="agent-ehr.html" class="apple-card c-blue">
-      <div class="ac-kicker">98 MCP Tools</div>
-      <div class="ac-title">Agent Health Record</div>
-      <p class="ac-desc">Explore the interactive Periodic Table of agent-discovered clinical tools.</p>
-    </a>
-    <a href="tasks.html" class="apple-card c-lav">
-      <div class="ac-kicker">150 Held-Out Tasks</div>
-      <div class="ac-title">Benchmark Tasks</div>
-      <p class="ac-desc">Browse Administrative, Clinical Reasoning &amp; Multi-Step workflows.</p>
-    </a>
-  </section>
+  
 
   <main class="container">
-    <!-- Intro (No "Abstract & Motivation" heading) -->
-    <section class="dashed-card">
-      <p>
-        Clinical software has historically been designed around documentation, billing capture, and regulatory compliance, often at the expense of healthcare system workflows and user experience <a href="#ref-1">[1]</a>. Today, computer-use agents are being deployed directly into these environments, operating across electronic health records (EHRs), medical imaging and pathology viewers, pharmacy and laboratory systems, insurance payer portals, and patient-facing applications <a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a>. Although frontier models achieve high accuracy on static medical licensing exams and isolated clinical vignettes, recent clinical agent benchmarks consistently report variable, underwhelming performance on real hospital workflows. As agents attempt to complete tasks across live clinical applications, they inherit design decisions that have long frustrated clinicians and patients, contributing to poor usability, medical errors, fragmented care, and administrative burden <a href="#ref-4">[4]</a>. Usability flaws in data entry, alerting, and cross-system interoperability have been directly linked to hundreds of patient harm events during order placement and medication administration, as well as malpractice claims involving diagnostic, medication, and treatment errors <a href="#ref-5">[5]</a> <a href="#ref-6">[6]</a>.
-      </p>
-      <p>
-        This raises the question: why restrict software agents to graphical user interfaces engineered for human eyes, human working memory, and manual mouse-and-keyboard clicks? Especially when the agent's capability is so dependent on the harness, which in this case becomes the EHR and its surrounding clinical applications.
-      </p>
-      <p>
-        Here, we introduce two open-source clinical platforms—the <strong>GUI Health Record (GHR)</strong> and the <strong>Agent Health Record (AHR)</strong>—alongside a <em>glass-box discovery loop</em> through which agents autonomously construct AHR over existing clinical APIs while leaving every screen in GHR completely unchanged so that clinicians never need to learn a new interface. We summarize our main contributions below:
-      </p>
-      <ul class="contrib-list">
-        <li><strong>GUI Health Record (GHR):</strong> We build Healthcare InSilico, a stateful, deployable clinical simulator comprising ten interconnected hospital applications built on FHIR, HL7, DICOM, and IHE interoperability standards <a href="#ref-7">[7]</a>, and validate its realism and authentic EHR frictions with ten practicing clinicians.</li>
-        <li><strong>Glass-Box Discovery &amp; Agent Health Record (AHR):</strong> Using 20 practice tasks, four frontier models independently operate GHR in a live browser while inspecting its read-only source code—diagnosing 189 usability frictions and synthesizing <strong>98 reusable Model Context Protocol (MCP) tools</strong> <a href="#ref-8">[8]</a> without modifying any GHR source files. Agents retain full browser access when needed, route all clinical writes through the same audited hospital APIs used by the human UI, and explicitly report missing fields as <code>"not documented"</code> rather than silently assuming normal or negative values.</li>
-        <li><strong>Held-Out Evaluation Across 9 Models:</strong> Across 150 held-out clinical tasks, AHR improves completion scores by <strong>+14.5 to +47.4 percentage points</strong>, accelerates completion by <strong>1.2&times; to 12.6&times;</strong>, and lowers API costs by up to <strong>14.9&times;</strong>—allowing compact models on AHR to outperform frontier models restricted to GHR.</li>
-        <li><strong>Cross-Model Tool Adoption &amp; Externalized Recursive Self-Improvement:</strong> Designer models call tools authored by <em>other</em> models 67%–69% of the time (especially Gemini 4 Neon's tools), and five unseen models that never participated in tool design inherit the gains zero-shot.</li>
-      </ul>
-    </section>
+    
 
     <!-- Building and validating GHR -->
     <section class="dashed-card">
@@ -409,19 +389,64 @@ a { color: var(--periwinkle-dark); }
       <p>
         To verify that GHR faithfully reflected real-world clinical software, ten practicing clinicians who routinely use commercial EHR and PACS systems (two radiologists, two pathologists, two internists, and one each from pediatrics, intensive care, family medicine, and oncology) completed representative clinical workflows in GHR and rated five dimensions on a 5-point Likert scale (1 = strongly disagree; 5 = strongly agree). All ten clinicians assigned a 4 or 5 across every dimension, with maximum ratings (5.0 &plusmn; 0.0) for interface and patient data, and 4.8 &plusmn; 0.4 for usability problems. After clinician validation, GHR was left unchanged for all subsequent experiments.
       </p>
-      <div class="table-scroll">
-        <table class="data-table">
-          <thead>
-            <tr><th>Aspect</th><th>Clinician Evaluation Statement</th><th>Mean &plusmn; SD</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>Interface</strong></td><td>“The screens and layout resemble the systems I use”</td><td class="gain">5.0 &plusmn; 0.0</td></tr>
-            <tr><td><strong>Features</strong></td><td>“The features I needed were available and behaved as they would in real systems”</td><td class="gain">4.7 &plusmn; 0.5</td></tr>
-            <tr><td><strong>Workflows</strong></td><td>“Completing the task required steps similar to those in real practice”</td><td class="gain">4.3 &plusmn; 0.5</td></tr>
-            <tr><td><strong>Patient data</strong></td><td>“The patient records and images were stored and resembled how they would in real systems”</td><td class="gain">5.0 &plusmn; 0.0</td></tr>
-            <tr><td><strong>Usability problems</strong></td><td>“The usability problems I met are ones I meet in real systems”</td><td class="gain">4.8 &plusmn; 0.4</td></tr>
-          </tbody>
-        </table>
+      <div style="margin-top: 22px; background: #fafbff; border: 1px solid #e6ebf5; border-radius: 16px; padding: 22px 24px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+          <div style="font-weight:800; font-size:1.02rem; color:var(--ink);">Clinician ratings of GUI Health Record realism (n = 10)</div>
+          <div style="display:flex; gap:14px; font-size:0.82rem; font-weight:700; color:var(--muted);">
+            <span><span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#2563eb;margin-right:6px;vertical-align:-1px;"></span>Score 5 (Strongly agree)</span>
+            <span><span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:#ef4444;margin-right:6px;vertical-align:-1px;"></span>Score 4 (Agree)</span>
+          </div>
+        </div>
+        <div style="display:grid; gap:14px;">
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:0.88rem; margin-bottom:5px;">
+              <span><strong>Interface</strong> — “The screens and layout resemble the systems I use”</span>
+              <strong style="color:#2563eb;">5.0 &plusmn; 0.0</strong>
+            </div>
+            <div style="height:24px; background:#eef1f6; border-radius:8px; overflow:hidden; display:flex;">
+              <div style="width:100%; background:#2563eb; color:#fff; font-size:0.75rem; font-weight:700; display:flex; align-items:center; justify-content:center;">10 / 10 (100%)</div>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:0.88rem; margin-bottom:5px;">
+              <span><strong>Patient data</strong> — “The patient records and images were stored and resembled how they would in real systems”</span>
+              <strong style="color:#2563eb;">5.0 &plusmn; 0.0</strong>
+            </div>
+            <div style="height:24px; background:#eef1f6; border-radius:8px; overflow:hidden; display:flex;">
+              <div style="width:100%; background:#2563eb; color:#fff; font-size:0.75rem; font-weight:700; display:flex; align-items:center; justify-content:center;">10 / 10 (100%)</div>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:0.88rem; margin-bottom:5px;">
+              <span><strong>Usability problems</strong> — “The usability problems I met are ones I meet in real systems”</span>
+              <strong style="color:#2563eb;">4.8 &plusmn; 0.4</strong>
+            </div>
+            <div style="height:24px; background:#eef1f6; border-radius:8px; overflow:hidden; display:flex;">
+              <div style="width:80%; background:#2563eb; color:#fff; font-size:0.75rem; font-weight:700; display:flex; align-items:center; justify-content:center;">8 / 10 (80%)</div>
+              <div style="width:20%; background:#ef4444; color:#fff; font-size:0.75rem; font-weight:700; display:flex; align-items:center; justify-content:center;">2 / 10</div>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:0.88rem; margin-bottom:5px;">
+              <span><strong>Features</strong> — “The features I needed were available and behaved as they would in real systems”</span>
+              <strong style="color:#2563eb;">4.7 &plusmn; 0.5</strong>
+            </div>
+            <div style="height:24px; background:#eef1f6; border-radius:8px; overflow:hidden; display:flex;">
+              <div style="width:70%; background:#2563eb; color:#fff; font-size:0.75rem; font-weight:700; display:flex; align-items:center; justify-content:center;">7 / 10 (70%)</div>
+              <div style="width:30%; background:#ef4444; color:#fff; font-size:0.75rem; font-weight:700; display:flex; align-items:center; justify-content:center;">3 / 10 (30%)</div>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:0.88rem; margin-bottom:5px;">
+              <span><strong>Workflows</strong> — “Completing the task required steps similar to those in real practice”</span>
+              <strong style="color:#2563eb;">4.3 &plusmn; 0.5</strong>
+            </div>
+            <div style="height:24px; background:#eef1f6; border-radius:8px; overflow:hidden; display:flex;">
+              <div style="width:30%; background:#2563eb; color:#fff; font-size:0.75rem; font-weight:700; display:flex; align-items:center; justify-content:center;">3 / 10</div>
+              <div style="width:70%; background:#ef4444; color:#fff; font-size:0.75rem; font-weight:700; display:flex; align-items:center; justify-content:center;">7 / 10 (70%)</div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
