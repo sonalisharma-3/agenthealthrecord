@@ -106,8 +106,9 @@
       <input class="t-search" id="t-search" type="text" placeholder="Search clinical tasks..." oninput="resetAndRender()" />
     </div>
     <div class="card-grid" id="card-grid"></div>
-    <div class="view-more-wrap" id="vm-wrap">
+    <div class="view-more-wrap" style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
       <button class="view-more-btn" id="vm-btn" onclick="showMore()">View more &#9662;</button>
+      <a class="view-more-btn" href="heldout_tasks_v3_150_catalog.json" download style="text-decoration:none;">Download Catalog JSON &darr;</a>
     </div>
   </main>
 
@@ -132,7 +133,7 @@
       const slice = filtered.slice(0, visibleCount);
       document.getElementById('card-grid').innerHTML = slice.map(t => `
         <div class="t-card">
-          <img class="t-thumb" src="${t.img}" alt="${t.domain}" />
+          
           <div class="t-body">
             <div class="t-kicker">${t.domain} &middot; ${t.id}</div>
             <h3 class="t-title">${t.title}</h3>
