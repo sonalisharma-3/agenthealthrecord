@@ -86,48 +86,104 @@ a { color: var(--periwinkle-dark); }
   font-size: 0.76rem; font-weight: 700; background: var(--periwinkle-soft); color: var(--periwinkle-dark);
 }
 
-    .video-section {
-      max-width: 1220px; margin: 38px auto 16px; padding: 0 24px;
-    }
+    .video-section { max-width: 1240px; margin: 36px auto 18px; padding: 0 24px; }
     .video-banner {
-      background: linear-gradient(180deg, #f8f7ff 0%, #ffffff 100%);
-      border: 1.5px dashed #c7cdf6; border-radius: 24px; padding: 26px 26px 24px;
+      background: #ffffff; border: 1.5px dashed #c7cdf6; border-radius: 24px;
+      padding: 24px 26px 26px; box-shadow: 0 12px 36px rgba(79,70,229,0.06);
     }
-    .video-tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+    .video-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+    @media (max-width: 780px) { .video-tabs { grid-template-columns: 1fr; } }
     .vtab {
-      padding: 9px 18px; border-radius: 999px; border: 1px solid #d5daf5;
-      background: #fff; font-weight: 600; font-size: 0.9rem; cursor: pointer; color: var(--ink);
+      padding: 11px 16px; border-radius: 12px; border: 1px solid #dfe3f5;
+      background: #fafaff; font-weight: 700; font-size: 0.88rem; cursor: pointer; color: var(--ink);
+      transition: all 0.15s ease;
     }
-    .vtab.active { background: var(--periwinkle); color: #fff; border-color: var(--periwinkle); box-shadow: 0 4px 12px rgba(99,102,241,0.22); }
-    .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .vtab:hover { border-color: var(--purple-light); }
+    .vtab.active { background: var(--ink); color: #fff; border-color: var(--ink); box-shadow: 0 4px 12px rgba(30,34,56,0.18); }
+    .task-meta-bar {
+      background: #fafaff; border: 1px solid #e6e8f6; border-radius: 14px;
+      padding: 14px 18px; margin-bottom: 18px; font-size: 0.92rem;
+    }
+    .task-meta-bar .tm-task { font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+    .task-meta-bar .tm-model { font-size: 0.84rem; color: var(--muted); }
+    .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
     @media (max-width: 880px) { .video-grid { grid-template-columns: 1fr; } }
-    .video-box {
-      background: #fff; border: 1px solid #e2e5f5; border-radius: 16px; padding: 14px;
-      box-shadow: 0 6px 20px rgba(30,34,56,0.05);
+    .race-col { display: flex; flex-direction: column; gap: 12px; }
+    .race-header { display: flex; justify-content: space-between; align-items: flex-end; }
+    .race-label { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .race-clock { font-size: 1.85rem; font-weight: 850; font-variant-numeric: tabular-nums; line-height: 1.1; color: var(--ink); }
+    .race-clock.ahr { color: var(--periwinkle-dark); }
+    .race-status { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .race-status.done { color: #059669; }
+    .vid-frame {
+      position: relative; border-radius: 14px; overflow: hidden;
+      border: 1px solid #dfe3f5; background: #0f172a;
     }
-    .video-head {
-      display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
-      font-weight: 750; font-size: 0.98rem; color: var(--ink);
+    .vid-frame video { width: 100%; display: block; min-height: 270px; object-fit: contain; }
+    .done-pill {
+      position: absolute; top: 12px; right: 12px; background: #059669; color: #fff;
+      padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      opacity: 0; transform: translateY(-4px); transition: all 0.25s ease; pointer-events: none;
     }
-    .badge-ghr { background: #eef0f6; color: #475467; padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-    .badge-ahr { background: #e8e9ff; color: var(--periwinkle-dark); padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
-    .video-box video { width: 100%; border-radius: 10px; background: #0f172a; display: block; min-height: 280px; }
-    .trace-box {
-      margin-top: 12px; background: #fafaff; border: 1px solid #e6e8f6; border-radius: 10px;
-      padding: 12px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem;
-      color: #334155; line-height: 1.5;
+    .done-pill.show { opacity: 1; transform: translateY(0); }
+    .callout-box {
+      border-radius: 12px; padding: 12px 14px; font-size: 0.84rem; line-height: 1.45;
+      min-height: 68px; transition: all 0.2s ease;
     }
-    .trace-title {
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
-      font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
-      color: var(--periwinkle-dark); margin-bottom: 6px;
+    .callout-ghr { background: #fffbeb; border: 1px solid #fde68a; color: #78350f; }
+    .callout-ahr { background: #f3f1ff; border: 1px solid #c7d2fe; color: #312e81; }
+    .callout-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 3px; }
+    .term-window {
+      background: #0f172a; color: #e2e8f0; border-radius: 14px; overflow: hidden;
+      border: 1px solid #1e293b; box-shadow: 0 8px 24px rgba(15,23,42,0.16);
     }
-    .video-controls { text-align: center; margin-top: 18px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .term-bar {
+      background: #162033; padding: 9px 14px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid #1e293b; font-size: 0.76rem; font-weight: 700; color: #94a3b8;
+    }
+    .term-dots { display: flex; gap: 6px; align-items: center; }
+    .tdot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .tdot.r { background: #ef4444; } .tdot.y { background: #f59e0b; } .tdot.g { background: #10b981; }
+    .term-body {
+      height: 190px; overflow-y: auto; padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 0.77rem; line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    .t-row {
+      display: flex; gap: 10px; padding: 4px 6px; border-radius: 6px;
+      opacity: 0.28; transition: opacity 0.25s ease, background 0.25s ease;
+    }
+    .t-row.seen { opacity: 0.82; }
+    .t-row.current { opacity: 1; background: rgba(99,102,241,0.18); }
+    .t-ts { color: #64748b; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .t-tag { font-weight: 800; flex-shrink: 0; width: 78px; }
+    .tag-OBSERVE { color: #60a5fa; }
+    .tag-ACTION { color: #a5b4fc; }
+    .tag-FRICTION { color: #fbbf24; }
+    .tag-TOOL { color: #38bdf8; }
+    .tag-RESULT { color: #34d399; }
+    .tag-COMPLETE { color: #4ade80; }
+    .t-msg { color: #e2e8f0; word-break: break-word; }
+    .t-code { background: rgba(99,102,241,0.22); color: #c7d2fe; padding: 1px 6px; border-radius: 4px; }
+    .timeline-bar {
+      margin-top: 20px; padding-top: 16px; border-top: 1px solid #eceef8;
+    }
+    .tl-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .tl-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .vbtn {
-      padding: 8px 18px; border-radius: 999px; border: 1px solid #d5daf5;
-      background: #fff; font-weight: 600; font-size: 0.88rem; cursor: pointer; color: var(--ink);
+      padding: 7px 16px; border-radius: 999px; border: 1px solid #d5daf5;
+      background: #fff; font-weight: 700; font-size: 0.84rem; cursor: pointer; color: var(--ink);
     }
-    .vbtn:hover { background: var(--lavender-bg); }
+    .vbtn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .vbtn.spd.active { background: var(--periwinkle); color: #fff; border-color: var(--periwinkle); }
+    .tl-scrubber { width: 100%; accent-color: var(--periwinkle); cursor: pointer; }
+    .tl-summary {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid #f0f2f8;
+    }
+    .tls-lbl { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .tls-val { font-size: 1.2rem; font-weight: 800; color: var(--ink); }
+    .tls-val.spd { color: var(--periwinkle-dark); }
     .contrib-list { padding-left: 20px; margin: 14px 0 0; }
     .contrib-list li { margin-bottom: 10px; }
     .data-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.87rem; }
@@ -182,42 +238,91 @@ a { color: var(--periwinkle-dark); }
     </div>
   </section>
 
-  <!-- Prominent Side-by-Side Videos + Execution Traces -->
+  <!-- Synchronized Side-by-Side Race Player + Rolling Terminal Traces -->
   <section class="video-section">
     <div class="video-banner">
       <div class="video-tabs">
-        <button class="vtab active" onclick="loadDemo('m8', this)">Prior Authorization (M8)</button>
-        <button class="vtab" onclick="loadDemo('m5', this)">Dual-Coverage Cost Estimate (M5)</button>
-        <button class="vtab" onclick="loadDemo('c5', this)">Whole-Slide Pathology (C5)</button>
+        <button class="vtab active" onclick="loadDemo('m8', this)">EHR &amp; Prior Authorization &middot; 3.5&times; faster</button>
+        <button class="vtab" onclick="loadDemo('m5', this)">Dual-Coverage Cost Estimate &middot; 2.8&times; faster</button>
+        <button class="vtab" onclick="loadDemo('c5', this)">Whole-Slide Pathology Biopsy &middot; 2.1&times; faster</button>
       </div>
+
+      <div class="task-meta-bar">
+        <div class="tm-task" id="tm-task"></div>
+        <div class="tm-model" id="tm-model"></div>
+      </div>
+
       <div class="video-grid">
-        <div class="video-box">
-          <div class="video-head">
-            <span>GUI Health Record (GHR)</span>
-            <span class="badge-ghr">Human Browser GUI</span>
+        <!-- Left: GUI Health Record -->
+        <div class="race-col">
+          <div class="race-header">
+            <div>
+              <div class="race-label">GUI Health Record (GHR)</div>
+              <div class="race-clock" id="clk-ghr">00:00</div>
+            </div>
+            <div class="race-status" id="st-ghr">Running in browser...</div>
           </div>
-          <video id="vid-ghr" src="videos/m8_base.mp4" controls muted playsinline preload="auto"></video>
-          <div class="trace-box">
-            <div class="trace-title">Execution Trace — GUI Health Record</div>
-            <div id="trace-ghr"></div>
+          <div class="vid-frame">
+            <video id="vid-ghr" src="videos/m8_base.mp4" muted playsinline preload="auto"></video>
+            <div class="done-pill" id="done-ghr">&#10003; Task completed</div>
+          </div>
+          <div class="callout-box callout-ghr">
+            <div class="callout-kicker" id="cg-kicker">GUI FRICTION</div>
+            <div id="cg-text"></div>
+          </div>
+          <div class="term-window">
+            <div class="term-bar">
+              <div class="term-dots"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>&nbsp; Agent execution trace</div>
+              <span>GUI HEALTH RECORD</span>
+            </div>
+            <div class="term-body" id="term-ghr"></div>
           </div>
         </div>
-        <div class="video-box">
-          <div class="video-head">
-            <span>Agent Health Record (AHR)</span>
-            <span class="badge-ahr">Dual-Interface MCP</span>
+
+        <!-- Right: Agent Health Record -->
+        <div class="race-col">
+          <div class="race-header">
+            <div>
+              <div class="race-label">Agent Health Record (AHR)</div>
+              <div class="race-clock ahr" id="clk-ahr">00:00</div>
+            </div>
+            <div class="race-status" id="st-ahr">Running with MCP tools...</div>
           </div>
-          <video id="vid-ahr" src="videos/m8_native.mp4" controls muted playsinline preload="auto"></video>
-          <div class="trace-box">
-            <div class="trace-title">Execution Trace — Agent Health Record</div>
-            <div id="trace-ahr"></div>
+          <div class="vid-frame">
+            <video id="vid-ahr" src="videos/m8_native.mp4" muted playsinline preload="auto"></video>
+            <div class="done-pill" id="done-ahr">&#10003; Task completed</div>
+          </div>
+          <div class="callout-box callout-ahr">
+            <div class="callout-kicker" id="ca-kicker">MCP TOOL INVOCATION</div>
+            <div id="ca-text"></div>
+          </div>
+          <div class="term-window">
+            <div class="term-bar">
+              <div class="term-dots"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>&nbsp; Agent execution trace</div>
+              <span>AGENT HEALTH RECORD</span>
+            </div>
+            <div class="term-body" id="term-ahr"></div>
           </div>
         </div>
       </div>
-      <div class="video-controls">
-        <button class="vbtn" onclick="syncPlay()">&#9654; Play Both</button>
-        <button class="vbtn" onclick="syncPause()">&#10074;&#10074; Pause</button>
-        <button class="vbtn" onclick="syncRestart()">&#8634; Restart Both</button>
+
+      <div class="timeline-bar">
+        <div class="tl-controls">
+          <div class="tl-left">
+            <button class="vbtn primary" id="btn-play" onclick="togglePlay()">&#9654; Play</button>
+            <button class="vbtn" onclick="syncRestart()">&#8634; Restart</button>
+            <button class="vbtn spd active" onclick="setSpeed(1, this)">1&times;</button>
+            <button class="vbtn spd" onclick="setSpeed(2, this)">2&times;</button>
+            <button class="vbtn spd" onclick="setSpeed(4, this)">4&times;</button>
+          </div>
+          <div style="font-size:0.84rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;" id="tl-time">00:00 / 00:00</div>
+        </div>
+        <input type="range" class="tl-scrubber" id="scrubber" min="0" max="100" value="0" step="0.1" oninput="seekAll(this.value)" />
+        <div class="tl-summary">
+          <div><div class="tls-lbl">GUI Health Record</div><div class="tls-val" id="sum-ghr">179s</div></div>
+          <div><div class="tls-lbl">Agent Health Record</div><div class="tls-val" id="sum-ahr">51s</div></div>
+          <div><div class="tls-lbl">Speedup</div><div class="tls-val spd" id="sum-spd">3.5&times;</div></div>
+        </div>
       </div>
     </div>
   </section>
@@ -438,36 +543,195 @@ a { color: var(--periwinkle-dark); }
   </main>
 
   <script>
-    const TRACES = {
+    const DEMOS = {
       m8: {
-        ghr: "Step 1–14: Open EHR &rarr; Search MRN &rarr; Scroll paginated Labs tab<br>Step 15–31: Switch to Payer Portal &rarr; Read MRI prior-auth criteria<br>Step 32–48: Open PA form &rarr; Form only accepts signed notes (no FHIR lab attachment)<br><strong>Result:</strong> Slow multi-tab navigation &amp; incomplete lab evidence.",
-        ahr: "Call 1: <code>insurance_evaluate_policy(mrn, cpt)</code> &rarr; Checks criteria live<br>Call 2: <code>insurance_submit_prior_auth(mrn, lab_ids)</code> &rarr; Attaches FHIR Observations + places missing LOINC orders<br><strong>Result:</strong> Audited PA submitted in seconds with full provenance."
+        task: "Task: Evaluate lumbar spine MRI prior-authorization criteria across EHR encounters, prior imaging, and plan policy",
+        model: "Model: GPT-6 Luna",
+        ghrSec: 179, ahrSec: 51, speedup: "3.5×",
+        cgKicker: "GUI FRICTION · Observed at 01:14",
+        cgText: "Verifying MRI prior-auth criteria requires manually cross-checking EHR Encounters, PACS worklists, and Business Office coverage screens—and the GUI form cannot attach structured FHIR lab observations.",
+        caKicker: "FIRST INVOCATION · insurance_policy_check & imaging_timeline",
+        caText: "Bottleneck addressed: Evaluates live policy criteria and returns complete chronological imaging history across EHR and PACS without switching applications.",
+        ghrTrace: [
+          { f: 0.02, ts: "00:02", tag: "OBSERVE", msg: "Open EHR patient chart for Patient N931671" },
+          { f: 0.14, ts: "00:18", tag: "ACTION",  msg: "Click Encounters and Notes tabs to inspect back-pain history" },
+          { f: 0.30, ts: "00:42", tag: "ACTION",  msg: "Open Image Archive and Orders worklist to check prior spine imaging" },
+          { f: 0.48, ts: "01:14", tag: "FRICTION",msg: "Clinical notes, PACS studies, and plan rules split across separate apps" },
+          { f: 0.68, ts: "01:48", tag: "ACTION",  msg: "Switch to PACS worklist to confirm absence of recent lumbar MRI" },
+          { f: 0.86, ts: "02:22", tag: "ACTION",  msg: "Open Patient Portal and EHR Messages modal to document status" },
+          { f: 0.97, ts: "02:59", tag: "COMPLETE",msg: "Task completed in 179s via browser GUI" }
+        ],
+        ahrTrace: [
+          { f: 0.12, ts: "00:19", tag: "TOOL",    msg: '<span class="t-code">insurance_policy_check(patient="N931671", codes=["72148"])</span>' },
+          { f: 0.24, ts: "00:20", tag: "TOOL",    msg: '<span class="t-code">crossapp_diagnoses(mrns=["N931671"])</span>' },
+          { f: 0.36, ts: "00:21", tag: "TOOL",    msg: '<span class="t-code">imaging_timeline(mrn="N931671")</span>' },
+          { f: 0.56, ts: "00:28", tag: "RESULT",  msg: "Policy criteria, conservative-therapy notes, and imaging history verified" },
+          { f: 0.78, ts: "00:38", tag: "OBSERVE", msg: "Confirm encounter and imaging review tabs in EHR chart" },
+          { f: 0.95, ts: "00:51", tag: "COMPLETE",msg: "Task completed in 51s (3.5× faster)" }
+        ]
       },
       m5: {
-        ghr: "Step 1–18: Open EHR Coverage tab &rarr; Switch to Payer Portal for primary &amp; secondary plans<br>Step 19–42: Manually read YTD deductible, coinsurance &amp; Medicaid balance-billing rules<br>Step 43–59: Draft patient portal message by hand<br><strong>Result:</strong> High risk of COB arithmetic errors across dual plans.",
-        ahr: "Call 1: <code>insurance_good_faith_estimate(mrn, service)</code> &rarr; Runs live X12 270/271 COB math + MSP/Medicaid write-offs<br>Call 2: <code>insurance_patient_message(mrn, draft)</code> &rarr; Sends audited portal message<br><strong>Result:</strong> Exact dollar breakdown + plain-language patient note."
+        task: "Task: Calculate dual-coverage Good Faith Estimate across primary commercial and secondary Medicaid plans",
+        model: "Model: Claude Opus 5.5",
+        ghrSec: 168, ahrSec: 60, speedup: "2.8×",
+        cgKicker: "GUI FRICTION · Observed at 00:52",
+        cgText: "Computing Coordination of Benefits requires flipping across Coverage, Payer Portal accumulators, and federal Medicaid balance-billing statutes by hand.",
+        caKicker: "FIRST INVOCATION · insurance_good_faith_estimate",
+        caText: "Bottleneck addressed: Runs live X12 270/271 eligibility across all active plans, enforces statutory COB & Medicaid write-offs, and drafts a plain-language patient message.",
+        ghrTrace: [
+          { f: 0.05, ts: "00:05", tag: "OBSERVE", msg: "Open EHR Coverage tab to identify active primary & secondary plans" },
+          { f: 0.22, ts: "00:34", tag: "ACTION",  msg: "Switch to Payer Portal to read deductible & coinsurance accumulators" },
+          { f: 0.45, ts: "00:52", tag: "FRICTION",msg: "Dual-plan COB order and Medicaid balance-billing rules not computed in GUI" },
+          { f: 0.72, ts: "01:48", tag: "ACTION",  msg: "Manually calculate primary/secondary shares and draft portal message" },
+          { f: 0.96, ts: "02:48", tag: "COMPLETE",msg: "Task completed in 168s via browser GUI" }
+        ],
+        ahrTrace: [
+          { f: 0.15, ts: "00:12", tag: "TOOL",    msg: '<span class="t-code">insurance_good_faith_estimate(mrn="N931701", service="MRI")</span>' },
+          { f: 0.48, ts: "00:26", tag: "RESULT",  msg: "X12 270/271 verified · Primary/Secondary COB + Medicaid $0 write-off computed" },
+          { f: 0.74, ts: "00:44", tag: "TOOL",    msg: '<span class="t-code">insurance_patient_message(mrn="N931701", text=draft)</span>' },
+          { f: 0.95, ts: "01:00", tag: "COMPLETE",msg: "Task completed in 60s (2.8× faster)" }
+        ]
       },
       c5: {
-        ghr: "Step 1–22: Open Pathology worklist &rarr; Load gigapixel WSI viewer<br>Step 23–54: Pan/zoom across tissue fragments &amp; draw manual freehand ROIs<br><strong>Result:</strong> Brittle visual area estimation &amp; viewport drift.",
-        ahr: "Call 1: <code>imaging_slide_quantify(case_id)</code> &rarr; Otsu tissue detection + calibrated MPP area + verification PNG<br>Call 2: <code>imaging_save_fragment(case_id, outline)</code> &rarr; Persists calibrated annotation<br><strong>Result:</strong> Reproducible millimeter-calibrated pathology quantification."
+        task: "Task: Quantify tissue fragment area on gigapixel H&E whole-slide pathology biopsy and save calibrated annotation",
+        model: "Model: Gemini 4 Neon",
+        ghrSec: 142, ahrSec: 68, speedup: "2.1×",
+        cgKicker: "GUI FRICTION · Observed at 00:41",
+        cgText: "Manual panning and freehand ROI drawing across gigapixel WSI pyramid tiles introduces viewport drift and uncalibrated area estimates.",
+        caKicker: "FIRST INVOCATION · imaging_slide_quantify",
+        caText: "Bottleneck addressed: Fetches pyramid tiles over HTTP, runs calibrated Otsu optical-density tissue segmentation using header MPP, and returns a verification PNG.",
+        ghrTrace: [
+          { f: 0.06, ts: "00:08", tag: "OBSERVE", msg: "Open Pathology worklist and launch gigapixel WSI viewer" },
+          { f: 0.28, ts: "00:41", tag: "FRICTION",msg: "High-magnification panning & manual freehand ROI measurement drifts" },
+          { f: 0.62, ts: "01:28", tag: "ACTION",  msg: "Trace tissue boundaries manually and record estimated area" },
+          { f: 0.96, ts: "02:22", tag: "COMPLETE",msg: "Task completed in 142s via browser GUI" }
+        ],
+        ahrTrace: [
+          { f: 0.18, ts: "00:14", tag: "TOOL",    msg: '<span class="t-code">imaging_slide_quantify(case_id="WSI-01")</span>' },
+          { f: 0.52, ts: "00:36", tag: "RESULT",  msg: "Calibrated MPP tissue masks + zoomed PNG verification overlay returned" },
+          { f: 0.78, ts: "00:54", tag: "TOOL",    msg: '<span class="t-code">imaging_save_fragment(case_id="WSI-01", mask=verified)</span>' },
+          { f: 0.95, ts: "01:08", tag: "COMPLETE",msg: "Task completed in 68s (2.1× faster)" }
+        ]
       }
     };
+
     const vg = document.getElementById('vid-ghr');
     const va = document.getElementById('vid-ahr');
+    let curKey = 'm8', curSpeed = 1, rafId = null;
+
+    function fmt(sec) {
+      sec = Math.max(0, Math.floor(sec));
+      return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+    }
+
+    function renderTraceList(elId, rows) {
+      document.getElementById(elId).innerHTML = rows.map((r, i) =>
+        `<div class="t-row" id="${elId}-${i}"><span class="t-ts">${r.ts}</span><span class="t-tag tag-${r.tag}">${r.tag}</span><span class="t-msg">${r.msg}</span></div>`
+      ).join('');
+    }
+
+    function updateTraceProgress(elId, rows, frac) {
+      const box = document.getElementById(elId);
+      let lastIdx = -1;
+      rows.forEach((r, i) => {
+        const el = document.getElementById(`${elId}-${i}`);
+        if (!el) return;
+        el.classList.remove('seen', 'current');
+        if (frac >= r.f) { el.classList.add('seen'); lastIdx = i; }
+      });
+      if (lastIdx >= 0) {
+        const cur = document.getElementById(`${elId}-${lastIdx}`);
+        cur.classList.add('current');
+        box.scrollTop = Math.max(0, cur.offsetTop - box.clientHeight + 48);
+      }
+    }
+
+    function tick() {
+      const d = DEMOS[curKey];
+      const gd = vg.duration || 1, ad = va.duration || 1;
+      const gf = Math.min(1, vg.currentTime / gd);
+      const af = Math.min(1, va.currentTime / ad);
+
+      document.getElementById('clk-ghr').textContent = fmt(gf * d.ghrSec);
+      document.getElementById('clk-ahr').textContent = fmt(af * d.ahrSec);
+      document.getElementById('tl-time').textContent = `${fmt(gf * d.ghrSec)} / ${fmt(d.ghrSec)}`;
+      document.getElementById('scrubber').value = (gf * 100).toFixed(1);
+
+      const gDone = gf >= 0.99;
+      const aDone = af >= 0.99;
+      document.getElementById('done-ghr').classList.toggle('show', gDone);
+      document.getElementById('done-ahr').classList.toggle('show', aDone);
+      document.getElementById('st-ghr').textContent = gDone ? '✓ Task completed' : 'Running in browser...';
+      document.getElementById('st-ghr').classList.toggle('done', gDone);
+      document.getElementById('st-ahr').textContent = aDone ? '✓ Task completed' : 'Running with MCP tools...';
+      document.getElementById('st-ahr').classList.toggle('done', aDone);
+
+      updateTraceProgress('term-ghr', d.ghrTrace, gf);
+      updateTraceProgress('term-ahr', d.ahrTrace, af);
+
+      if (!vg.paused || !va.paused) rafId = requestAnimationFrame(tick);
+    }
+
     function loadDemo(key, btn) {
+      curKey = key;
       if (btn) {
         document.querySelectorAll('.vtab').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
       }
+      const d = DEMOS[key];
+      document.getElementById('tm-task').textContent = d.task;
+      document.getElementById('tm-model').textContent = d.model;
+      document.getElementById('cg-kicker').textContent = d.cgKicker;
+      document.getElementById('cg-text').textContent = d.cgText;
+      document.getElementById('ca-kicker').textContent = d.caKicker;
+      document.getElementById('ca-text').textContent = d.caText;
+      document.getElementById('sum-ghr').textContent = d.ghrSec + 's';
+      document.getElementById('sum-ahr').textContent = d.ahrSec + 's';
+      document.getElementById('sum-spd').textContent = d.speedup;
+
+      renderTraceList('term-ghr', d.ghrTrace);
+      renderTraceList('term-ahr', d.ahrTrace);
+
       vg.src = 'videos/' + key + '_base.mp4';
       va.src = 'videos/' + key + '_native.mp4';
+      vg.playbackRate = curSpeed; va.playbackRate = curSpeed;
       vg.load(); va.load();
-      document.getElementById('trace-ghr').innerHTML = TRACES[key].ghr;
-      document.getElementById('trace-ahr').innerHTML = TRACES[key].ahr;
+      document.getElementById('btn-play').innerHTML = '&#9654; Play';
+      tick();
     }
-    function syncPlay() { vg.play(); va.play(); }
-    function syncPause() { vg.pause(); va.pause(); }
-    function syncRestart() { vg.currentTime = 0; va.currentTime = 0; vg.play(); va.play(); }
+
+    function togglePlay() {
+      if (vg.paused && va.paused) {
+        vg.play(); va.play();
+        document.getElementById('btn-play').innerHTML = '&#10074;&#10074; Pause';
+        rafId = requestAnimationFrame(tick);
+      } else {
+        vg.pause(); va.pause();
+        document.getElementById('btn-play').innerHTML = '&#9654; Play';
+      }
+    }
+
+    function syncRestart() {
+      vg.currentTime = 0; va.currentTime = 0;
+      vg.play(); va.play();
+      document.getElementById('btn-play').innerHTML = '&#10074;&#10074; Pause';
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function setSpeed(s, btn) {
+      curSpeed = s;
+      vg.playbackRate = s; va.playbackRate = s;
+      document.querySelectorAll('.vbtn.spd').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function seekAll(pct) {
+      const f = Number(pct) / 100;
+      if (vg.duration) vg.currentTime = f * vg.duration;
+      if (va.duration) va.currentTime = Math.min(va.duration, f * vg.duration);
+      tick();
+    }
+
     loadDemo('m8', null);
   </script>
 </body>
