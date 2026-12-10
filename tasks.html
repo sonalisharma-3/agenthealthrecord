@@ -173,11 +173,6 @@
               ${chartHtml ? `<div class="td-lbl">What the Chart Shows</div><ul style="margin:4px 0 10px;padding-left:18px;color:#334155;">${chartHtml}</ul>` : ''}
               ${reqHtml ? `<div class="td-lbl">Verified Answer Key</div><div>${reqHtml}</div>` : ''}
               ${t.actions ? `<div class="td-lbl">Actions Checked</div><p style="margin:0 0 8px;color:#334155;">${esc(t.actions)}</p>` : ''}
-              
-              <details style="margin-top:8px;">
-                <summary style="cursor:pointer;font-weight:700;color:#4f6ef7;font-size:0.80rem;">View Original Agent Prompt</summary>
-                <pre class="td-pre" style="margin-top:6px;">${esc(t.prompt)}</pre>
-              </details>
             </div>
           </div>
         </div>`;
