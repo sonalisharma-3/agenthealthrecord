@@ -53,15 +53,15 @@ a { color: var(--periwinkle-dark); }
   box-shadow: 0 2px 8px rgba(0,0,0,0.12);
 }
 .hero-wrap {
-  background: linear-gradient(125deg, rgba(171,209,255,0.28) 0%, rgba(231,208,242,0.22) 50%, rgba(255,222,222,0.28) 100%);
-  padding: 84px 24px 60px;
-  border-bottom: 1px solid #eef1f6;
+  background: linear-gradient(180deg, #F2F9FF 0%, #FFFFFF 100%);
+  padding: 84px 24px 56px;
+  border-bottom: 1px solid #eef3fb;
 }
 .hero-inner { max-width: 980px; margin: 0 auto; text-align: center; }
 .hero-title {
   font-size: clamp(2.15rem, 4.5vw, 3.45rem);
   font-weight: 850; letter-spacing: -0.03em; line-height: 1.12;
-  color: #ABD1FF; text-shadow: 0 1px 2px rgba(29,29,31,0.18); margin: 0 0 24px;
+  color: #9ABDF5; text-shadow: none; margin: 0 0 24px;
 }
 .authors {
   font-size: 1.02rem; font-weight: 600; color: var(--ink); margin-bottom: 8px;
@@ -261,20 +261,9 @@ a { color: var(--periwinkle-dark); }
 
   <!-- Synchronized Side-by-Side Race Player + Rolling Terminal Traces -->
   <section class="video-section">
-    <div class="video-banner">
-      <div style="text-align:center;"><div class="video-tabs">
-        <button class="vtab active" onclick="loadDemo('m8', this)">EHR &amp; Prior Authorization &middot; 3.5&times; faster</button>
-        <button class="vtab" onclick="loadDemo('m5', this)">Dual-Coverage Cost Estimate &middot; 2.8&times; faster</button>
-        <button class="vtab" onclick="loadDemo('c5', this)">Whole-Slide Pathology Biopsy &middot; 2.1&times; faster</button>
-      </div></div>
-
-      <div class="task-meta-bar">
-        <div class="tm-task" id="tm-task"></div>
-        <div class="tm-model" id="tm-model"></div>
-      </div>
-
+        <div class="video-banner">
+      <!-- Row 1: Side-by-side Videos on Top -->
       <div class="video-grid">
-        <!-- Left: GUI Health Record -->
         <div class="race-col">
           <div class="race-header">
             <div>
@@ -287,6 +276,40 @@ a { color: var(--periwinkle-dark); }
             <video id="vid-ghr" src="videos/m8_base.mp4" muted playsinline preload="auto"></video>
             <div class="done-pill" id="done-ghr">&#10003; Task completed</div>
           </div>
+        </div>
+
+        <div class="race-col">
+          <div class="race-header">
+            <div>
+              <div class="race-label">Agent Health Record (AHR)</div>
+              <div class="race-clock ahr" id="clk-ahr">00:00</div>
+            </div>
+            <div class="race-status" id="st-ahr">Running with MCP tools...</div>
+          </div>
+          <div class="vid-frame">
+            <video id="vid-ahr" src="videos/m8_native.mp4" muted playsinline preload="auto"></video>
+            <div class="done-pill" id="done-ahr">&#10003; Task completed</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Demo Switcher + Task & Model Bar (between Videos and Friction/Terminals) -->
+      <div style="text-align:center; margin-top: 22px;">
+        <div class="video-tabs" style="margin-bottom: 14px;">
+          <button class="vtab active" onclick="loadDemo('m8', this)">EHR &amp; Prior Authorization &middot; 3.5&times; faster</button>
+          <button class="vtab" onclick="loadDemo('m5', this)">Dual-Coverage Cost Estimate &middot; 2.8&times; faster</button>
+          <button class="vtab" onclick="loadDemo('c5', this)">Whole-Slide Pathology Biopsy &middot; 2.1&times; faster</button>
+        </div>
+      </div>
+
+      <div class="task-meta-bar" style="margin-bottom: 18px;">
+        <div class="tm-task" id="tm-task"></div>
+        <div class="tm-model" id="tm-model"></div>
+      </div>
+
+      <!-- Row 3: Friction / MCP Callouts + Rolling White Terminals -->
+      <div class="video-grid">
+        <div class="race-col">
           <div class="callout-box callout-ghr">
             <div class="callout-kicker" id="cg-kicker">GUI FRICTION</div>
             <div id="cg-text"></div>
@@ -300,19 +323,7 @@ a { color: var(--periwinkle-dark); }
           </div>
         </div>
 
-        <!-- Right: Agent Health Record -->
         <div class="race-col">
-          <div class="race-header">
-            <div>
-              <div class="race-label">Agent Health Record (AHR)</div>
-              <div class="race-clock ahr" id="clk-ahr">00:00</div>
-            </div>
-            <div class="race-status" id="st-ahr">Running with MCP tools...</div>
-          </div>
-          <div class="vid-frame">
-            <video id="vid-ahr" src="videos/m8_native.mp4" muted playsinline preload="auto"></video>
-            <div class="done-pill" id="done-ahr">&#10003; Task completed</div>
-          </div>
           <div class="callout-box callout-ahr">
             <div class="callout-kicker" id="ca-kicker">MCP TOOL INVOCATION</div>
             <div id="ca-text"></div>
