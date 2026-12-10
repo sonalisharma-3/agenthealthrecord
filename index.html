@@ -86,9 +86,9 @@ a { color: var(--periwinkle-dark); }
   font-size: 0.76rem; font-weight: 700; background: var(--periwinkle-soft); color: var(--periwinkle-dark);
 }
 
-    .video-section { max-width: 100%; margin: 0 auto 24px; padding: 12px 40px 44px; background: linear-gradient(180deg, #FFFFFF 0%, #EDF5FF 42%, #FFFFFF 100%); }
+    .video-section { max-width: 100%; margin: 0 auto 32px; padding: 28px 36px 52px; background: linear-gradient(180deg, #FFFFFF 0%, #F0F6FF 35%, #F6F9FF 72%, #FFFFFF 100%); }
     .video-banner {
-      max-width: 1440px; margin: 0 auto; background: transparent; border: none; border-radius: 0; padding: 0; box-shadow: none;
+      max-width: 1560px; margin: 0 auto; background: transparent; border: none; border-radius: 0; padding: 0; box-shadow: none;
     }
     .video-tabs {
       display: inline-flex; gap: 4px; flex-wrap: wrap; justify-content: center;
@@ -121,7 +121,7 @@ a { color: var(--periwinkle-dark); }
       position: relative; border-radius: 14px; overflow: hidden;
       border: 1px solid #e2e6f0; background: #ffffff;
       aspect-ratio: 16 / 10; width: 100%;
-      border: 2px solid #ffffff; box-shadow: 0 28px 64px rgba(27,34,64,0.16), 0 6px 20px rgba(133,181,255,0.22);
+      border: none; border-radius: 20px; box-shadow: 0 32px 80px rgba(27,34,64,0.14), 0 4px 18px rgba(133,181,255,0.18);
     }
     .vid-frame video { width: 100%; height: 100%; display: block; object-fit: contain; background: #ffffff; }
     .done-pill {
@@ -229,6 +229,17 @@ a { color: var(--periwinkle-dark); }
     .ac-title { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px; }
     .ac-desc { font-size: 0.9rem; line-height: 1.45; margin: 0; opacity: 0.85; }
 
+  
+    .vid-pill-float {
+      position: absolute; top: 14px; left: 14px; z-index: 5;
+      background: rgba(255,255,255,0.88); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.9); border-radius: 999px;
+      padding: 6px 14px; display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.80rem; font-weight: 700; color: #1d1d1f;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    }
+    .vid-pill-float .vp-clk { font-variant-numeric: tabular-nums; color: #2563eb; font-weight: 800; }
+
   </style>
 </head>
 <body>
@@ -274,31 +285,19 @@ a { color: var(--periwinkle-dark); }
   <!-- Synchronized Side-by-Side Race Player + Rolling Terminal Traces -->
   <section class="video-section">
         <div class="video-banner">
-      <!-- Row 1: Side-by-side Videos on Top -->
-      <div class="video-grid">
+      <!-- Row 1: Side-by-side Videos on Top (Apple Embedded Stage) -->
+      <div class="video-grid" style="gap: 28px;">
         <div class="race-col">
-          <div class="race-header">
-            <div>
-              <div class="race-label">GUI Health Record (GHR)</div>
-              <div class="race-clock" id="clk-ghr">00:00</div>
-            </div>
-            <div class="race-status" id="st-ghr">Running in browser...</div>
-          </div>
           <div class="vid-frame">
+            <div class="vid-pill-float"><span>GUI Health Record</span> &middot; <span class="vp-clk" id="clk-ghr">00:00</span> <span id="st-ghr" style="display:none;"></span></div>
             <video id="vid-ghr" src="videos/m8_base.mp4" muted playsinline preload="auto"></video>
             <div class="done-pill" id="done-ghr">&#10003; Task completed</div>
           </div>
         </div>
 
         <div class="race-col">
-          <div class="race-header">
-            <div>
-              <div class="race-label">Agent Health Record (AHR)</div>
-              <div class="race-clock ahr" id="clk-ahr">00:00</div>
-            </div>
-            <div class="race-status" id="st-ahr">Running with MCP tools...</div>
-          </div>
           <div class="vid-frame">
+            <div class="vid-pill-float"><span>Agent Health Record</span> &middot; <span class="vp-clk" id="clk-ahr">00:00</span> <span id="st-ahr" style="display:none;"></span></div>
             <video id="vid-ahr" src="videos/m8_native.mp4" muted playsinline preload="auto"></video>
             <div class="done-pill" id="done-ahr">&#10003; Task completed</div>
           </div>

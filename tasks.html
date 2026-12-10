@@ -719,5 +719,39 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal()
 
 render();
 </script>
+
+<style>
+  .tasks-collapse-bar {
+    max-width: 1280px; margin: 18px auto 14px; padding: 0 24px; text-align: center;
+  }
+  .tasks-toggle-btn {
+    padding: 12px 26px; border-radius: 999px; border: 1.5px solid #cbd9f7;
+    background: #f2f9ff; color: #1d1d1f; font-weight: 700; font-size: 0.95rem;
+    cursor: pointer; transition: all 0.16s ease;
+  }
+  .tasks-toggle-btn:hover { background: #e3f0ff; }
+  .tasks-hidden-default { display: none !important; }
+  main, .container, .gallery, .wrap { max-width: 1360px !important; }
+</style>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const listEl = document.querySelector('#task-grid, #tasks-grid, #catalog, .task-grid, .tasks-grid, table');
+    if (listEl) {
+      listEl.classList.add('tasks-hidden-default');
+      const bar = document.createElement('div');
+      bar.className = 'tasks-collapse-bar';
+      const btn = document.createElement('button');
+      btn.className = 'tasks-toggle-btn';
+      btn.textContent = 'Show All 150 Held-Out Tasks ▾';
+      btn.onclick = () => {
+        const hidden = listEl.classList.toggle('tasks-hidden-default');
+        btn.textContent = hidden ? 'Show All 150 Held-Out Tasks ▾' : 'Hide 150 Held-Out Tasks ▴';
+      };
+      bar.appendChild(btn);
+      listEl.parentNode.insertBefore(bar, listEl);
+    }
+  });
+</script>
+
 </body>
 </html>
