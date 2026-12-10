@@ -86,9 +86,9 @@ a { color: var(--periwinkle-dark); }
   font-size: 0.76rem; font-weight: 700; background: var(--periwinkle-soft); color: var(--periwinkle-dark);
 }
 
-    .video-section { max-width: 100%; margin: 0 auto 32px; padding: 28px 36px 52px; background: linear-gradient(180deg, #FFFFFF 0%, #F0F6FF 35%, #F6F9FF 72%, #FFFFFF 100%); }
+    .video-section { max-width: 100%; margin: 0 auto 32px; padding: 16px 20px 44px; background: linear-gradient(180deg, #FFFFFF 0%, #F0F6FF 35%, #F6F9FF 72%, #FFFFFF 100%); }
     .video-banner {
-      max-width: 1560px; margin: 0 auto; background: transparent; border: none; border-radius: 0; padding: 0; box-shadow: none;
+      max-width: 100%; margin: 0 auto; background: transparent; border: none; border-radius: 0; padding: 0; box-shadow: none;
     }
     .video-tabs {
       display: inline-flex; gap: 4px; flex-wrap: wrap; justify-content: center;
@@ -256,6 +256,68 @@ a { color: var(--periwinkle-dark); }
     .p3-fill-ghr { height:100%; background:#FF0A23; border-radius:999px; }
     .p3-fill-ahr { height:100%; background:#84C6FA; border-radius:999px; }
 
+  
+    /* Scroll-Zoom Laptop Hero Stage */
+    .laptop-stage-wrap {
+      position: relative;
+      height: 125vh;
+      background: linear-gradient(180deg, #F2F9FF 0%, #FFFFFF 100%);
+    }
+    .laptop-sticky {
+      position: sticky; top: 64px;
+      height: calc(100vh - 64px);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      overflow: hidden; padding: 12px 24px;
+    }
+    .macbook-shell {
+      width: min(860px, 90vw);
+      transform-origin: center 44%;
+      will-change: transform, opacity;
+      transition: transform 0.04s linear;
+    }
+    .mac-lid {
+      background: #141518; border-radius: 22px 22px 6px 6px;
+      padding: 16px 16px 14px;
+      box-shadow: 0 34px 80px rgba(27,34,64,0.22), inset 0 0 0 1.5px #2e3138;
+      position: relative;
+    }
+    .mac-cam {
+      width: 7px; height: 7px; border-radius: 50%; background: #2c2f36;
+      margin: 0 auto 10px;
+    }
+    .mac-screen {
+      border-radius: 8px; overflow: hidden; background: #ffffff;
+      aspect-ratio: 16 / 10; position: relative;
+    }
+    .mac-screen img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .mac-screen-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(20,21,24,0.12) 0%, rgba(20,21,24,0.52) 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      padding: 28px; text-align: center; color: #ffffff;
+    }
+    .mac-screen-overlay h2 {
+      margin: 0 0 6px; font-size: clamp(1.2rem, 2.2vw, 1.7rem); font-weight: 800; letter-spacing: -0.02em;
+    }
+    .mac-screen-overlay p { margin: 0; font-size: 0.92rem; opacity: 0.92; }
+    .mac-base {
+      height: 16px; width: 112%; margin-left: -6%;
+      background: linear-gradient(180deg, #e5e7eb 0%, #cbd5e1 65%, #94a3b8 100%);
+      border-radius: 2px 2px 14px 14px;
+      box-shadow: 0 14px 30px rgba(27,34,64,0.16);
+      position: relative;
+    }
+    .mac-notch {
+      width: 96px; height: 5px; background: #94a3b8; border-radius: 0 0 6px 6px;
+      margin: 0 auto;
+    }
+    .scroll-cue {
+      margin-top: 18px; font-size: 0.82rem; font-weight: 700; color: #6e6e73;
+      letter-spacing: 0.04em; text-transform: uppercase;
+    }
+
   </style>
 </head>
 <body>
@@ -302,7 +364,7 @@ a { color: var(--periwinkle-dark); }
   <section class="video-section">
         <div class="video-banner">
       <!-- Row 1: Side-by-side Videos on Top (Apple Embedded Stage) -->
-      <div class="video-grid" style="gap: 28px;">
+      <div class="video-grid" style="gap: 18px;">
         <div class="race-col">
           <div class="vid-frame">
             <div class="vid-pill-float"><span>GUI Health Record</span> &middot; <span class="vp-clk" id="clk-ghr">00:00</span> <span id="st-ghr" style="display:none;"></span></div>
@@ -1069,5 +1131,25 @@ a { color: var(--periwinkle-dark); }
 
     loadDemo('m8', null);
   </script>
+
+  <script>
+    (function() {
+      const stage = document.getElementById('laptop-stage');
+      const shell = document.getElementById('macbook-shell');
+      const cue   = document.getElementById('scroll-cue');
+      if (!stage || !shell) return;
+      function onScroll() {
+        const rect = stage.getBoundingClientRect();
+        const maxScroll = Math.max(1, stage.offsetHeight - window.innerHeight);
+        const prog = Math.min(1, Math.max(0, -rect.top / maxScroll));
+        const scale = 1 + prog * 0.65;
+        shell.style.transform = `scale(${scale.toFixed(3)})`;
+        if (cue) cue.style.opacity = String(Math.max(0, 1 - prog * 3));
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+  </script>
+
 </body>
 </html>
