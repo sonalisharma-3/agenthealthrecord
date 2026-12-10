@@ -353,6 +353,12 @@ a { color: var(--periwinkle-dark); }
     .da-box { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 12px 8px; font-size: 0.78rem; font-weight: 800; color: #1d1d1f; }
     .da-box.ahr { border-color: #85B5FF; background: #f2f9ff; color: #1e40af; }
 
+  
+    @keyframes botBob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    @keyframes eyeBlink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.12); } }
+    .cute-bot { display: inline-block; vertical-align: middle; animation: botBob 2.4s ease-in-out infinite; }
+    .cute-bot .bot-eye { transform-origin: center; animation: eyeBlink 3.6s infinite; }
+
   </style>
 </head>
 <body>
@@ -586,7 +592,16 @@ a { color: var(--periwinkle-dark); }
 
       <!-- Figure 1b: Glass-Box Discovery Loop -->
       <div class="fig-panel">
-        <div class="fig-head"><strong>b</strong> <span class="fh-accent">Glass-Box Discovery Loop</span> agents use the live GUI Health Record while inspecting read-only code to build reusable MCP tools</div>
+        <div class="fig-head" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;"><svg class="cute-bot" width="38" height="38" viewBox="0 0 48 48" fill="none">
+  <line x1="24" y1="5" x2="24" y2="12" stroke="#4f6ef7" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="24" cy="4.5" r="3" fill="#85B5FF"/>
+  <rect x="8" y="12" width="32" height="24" rx="8" fill="#EEF4FF" stroke="#4f6ef7" stroke-width="2.4"/>
+  <circle class="bot-eye" cx="18" cy="23" r="2.8" fill="#1d1d1f"/>
+  <circle class="bot-eye" cx="30" cy="23" r="2.8" fill="#1d1d1f"/>
+  <path d="M19 30c2 2 8 2 10 0" stroke="#4f6ef7" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="4" y="20" width="4" height="8" rx="2" fill="#85B5FF"/>
+  <rect x="40" y="20" width="4" height="8" rx="2" fill="#85B5FF"/>
+</svg><div><strong>b</strong> <span class="fh-accent">Glass-Box Discovery Loop</span> agents use the live GUI Health Record while inspecting read-only code to build reusable MCP tools</div></div>
         <div class="loop-cycle">
           <div class="lc-card lc-1"><h4><span class="lc-num">1</span>Attempt practice task in GHR</h4><p>Sign in as the clinical role and attempt practice tasks through the live GHR web application.</p></div>
           <div class="lc-card lc-2"><h4><span class="lc-num">2</span>Experienced &amp; predicted friction</h4><p>Log GUI bottlenecks encountered directly plus code-visible risks for future tasks and roles.</p></div>
@@ -603,13 +618,25 @@ a { color: var(--periwinkle-dark); }
         <div class="dual-arch">
           <div class="da-stack">
             <div class="da-top">
-              <strong style="font-size:0.86rem;color:#1d1d1f;">GUI Health Record</strong>
-              <span style="font-size:0.80rem;color:#64748b;margin-left:8px;">Untouched clinical desktop clinicians already know (EHR, PACS, WSI, Payer, Portal)</span>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><div><strong style="font-size:0.86rem;color:#1d1d1f;">GUI Health Record</strong>
+              <span style="font-size:0.80rem;color:#64748b;margin-left:8px;">Untouched clinical desktop clinicians already know (EHR, PACS, WSI, Payer, Portal)</span></div><svg width="34" height="34" viewBox="0 0 48 48" fill="none" style="vertical-align:middle;">
+  <circle cx="24" cy="15" r="7" fill="#EEF4FF" stroke="#4f6ef7" stroke-width="2.4"/>
+  <path d="M11 39c0-7.2 5.8-12 13-12s13 4.8 13 12" fill="#EEF4FF" stroke="#4f6ef7" stroke-width="2.4" stroke-linecap="round"/>
+</svg></div>
             </div>
             <div class="da-mid">&uarr;&darr; same audited backend, FHIR records, RBAC &amp; AuditEvents &uarr;&darr;</div>
             <div class="da-bot">
-              <strong style="font-size:0.86rem;color:#1e40af;">Agent Health Record</strong>
-              <span style="font-size:0.80rem;color:#475467;margin-left:8px;">98 parallel MCP tools built via glass-box practice</span>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;"><div><strong style="font-size:0.86rem;color:#1e40af;">Agent Health Record</strong>
+              <span style="font-size:0.80rem;color:#475467;margin-left:8px;">98 parallel MCP tools built via glass-box practice</span></div><svg class="cute-bot" width="38" height="38" viewBox="0 0 48 48" fill="none">
+  <line x1="24" y1="5" x2="24" y2="12" stroke="#4f6ef7" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="24" cy="4.5" r="3" fill="#85B5FF"/>
+  <rect x="8" y="12" width="32" height="24" rx="8" fill="#EEF4FF" stroke="#4f6ef7" stroke-width="2.4"/>
+  <circle class="bot-eye" cx="18" cy="23" r="2.8" fill="#1d1d1f"/>
+  <circle class="bot-eye" cx="30" cy="23" r="2.8" fill="#1d1d1f"/>
+  <path d="M19 30c2 2 8 2 10 0" stroke="#4f6ef7" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="4" y="20" width="4" height="8" rx="2" fill="#85B5FF"/>
+  <rect x="40" y="20" width="4" height="8" rx="2" fill="#85B5FF"/>
+</svg></div>
               <div class="da-suites">
                 <div class="da-suite"><strong>Imaging (24)</strong>CT nodule screen<br>Serial CXR timeline<br>PACS annotations<br>WSI tissue area</div>
                 <div class="da-suite"><strong>Clinical (28)</strong>Untruncated labs<br>eMAR reconcile<br>CKD / AKI staging<br>Causal exposure</div>
@@ -620,7 +647,16 @@ a { color: var(--periwinkle-dark); }
           </div>
           <div class="da-eval">
             <div>
-              <div style="font-weight:800;font-size:0.90rem;color:#166534;">Evaluate on 150 held-out tasks</div>
+              <div style="margin-bottom:6px;"><svg class="cute-bot" width="38" height="38" viewBox="0 0 48 48" fill="none">
+  <line x1="24" y1="5" x2="24" y2="12" stroke="#4f6ef7" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="24" cy="4.5" r="3" fill="#85B5FF"/>
+  <rect x="8" y="12" width="32" height="24" rx="8" fill="#EEF4FF" stroke="#4f6ef7" stroke-width="2.4"/>
+  <circle class="bot-eye" cx="18" cy="23" r="2.8" fill="#1d1d1f"/>
+  <circle class="bot-eye" cx="30" cy="23" r="2.8" fill="#1d1d1f"/>
+  <path d="M19 30c2 2 8 2 10 0" stroke="#4f6ef7" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="4" y="20" width="4" height="8" rx="2" fill="#85B5FF"/>
+  <rect x="40" y="20" width="4" height="8" rx="2" fill="#85B5FF"/>
+</svg></div><div style="font-weight:800;font-size:0.90rem;color:#166534;">Evaluate on 150 held-out tasks</div>
               <div style="font-size:0.80rem;color:#475467;margin-top:4px;">Same 9 models, same isolated clinical database, identical time limits</div>
             </div>
             <div class="da-vs">
