@@ -1146,14 +1146,14 @@ a { color: var(--periwinkle-dark); }
     function finishSplash() {
       const sp = document.getElementById('intro-splash');
       if (sp) sp.classList.add('done');
-      sessionStorage.setItem('seenSplash', '1');
+      
     }
     (function() {
       const sp = document.getElementById('intro-splash');
       const mac = document.getElementById('splash-mac');
       const typed = document.getElementById('sm-typed');
       const sub = document.getElementById('sm-sub');
-      if (!sp || sessionStorage.getItem('seenSplash')) {
+      if (!sp) {
         if (sp) sp.style.display = 'none';
         return;
       }
