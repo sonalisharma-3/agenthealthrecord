@@ -143,8 +143,8 @@
         </div>`).join('');
       const vm = document.getElementById('vm-wrap');
       const btn = document.getElementById('vm-btn');
-      if (visibleCount >= filtered.length) { vm.style.display = 'none'; }
-      else { vm.style.display = 'block'; btn.innerHTML = `View more (${filtered.length - visibleCount} remaining) &#9662;`; }
+      if (visibleCount >= filtered.length) { btn.style.display = 'none'; }
+      else { btn.style.display = 'inline-block'; btn.innerHTML = `View more (${filtered.length - visibleCount} remaining) &#9662;`; }
     }
     render();
   </script>
