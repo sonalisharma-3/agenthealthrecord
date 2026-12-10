@@ -1,3 +1,9 @@
 # Letting Agents Redesign EHR & Clinical Software
 
-Redesigned multi-page research website featuring Overview + side-by-side video demos (`index.html`), GUI Health Record (`gui.html`), Agent Health Record Periodic Table (`agent-ehr.html`), and Benchmark Tasks Gallery (`tasks.html`).
+**Live Website:** https://sonalisharma-3.github.io/agents-redesign/
+
+Redesigned multi-page research website featuring:
+- **Overview & Side-by-Side Video Demos** (`index.html`)
+- **GUI Health Record** (`gui.html`) — 13 standards-compliant hospital components built on FHIR, HL7, DICOM, and IHE interoperability
+- **Agent Health Record** (`agent-ehr.html`) — Interactive Periodic Table of all 98 Agent-Native MCP Tools
+- **Benchmark Tasks** (`tasks.html`) — Full 150 held-out clinical evaluation task gallery
