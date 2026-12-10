@@ -257,70 +257,77 @@ a { color: var(--periwinkle-dark); }
     .p3-fill-ahr { height:100%; background:#84C6FA; border-radius:999px; }
 
   
-    /* Scroll-Zoom Laptop Hero Stage */
-    .laptop-stage-wrap {
-      position: relative;
-      height: 125vh;
-      background: linear-gradient(180deg, #F2F9FF 0%, #FFFFFF 100%);
-    }
-    .laptop-sticky {
-      position: sticky; top: 64px;
-      height: calc(100vh - 64px);
+    
+
+  
+    /* Cinematic MacBook Terminal Splash Intro */
+    #intro-splash {
+      position: fixed; inset: 0; z-index: 9999;
+      background: radial-gradient(circle at 50% 42%, #171c2c 0%, #090b10 100%);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      overflow: hidden; padding: 12px 24px;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
     }
-    .macbook-shell {
-      width: min(860px, 90vw);
-      transform-origin: center 44%;
-      will-change: transform, opacity;
-      transition: transform 0.04s linear;
+    #intro-splash.done { opacity: 0; visibility: hidden; pointer-events: none; }
+    .splash-mac {
+      width: min(740px, 88vw);
+      transform: scale(0.92);
+      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .mac-lid {
-      background: #141518; border-radius: 22px 22px 6px 6px;
-      padding: 16px 16px 14px;
-      box-shadow: 0 34px 80px rgba(27,34,64,0.22), inset 0 0 0 1.5px #2e3138;
-      position: relative;
+    .splash-mac.zoom-in { transform: scale(1.14); }
+    .splash-mac.zoom-through { transform: scale(3.4); opacity: 0; transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.55s ease; }
+    .sm-lid {
+      background: #14161c; border-radius: 20px 20px 6px 6px; padding: 14px 14px 12px;
+      box-shadow: 0 36px 90px rgba(0,0,0,0.65), inset 0 0 0 1.5px #2e3342;
     }
-    .mac-cam {
-      width: 7px; height: 7px; border-radius: 50%; background: #2c2f36;
-      margin: 0 auto 10px;
+    .sm-screen {
+      background: #0b0e14; border-radius: 8px; aspect-ratio: 16 / 10;
+      padding: 18px 22px; display: flex; flex-direction: column;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      color: #e2e8f0; overflow: hidden;
     }
-    .mac-screen {
-      border-radius: 8px; overflow: hidden; background: #ffffff;
-      aspect-ratio: 16 / 10; position: relative;
-    }
-    .mac-screen img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
-    .mac-screen-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(20,21,24,0.12) 0%, rgba(20,21,24,0.52) 100%);
-      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-      padding: 28px; text-align: center; color: #ffffff;
-    }
-    .mac-screen-overlay h2 {
-      margin: 0 0 6px; font-size: clamp(1.2rem, 2.2vw, 1.7rem); font-weight: 800; letter-spacing: -0.02em;
-    }
-    .mac-screen-overlay p { margin: 0; font-size: 0.92rem; opacity: 0.92; }
-    .mac-base {
-      height: 16px; width: 112%; margin-left: -6%;
-      background: linear-gradient(180deg, #e5e7eb 0%, #cbd5e1 65%, #94a3b8 100%);
+    .sm-topbar { display: flex; align-items: center; gap: 7px; margin-bottom: 22px; }
+    .sm-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .sm-dot.r { background: #ff5f56; } .sm-dot.y { background: #ffbd2e; } .sm-dot.g { background: #27c93f; }
+    .sm-title { margin-left: 8px; font-size: 0.74rem; color: #64748b; }
+    .sm-line { font-size: clamp(0.95rem, 2vw, 1.32rem); line-height: 1.65; }
+    .sm-prompt { color: #85B5FF; font-weight: 700; margin-right: 8px; }
+    .sm-cursor { display: inline-block; width: 9px; height: 1.1em; background: #85B5FF; vertical-align: -2px; animation: blink 0.8s infinite; }
+    @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+    .sm-sub { margin-top: 14px; font-size: 0.88rem; color: #4ade80; opacity: 0; transition: opacity 0.35s ease; }
+    .sm-sub.show { opacity: 1; }
+    .sm-base {
+      height: 14px; width: 112%; margin-left: -6%;
+      background: linear-gradient(180deg, #94a3b8 0%, #64748b 65%, #334155 100%);
       border-radius: 2px 2px 14px 14px;
-      box-shadow: 0 14px 30px rgba(27,34,64,0.16);
-      position: relative;
     }
-    .mac-notch {
-      width: 96px; height: 5px; background: #94a3b8; border-radius: 0 0 6px 6px;
-      margin: 0 auto;
+    .sm-skip {
+      position: absolute; bottom: 26px; right: 28px;
+      background: rgba(255,255,255,0.08); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.16);
+      padding: 7px 16px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
     }
-    .scroll-cue {
-      margin-top: 18px; font-size: 0.82rem; font-weight: 700; color: #6e6e73;
-      letter-spacing: 0.04em; text-transform: uppercase;
-    }
+    .sm-skip:hover { background: rgba(255,255,255,0.16); color: #fff; }
 
   </style>
 </head>
 <body>
+
+  <div id="intro-splash">
+    <div class="splash-mac" id="splash-mac">
+      <div class="sm-lid">
+        <div class="sm-screen">
+          <div class="sm-topbar">
+            <span class="sm-dot r"></span><span class="sm-dot y"></span><span class="sm-dot g"></span>
+            <span class="sm-title">clinical-workstation — zsh</span>
+          </div>
+          <div class="sm-line"><span class="sm-prompt">&gt;</span><span id="sm-typed"></span><span class="sm-cursor"></span></div>
+          <div class="sm-sub" id="sm-sub">&#10003; Launching Dual-Interface Platform (GHR + 98-Tool AHR)...</div>
+        </div>
+      </div>
+      <div class="sm-base"></div>
+    </div>
+    <button class="sm-skip" onclick="finishSplash()">Skip &rarr;</button>
+  </div>
+
   
 <header class="top-nav">
   <div class="top-nav-inner">
@@ -1132,22 +1139,36 @@ a { color: var(--periwinkle-dark); }
     loadDemo('m8', null);
   </script>
 
+  
+
+
   <script>
+    function finishSplash() {
+      const sp = document.getElementById('intro-splash');
+      if (sp) sp.classList.add('done');
+      sessionStorage.setItem('seenSplash', '1');
+    }
     (function() {
-      const stage = document.getElementById('laptop-stage');
-      const shell = document.getElementById('macbook-shell');
-      const cue   = document.getElementById('scroll-cue');
-      if (!stage || !shell) return;
-      function onScroll() {
-        const rect = stage.getBoundingClientRect();
-        const maxScroll = Math.max(1, stage.offsetHeight - window.innerHeight);
-        const prog = Math.min(1, Math.max(0, -rect.top / maxScroll));
-        const scale = 1 + prog * 0.65;
-        shell.style.transform = `scale(${scale.toFixed(3)})`;
-        if (cue) cue.style.opacity = String(Math.max(0, 1 - prog * 3));
+      const sp = document.getElementById('intro-splash');
+      const mac = document.getElementById('splash-mac');
+      const typed = document.getElementById('sm-typed');
+      const sub = document.getElementById('sm-sub');
+      if (!sp || sessionStorage.getItem('seenSplash')) {
+        if (sp) sp.style.display = 'none';
+        return;
       }
-      window.addEventListener('scroll', onScroll, { passive: true });
-      onScroll();
+      const phrase = "Letting Agents Redesign EHR & Clinical Software";
+      setTimeout(() => mac.classList.add('zoom-in'), 120);
+      let i = 0;
+      const iv = setInterval(() => {
+        typed.textContent = phrase.slice(0, ++i);
+        if (i >= phrase.length) {
+          clearInterval(iv);
+          setTimeout(() => sub.classList.add('show'), 220);
+          setTimeout(() => mac.classList.add('zoom-through'), 950);
+          setTimeout(finishSplash, 1450);
+        }
+      }, 36);
     })();
   </script>
 
