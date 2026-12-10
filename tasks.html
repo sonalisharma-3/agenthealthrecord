@@ -446,16 +446,17 @@
 </style>
 <style>
 :root {
-  --navy: #1b2240;
-  --rose: #f05a7e;
-  --text: #1e242b;
-  --muted: #5a6475;
-  --border: #e5e7eb;
+  --ink: #1e2238;
+  --periwinkle: #6366f1;
+  --periwinkle-dark: #4f46e5;
+  --periwinkle-soft: #eef0ff;
+  --purple-light: #a5b4fc;
+  --lavender: #c4b5fd;
+  --lavender-bg: #f5f3ff;
+  --text: #1f2433;
+  --muted: #586079;
+  --border: #e5e7f2;
   --card-bg: #ffffff;
-  --lav: #b8b5f0;
-  --blue: #a3c4fa;
-  --pink: #f6b5d2;
-  --sage: #b7db9e;
 }
 * { box-sizing: border-box; }
 body {
@@ -463,82 +464,65 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
   color: var(--text);
   background: #ffffff;
-  line-height: 1.6;
+  line-height: 1.65;
 }
+a { color: var(--periwinkle-dark); }
 .top-nav {
   position: sticky; top: 0; z-index: 1000;
   background: rgba(255,255,255,0.92);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid #eef0f4;
+  border-bottom: 1px solid #eceef8;
 }
 .top-nav-inner {
-  max-width: 1180px; margin: 0 auto; padding: 12px 24px;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  max-width: 1180px; margin: 0 auto; padding: 13px 24px;
+  display: flex; align-items: center; justify-content: center;
 }
-.brand {
-  font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em;
-  color: var(--navy); text-decoration: none;
-}
-.brand span { color: var(--rose); }
-.nav-pills { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.nav-pills { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .nav-pill {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 8px 18px; border-radius: 999px;
   font-size: 0.88rem; font-weight: 600; text-decoration: none;
-  color: var(--text); background: #ffffff; border: 1px solid #e2e6ee;
-  box-shadow: 0 1px 2px rgba(16,24,40,0.04);
+  color: var(--ink); background: #ffffff; border: 1px solid #dfe3f5;
+  box-shadow: 0 1px 2px rgba(79,70,229,0.05);
   transition: all 0.15s ease;
 }
-.nav-pill:hover { border-color: #cbd2df; transform: translateY(-1px); }
+.nav-pill:hover { border-color: var(--purple-light); background: var(--lavender-bg); transform: translateY(-1px); }
 .nav-pill.active {
-  background: var(--navy); color: #ffffff; border-color: var(--navy);
-  box-shadow: 0 4px 12px rgba(27,34,64,0.18);
-}
-.nav-pill.accent {
-  background: var(--rose); color: #ffffff; border-color: var(--rose);
+  background: var(--periwinkle); color: #ffffff; border-color: var(--periwinkle);
+  box-shadow: 0 4px 14px rgba(99,102,241,0.28);
 }
 .hero-wrap {
-  background: linear-gradient(125deg, #eef0ff 0%, #ffffff 48%, #fff0f3 100%);
-  padding: 56px 24px 44px;
-  border-bottom: 1px solid #f0f2f6;
+  background: linear-gradient(135deg, #ede9fe 0%, #f5f3ff 42%, #eef2ff 75%, #ffffff 100%);
+  padding: 58px 24px 44px;
+  border-bottom: 1px solid #eceef8;
 }
 .hero-inner { max-width: 980px; margin: 0 auto; text-align: center; }
 .hero-title {
-  font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+  font-size: clamp(2.15rem, 4.5vw, 3.45rem);
   font-weight: 850; letter-spacing: -0.03em; line-height: 1.12;
-  color: var(--navy); margin: 0 0 16px;
-}
-.hero-sub {
-  font-size: 1.12rem; color: var(--muted); max-width: 740px; margin: 0 auto 24px;
+  color: var(--ink); margin: 0 0 22px;
 }
 .authors {
-  font-size: 0.98rem; font-weight: 600; color: var(--text); margin-bottom: 8px;
+  font-size: 1.02rem; font-weight: 600; color: var(--ink); margin-bottom: 8px;
 }
-.authors sup { color: var(--rose); font-weight: 700; }
+.authors sup { color: var(--periwinkle); font-weight: 700; }
 .affils {
-  font-size: 0.84rem; color: var(--muted); line-height: 1.55; margin-bottom: 28px;
+  font-size: 0.88rem; color: var(--muted); line-height: 1.55; margin-bottom: 0;
 }
-.stat-strip {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-  gap: 14px; max-width: 860px; margin: 0 auto;
-}
-.stat-card {
-  background: #ffffff; border: 1px solid #e8ebf2; border-radius: 14px;
-  padding: 16px 14px; box-shadow: 0 2px 8px rgba(16,24,40,0.04);
-}
-.stat-val { font-size: 1.45rem; font-weight: 800; color: var(--navy); line-height: 1.15; }
-.stat-lbl { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
-.container { max-width: 1120px; margin: 0 auto; padding: 40px 24px 72px; }
+.container { max-width: 1080px; margin: 0 auto; padding: 36px 24px 80px; }
 .dashed-card {
-  background: #ffffff; border: 1.5px dashed #d0d5dd; border-radius: 20px;
-  padding: 28px 32px; margin-bottom: 28px;
-}
-.section-kicker {
-  font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
-  color: var(--rose); margin-bottom: 6px;
+  background: #ffffff; border: 1.5px dashed #d4d7ee; border-radius: 20px;
+  padding: 30px 34px; margin-bottom: 28px;
 }
 .section-h2 {
-  font-size: 1.65rem; font-weight: 800; color: var(--navy); margin: 0 0 14px; letter-spacing: -0.02em;
+  font-size: 1.62rem; font-weight: 800; color: var(--ink); margin: 0 0 14px; letter-spacing: -0.02em;
+}
+.section-h3 {
+  font-size: 1.12rem; font-weight: 750; color: var(--ink); margin: 22px 0 10px;
+}
+.pill-badge {
+  display: inline-block; padding: 3px 11px; border-radius: 999px;
+  font-size: 0.76rem; font-weight: 700; background: var(--periwinkle-soft); color: var(--periwinkle-dark);
 }
 </style>
 </head>
@@ -546,11 +530,10 @@ body {
 
 <header class="top-nav">
   <div class="top-nav-inner">
-    <a href="index.html" class="brand">Agents<span>Redesign</span></a>
     <nav class="nav-pills">
       <a href="index.html" class="nav-pill">Overview</a>
       <a href="gui.html" class="nav-pill">GUI Health Record</a>
-      <a href="agent-ehr.html" class="nav-pill accent">Agent Health Record</a>
+      <a href="agent-ehr.html" class="nav-pill">Agent Health Record</a>
       <a href="tasks.html" class="nav-pill active">Benchmark Tasks</a>
     </nav>
   </div>

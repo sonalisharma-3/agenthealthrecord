@@ -7,16 +7,17 @@
   <style>
     
 :root {
-  --navy: #1b2240;
-  --rose: #f05a7e;
-  --text: #1e242b;
-  --muted: #5a6475;
-  --border: #e5e7eb;
+  --ink: #1e2238;
+  --periwinkle: #6366f1;
+  --periwinkle-dark: #4f46e5;
+  --periwinkle-soft: #eef0ff;
+  --purple-light: #a5b4fc;
+  --lavender: #c4b5fd;
+  --lavender-bg: #f5f3ff;
+  --text: #1f2433;
+  --muted: #586079;
+  --border: #e5e7f2;
   --card-bg: #ffffff;
-  --lav: #b8b5f0;
-  --blue: #a3c4fa;
-  --pink: #f6b5d2;
-  --sage: #b7db9e;
 }
 * { box-sizing: border-box; }
 body {
@@ -24,134 +25,144 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
   color: var(--text);
   background: #ffffff;
-  line-height: 1.6;
+  line-height: 1.65;
 }
+a { color: var(--periwinkle-dark); }
 .top-nav {
   position: sticky; top: 0; z-index: 1000;
   background: rgba(255,255,255,0.92);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid #eef0f4;
+  border-bottom: 1px solid #eceef8;
 }
 .top-nav-inner {
-  max-width: 1180px; margin: 0 auto; padding: 12px 24px;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  max-width: 1180px; margin: 0 auto; padding: 13px 24px;
+  display: flex; align-items: center; justify-content: center;
 }
-.brand {
-  font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em;
-  color: var(--navy); text-decoration: none;
-}
-.brand span { color: var(--rose); }
-.nav-pills { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.nav-pills { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
 .nav-pill {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 8px 18px; border-radius: 999px;
   font-size: 0.88rem; font-weight: 600; text-decoration: none;
-  color: var(--text); background: #ffffff; border: 1px solid #e2e6ee;
-  box-shadow: 0 1px 2px rgba(16,24,40,0.04);
+  color: var(--ink); background: #ffffff; border: 1px solid #dfe3f5;
+  box-shadow: 0 1px 2px rgba(79,70,229,0.05);
   transition: all 0.15s ease;
 }
-.nav-pill:hover { border-color: #cbd2df; transform: translateY(-1px); }
+.nav-pill:hover { border-color: var(--purple-light); background: var(--lavender-bg); transform: translateY(-1px); }
 .nav-pill.active {
-  background: var(--navy); color: #ffffff; border-color: var(--navy);
-  box-shadow: 0 4px 12px rgba(27,34,64,0.18);
-}
-.nav-pill.accent {
-  background: var(--rose); color: #ffffff; border-color: var(--rose);
+  background: var(--periwinkle); color: #ffffff; border-color: var(--periwinkle);
+  box-shadow: 0 4px 14px rgba(99,102,241,0.28);
 }
 .hero-wrap {
-  background: linear-gradient(125deg, #eef0ff 0%, #ffffff 48%, #fff0f3 100%);
-  padding: 56px 24px 44px;
-  border-bottom: 1px solid #f0f2f6;
+  background: linear-gradient(135deg, #ede9fe 0%, #f5f3ff 42%, #eef2ff 75%, #ffffff 100%);
+  padding: 58px 24px 44px;
+  border-bottom: 1px solid #eceef8;
 }
 .hero-inner { max-width: 980px; margin: 0 auto; text-align: center; }
 .hero-title {
-  font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+  font-size: clamp(2.15rem, 4.5vw, 3.45rem);
   font-weight: 850; letter-spacing: -0.03em; line-height: 1.12;
-  color: var(--navy); margin: 0 0 16px;
-}
-.hero-sub {
-  font-size: 1.12rem; color: var(--muted); max-width: 740px; margin: 0 auto 24px;
+  color: var(--ink); margin: 0 0 22px;
 }
 .authors {
-  font-size: 0.98rem; font-weight: 600; color: var(--text); margin-bottom: 8px;
+  font-size: 1.02rem; font-weight: 600; color: var(--ink); margin-bottom: 8px;
 }
-.authors sup { color: var(--rose); font-weight: 700; }
+.authors sup { color: var(--periwinkle); font-weight: 700; }
 .affils {
-  font-size: 0.84rem; color: var(--muted); line-height: 1.55; margin-bottom: 28px;
+  font-size: 0.88rem; color: var(--muted); line-height: 1.55; margin-bottom: 0;
 }
-.stat-strip {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-  gap: 14px; max-width: 860px; margin: 0 auto;
-}
-.stat-card {
-  background: #ffffff; border: 1px solid #e8ebf2; border-radius: 14px;
-  padding: 16px 14px; box-shadow: 0 2px 8px rgba(16,24,40,0.04);
-}
-.stat-val { font-size: 1.45rem; font-weight: 800; color: var(--navy); line-height: 1.15; }
-.stat-lbl { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
-.container { max-width: 1120px; margin: 0 auto; padding: 40px 24px 72px; }
+.container { max-width: 1080px; margin: 0 auto; padding: 36px 24px 80px; }
 .dashed-card {
-  background: #ffffff; border: 1.5px dashed #d0d5dd; border-radius: 20px;
-  padding: 28px 32px; margin-bottom: 28px;
-}
-.section-kicker {
-  font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
-  color: var(--rose); margin-bottom: 6px;
+  background: #ffffff; border: 1.5px dashed #d4d7ee; border-radius: 20px;
+  padding: 30px 34px; margin-bottom: 28px;
 }
 .section-h2 {
-  font-size: 1.65rem; font-weight: 800; color: var(--navy); margin: 0 0 14px; letter-spacing: -0.02em;
+  font-size: 1.62rem; font-weight: 800; color: var(--ink); margin: 0 0 14px; letter-spacing: -0.02em;
+}
+.section-h3 {
+  font-size: 1.12rem; font-weight: 750; color: var(--ink); margin: 22px 0 10px;
+}
+.pill-badge {
+  display: inline-block; padding: 3px 11px; border-radius: 999px;
+  font-size: 0.76rem; font-weight: 700; background: var(--periwinkle-soft); color: var(--periwinkle-dark);
 }
 
-    .video-section { max-width: 1120px; margin: 36px auto 12px; padding: 0 24px; }
-    .video-tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .video-section {
+      max-width: 1220px; margin: 38px auto 16px; padding: 0 24px;
+    }
+    .video-banner {
+      background: linear-gradient(180deg, #f8f7ff 0%, #ffffff 100%);
+      border: 1.5px dashed #c7cdf6; border-radius: 24px; padding: 26px 26px 24px;
+    }
+    .video-tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
     .vtab {
-      padding: 8px 16px; border-radius: 999px; border: 1px solid #d9dee8;
-      background: #fff; font-weight: 600; font-size: 0.88rem; cursor: pointer; color: var(--text);
+      padding: 9px 18px; border-radius: 999px; border: 1px solid #d5daf5;
+      background: #fff; font-weight: 600; font-size: 0.9rem; cursor: pointer; color: var(--ink);
     }
-    .vtab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .video-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
-    }
-    @media (max-width: 820px) { .video-grid { grid-template-columns: 1fr; } }
+    .vtab.active { background: var(--periwinkle); color: #fff; border-color: var(--periwinkle); box-shadow: 0 4px 12px rgba(99,102,241,0.22); }
+    .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media (max-width: 880px) { .video-grid { grid-template-columns: 1fr; } }
     .video-box {
-      background: #fff; border: 1.5px dashed #d0d5dd; border-radius: 16px; padding: 14px;
+      background: #fff; border: 1px solid #e2e5f5; border-radius: 16px; padding: 14px;
+      box-shadow: 0 6px 20px rgba(30,34,56,0.05);
     }
     .video-head {
       display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
-      font-weight: 700; font-size: 0.92rem;
+      font-weight: 750; font-size: 0.98rem; color: var(--ink);
     }
-    .badge-base { background: #eef1f5; color: #475467; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; }
-    .badge-an { background: #e8f0fe; color: #1d4ed8; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; }
-    .video-box video { width: 100%; border-radius: 10px; background: #0f172a; display: block; }
-    .video-controls { text-align: center; margin-top: 14px; display: flex; justify-content: center; gap: 10px; }
+    .badge-ghr { background: #eef0f6; color: #475467; padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .badge-ahr { background: #e8e9ff; color: var(--periwinkle-dark); padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+    .video-box video { width: 100%; border-radius: 10px; background: #0f172a; display: block; min-height: 280px; }
+    .trace-box {
+      margin-top: 12px; background: #fafaff; border: 1px solid #e6e8f6; border-radius: 10px;
+      padding: 12px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem;
+      color: #334155; line-height: 1.5;
+    }
+    .trace-title {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--periwinkle-dark); margin-bottom: 6px;
+    }
+    .video-controls { text-align: center; margin-top: 18px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
     .vbtn {
-      padding: 7px 16px; border-radius: 999px; border: 1px solid #d0d5dd;
-      background: #fff; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+      padding: 8px 18px; border-radius: 999px; border: 1px solid #d5daf5;
+      background: #fff; font-weight: 600; font-size: 0.88rem; cursor: pointer; color: var(--ink);
     }
-    .vbtn:hover { background: #f8fafc; }
-    .results-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-top: 18px;
+    .vbtn:hover { background: var(--lavender-bg); }
+    .contrib-list { padding-left: 20px; margin: 14px 0 0; }
+    .contrib-list li { margin-bottom: 10px; }
+    .data-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.87rem; }
+    .data-table th, .data-table td { padding: 9px 10px; border-bottom: 1px solid #eceef8; text-align: left; }
+    .data-table th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; background: #fafaff; }
+    .gain { color: var(--periwinkle-dark); font-weight: 700; }
+    .loop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 18px 0; }
+    .loop-step {
+      background: #fafaff; border: 1px solid #e4e6f7; border-radius: 14px; padding: 16px 18px;
     }
-    .res-tile {
-      background: #fafbff; border: 1px solid #e6e9f2; border-radius: 14px; padding: 18px 20px;
+    .step-num {
+      display: inline-flex; width: 26px; height: 26px; border-radius: 999px;
+      background: var(--periwinkle); color: #fff; font-weight: 800; font-size: 0.82rem;
+      align-items: center; justify-content: center; margin-right: 8px;
     }
-    .res-tile h3 { margin: 0 0 8px; font-size: 1.02rem; color: var(--navy); }
-    .res-tile p { margin: 0; font-size: 0.92rem; color: var(--muted); }
-    .perf-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 0.92rem; }
-    .perf-table th, .perf-table td { padding: 10px 12px; border-bottom: 1px solid #eef0f4; text-align: left; }
-    .perf-table th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
-    .gain { color: #059669; font-weight: 700; }
+    .loop-step h4 { margin: 0 0 6px; font-size: 0.96rem; color: var(--ink); display: flex; align-items: center; }
+    .loop-step p { margin: 0; font-size: 0.87rem; color: var(--muted); }
+    .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.86rem; }
+    .bar-label { width: 145px; font-weight: 600; flex-shrink: 0; }
+    .bar-track { flex: 1; height: 22px; background: #eef0f7; border-radius: 999px; overflow: hidden; display: flex; }
+    .bar-mcp { background: var(--periwinkle); color: #fff; font-size: 0.74rem; font-weight: 700; display: flex; align-items: center; padding-left: 10px; }
+    .bar-gui { background: #d5daf0; color: #334155; font-size: 0.74rem; font-weight: 700; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; }
+    .refs ol { padding-left: 20px; font-size: 0.86rem; color: var(--muted); }
+    .refs li { margin-bottom: 6px; }
+    .table-scroll { overflow-x: auto; }
   </style>
 </head>
 <body>
   
 <header class="top-nav">
   <div class="top-nav-inner">
-    <a href="index.html" class="brand">Agents<span>Redesign</span></a>
     <nav class="nav-pills">
       <a href="index.html" class="nav-pill active">Overview</a>
       <a href="gui.html" class="nav-pill">GUI Health Record</a>
-      <a href="agent-ehr.html" class="nav-pill accent">Agent Health Record</a>
+      <a href="agent-ehr.html" class="nav-pill">Agent Health Record</a>
       <a href="tasks.html" class="nav-pill">Benchmark Tasks</a>
     </nav>
   </div>
@@ -160,9 +171,6 @@ body {
   <section class="hero-wrap">
     <div class="hero-inner">
       <h1 class="hero-title">Letting Agents Redesign EHR &amp; Clinical Software</h1>
-      <p class="hero-sub">
-        A glass-box discovery framework where frontier AI agents operate a live hospital workstation, diagnose usability bottlenecks, and synthesize a 98-tool Model Context Protocol (MCP) layer—leaving 100% of the human clinician GUI untouched.
-      </p>
       <div class="authors">
         Sonali Sharma<sup>1</sup> &middot; Jake Silberg<sup>1</sup> &middot; Ahmed Alaa<sup>2,3</sup> &middot; James Zou<sup>1</sup>
       </div>
@@ -171,132 +179,296 @@ body {
         <sup>2</sup>University of California, Berkeley &nbsp;&nbsp;|&nbsp;&nbsp;
         <sup>3</sup>University of California, San Francisco
       </div>
-      <div class="stat-strip">
-        <div class="stat-card"><div class="stat-val">170</div><div class="stat-lbl">Clinical Tasks</div></div>
-        <div class="stat-card"><div class="stat-val">98</div><div class="stat-lbl">Agent-Native MCP Tools</div></div>
-        <div class="stat-card"><div class="stat-val">189</div><div class="stat-lbl">Logged GUI Frictions</div></div>
-        <div class="stat-card"><div class="stat-val">100%</div><div class="stat-lbl">Human GUI Unchanged</div></div>
-      </div>
     </div>
   </section>
 
-  <!-- Side-by-side Videos directly under Hero -->
+  <!-- Prominent Side-by-Side Videos + Execution Traces -->
   <section class="video-section">
-    <div class="video-tabs">
-      <button class="vtab active" onclick="loadDemo('m8', this)">Prior Authorization (M8)</button>
-      <button class="vtab" onclick="loadDemo('m5', this)">Dual-Coverage Estimate (M5)</button>
-      <button class="vtab" onclick="loadDemo('c5', this)">Whole-Slide Pathology (C5)</button>
-    </div>
-    <div class="video-grid">
-      <div class="video-box">
-        <div class="video-head">
-          <span>Baseline Platform (Human GUI Only)</span>
-          <span class="badge-base">Browser Only</span>
-        </div>
-        <video id="vid-base" src="videos/m8_base.mp4" controls muted playsinline preload="auto"></video>
+    <div class="video-banner">
+      <div class="video-tabs">
+        <button class="vtab active" onclick="loadDemo('m8', this)">Prior Authorization (M8)</button>
+        <button class="vtab" onclick="loadDemo('m5', this)">Dual-Coverage Cost Estimate (M5)</button>
+        <button class="vtab" onclick="loadDemo('c5', this)">Whole-Slide Pathology (C5)</button>
       </div>
-      <div class="video-box">
-        <div class="video-head">
-          <span>Agent-Native Platform (98 MCP Tools)</span>
-          <span class="badge-an">Dual-Interface MCP</span>
+      <div class="video-grid">
+        <div class="video-box">
+          <div class="video-head">
+            <span>GUI Health Record (GHR)</span>
+            <span class="badge-ghr">Human Browser GUI</span>
+          </div>
+          <video id="vid-ghr" src="videos/m8_base.mp4" controls muted playsinline preload="auto"></video>
+          <div class="trace-box">
+            <div class="trace-title">Execution Trace — GUI Health Record</div>
+            <div id="trace-ghr"></div>
+          </div>
         </div>
-        <video id="vid-nat" src="videos/m8_native.mp4" controls muted playsinline preload="auto"></video>
+        <div class="video-box">
+          <div class="video-head">
+            <span>Agent Health Record (AHR)</span>
+            <span class="badge-ahr">Dual-Interface MCP</span>
+          </div>
+          <video id="vid-ahr" src="videos/m8_native.mp4" controls muted playsinline preload="auto"></video>
+          <div class="trace-box">
+            <div class="trace-title">Execution Trace — Agent Health Record</div>
+            <div id="trace-ahr"></div>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="video-controls">
-      <button class="vbtn" onclick="syncPlay()">&#9654; Play Side-by-Side</button>
-      <button class="vbtn" onclick="syncPause()">&#10074;&#10074; Pause</button>
-      <button class="vbtn" onclick="syncRestart()">&#8634; Restart Both</button>
+      <div class="video-controls">
+        <button class="vbtn" onclick="syncPlay()">&#9654; Play Both</button>
+        <button class="vbtn" onclick="syncPause()">&#10074;&#10074; Pause</button>
+        <button class="vbtn" onclick="syncRestart()">&#8634; Restart Both</button>
+      </div>
     </div>
   </section>
 
   <main class="container">
+    <!-- Intro (No "Abstract & Motivation" heading) -->
     <section class="dashed-card">
-      <div class="section-kicker">Abstract &amp; Motivation</div>
-      <h2 class="section-h2">Why Redesign Clinical Software for Agents?</h2>
       <p>
-        Modern hospital software—spanning Electronic Health Records (EHRs), Picture Archiving and Communication Systems (PACS), whole-slide digital pathology viewers, and insurance payer portals—was engineered for human eyes and mouse clicks. When clinical AI agents operate inside human-first GUIs, they hit the exact same cognitive and mechanical bottlenecks that drive clinician burnout: truncated worklists, Base64-hidden prior reports, unchronological medication administration records, clipped imaging viewports, and siloed prior-authorization forms.
+        Clinical software has historically been designed around documentation, billing capture, and regulatory compliance, often at the expense of healthcare system workflows and user experience <a href="#ref-1">[1]</a>. Today, computer-use agents are being deployed directly into these environments, operating across electronic health records (EHRs), medical imaging and pathology viewers, pharmacy and laboratory systems, insurance payer portals, and patient-facing applications <a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a>. Although frontier models achieve high accuracy on static medical licensing exams and isolated clinical vignettes, recent clinical agent benchmarks consistently report variable, underwhelming performance on real hospital workflows. As agents attempt to complete tasks across live clinical applications, they inherit design decisions that have long frustrated clinicians and patients, contributing to poor usability, medical errors, fragmented care, and administrative burden <a href="#ref-4">[4]</a>. Usability flaws in data entry, alerting, and cross-system interoperability have been directly linked to hundreds of patient harm events during order placement and medication administration, as well as malpractice claims involving diagnostic, medication, and treatment errors <a href="#ref-5">[5]</a> <a href="#ref-6">[6]</a>.
       </p>
       <p>
-        Instead of replacing clinician screens or brittlely scraping pixels, we introduce a <strong>dual-interface agent-native architecture</strong>. Starting from a frozen, standards-compliant hospital workstation (FHIR R4, DICOMweb, HL7 v2, X12 5010), four frontier models (Claude Opus 5.5, Claude Fable 5.2, Gemini 4 Neon, and GPT-6.2 Astra) independently executed a six-step <em>glass-box discovery loop</em> on 20 practice tasks—logging 189 usability frictions (126 experienced in the live browser; 63 predicted from source code) and synthesizing <strong>98 general-purpose MCP tools</strong> across 4 clinical domains while leaving 100% of the human GUI untouched.
+        This raises the question: why restrict software agents to graphical user interfaces engineered for human eyes, human working memory, and manual mouse-and-keyboard clicks? Especially when the agent's capability is so dependent on the harness, which in this case becomes the EHR and its surrounding clinical applications.
+      </p>
+      <p>
+        Here, we introduce two open-source clinical platforms—the <strong>GUI Health Record (GHR)</strong> and the <strong>Agent Health Record (AHR)</strong>—alongside a <em>glass-box discovery loop</em> through which agents autonomously construct AHR over existing clinical APIs while leaving every screen in GHR completely unchanged so that clinicians never need to learn a new interface. We summarize our main contributions below:
+      </p>
+      <ul class="contrib-list">
+        <li><strong>GUI Health Record (GHR):</strong> We build Healthcare InSilico, a stateful, deployable clinical simulator comprising ten interconnected hospital applications built on FHIR, HL7, DICOM, and IHE interoperability standards <a href="#ref-7">[7]</a>, and validate its realism and authentic EHR frictions with ten practicing clinicians.</li>
+        <li><strong>Glass-Box Discovery &amp; Agent Health Record (AHR):</strong> Using 20 practice tasks, four frontier models independently operate GHR in a live browser while inspecting its read-only source code—diagnosing 189 usability frictions and synthesizing <strong>98 reusable Model Context Protocol (MCP) tools</strong> <a href="#ref-8">[8]</a> without modifying any GHR source files. Agents retain full browser access when needed, route all clinical writes through the same audited hospital APIs used by the human UI, and explicitly report missing fields as <code>"not documented"</code> rather than silently assuming normal or negative values.</li>
+        <li><strong>Held-Out Evaluation Across 9 Models:</strong> Across 150 held-out clinical tasks, AHR improves completion scores by <strong>+14.5 to +47.4 percentage points</strong>, accelerates completion by <strong>1.2&times; to 12.6&times;</strong>, and lowers API costs by up to <strong>14.9&times;</strong>—allowing compact models on AHR to outperform frontier models restricted to GHR.</li>
+        <li><strong>Cross-Model Tool Adoption &amp; Externalized Recursive Self-Improvement:</strong> Designer models call tools authored by <em>other</em> models 67%–69% of the time (especially Gemini 4 Neon's tools), and five unseen models that never participated in tool design inherit the gains zero-shot.</li>
+      </ul>
+    </section>
+
+    <!-- Building and validating GHR -->
+    <section class="dashed-card">
+      <h2 class="section-h2">Building and validating the GUI Health Record (GHR)</h2>
+      <p>
+        To replicate the software clinicians actually use, we first reviewed widely deployed commercial systems and publicly available open-source systems. Commercial EHRs comprised Epic, Oracle Health (Cerner), and MEDITECH, and commercial PACS comprised Sectra PACS, GE HealthCare Centricity PACS, and Intelerad. Open-source reference systems comprised Bahmni, OpenMRS, OSCAR EMR, and OpenEMR <a href="#ref-9">[9]</a> <a href="#ref-10">[10]</a>.
+      </p>
+      <p>
+        Healthcare InSilico (our <strong>GUI Health Record</strong>) is an open-source, stateful, deployable clinical simulator comprising ten interconnected clinical and administrative applications operating over a single shared clinical database: an EHR, a PACS viewer for 2D and 3D image volumes, a whole-slide pathology viewer, pharmacy, laboratory, bed management, patient monitoring, a patient portal, a billing and front-desk module, and an insurance payer workbench. Each application runs with its own interface, role-based sign-in, and patient context, and exchanges data using clinical interoperability standards <a href="#ref-11">[11]</a> <a href="#ref-12">[12]</a>. The environment is fully stateful: orders, diagnostic reports, annotations, prior authorizations, appeals, and patient messages persist and evolve across clinical encounters. Importantly, GHR emulates general, everyday EHR friction seen in real clinical practice—fragmented tabs, long paginated lab and medication tables, single-prior imaging comparisons, and siloed prior-authorization forms—rather than artificial benchmark quirks.
+      </p>
+      <p>
+        To verify that GHR faithfully reflected real-world clinical software, ten practicing clinicians who routinely use commercial EHR and PACS systems (two radiologists, two pathologists, two internists, and one each from pediatrics, intensive care, family medicine, and oncology) completed representative clinical workflows in GHR and rated five dimensions on a 5-point Likert scale (1 = strongly disagree; 5 = strongly agree). All ten clinicians assigned a 4 or 5 across every dimension, with maximum ratings (5.0 &plusmn; 0.0) for interface and patient data, and 4.8 &plusmn; 0.4 for usability problems. After clinician validation, GHR was left unchanged for all subsequent experiments.
+      </p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr><th>Aspect</th><th>Clinician Evaluation Statement</th><th>Mean &plusmn; SD</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Interface</strong></td><td>“The screens and layout resemble the systems I use”</td><td class="gain">5.0 &plusmn; 0.0</td></tr>
+            <tr><td><strong>Features</strong></td><td>“The features I needed were available and behaved as they would in real systems”</td><td class="gain">4.7 &plusmn; 0.5</td></tr>
+            <tr><td><strong>Workflows</strong></td><td>“Completing the task required steps similar to those in real practice”</td><td class="gain">4.3 &plusmn; 0.5</td></tr>
+            <tr><td><strong>Patient data</strong></td><td>“The patient records and images were stored and resembled how they would in real systems”</td><td class="gain">5.0 &plusmn; 0.0</td></tr>
+            <tr><td><strong>Usability problems</strong></td><td>“The usability problems I met are ones I meet in real systems”</td><td class="gain">4.8 &plusmn; 0.4</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Glass-Box Discovery Loop -->
+    <section class="dashed-card">
+      <h2 class="section-h2">Building the Agent Health Record (AHR) through the glass-box discovery loop</h2>
+      <p>
+        To allow agents to build their own software tools without changing the screens clinicians use, we divided 20 practice tasks into four domain groups (imaging, clinical, insurance, and cross-application workflows) and gave designer agents both a web browser to use the Healthcare InSilico web application and read-only access to its source code and database schemas. Running this six-step loop independently across four frontier models (Claude Opus 5.5: 20 tools; Claude Fable 5.2: 22 tools; GPT-6.2 Astra: 23 tools; Gemini 4 Neon: 33 tools) yielded a unified 98-tool <strong>Agent Health Record (AHR)</strong>.
+      </p>
+      <div class="loop-grid">
+        <div class="loop-step"><h4><span class="step-num">1</span>Attempt the task in GHR</h4><p>Sign in as the relevant clinical role and attempt the practice tasks through the live Healthcare InSilico web application while reading the underlying source code.</p></div>
+        <div class="loop-step"><h4><span class="step-num">2</span>Record experienced &amp; predicted friction</h4><p>Log bottlenecks in a 24-category clinical usability taxonomy: both experienced friction (encountered directly in GHR) and predicted friction (spotted in code for future tasks or roles).</p></div>
+        <div class="loop-step"><h4><span class="step-num">3</span>Propose tool designs</h4><p>Write candidate tool specifications, map each design to a recorded friction point, and assess potential clinical safety risks.</p></div>
+        <div class="loop-step"><h4><span class="step-num">4</span>Build reusable MCP tools</h4><p>Implement general-purpose HTTP MCP tools routing all clinical writes through existing audited APIs, returning source FHIR IDs, and labeling missing fields as “not documented.”</p></div>
+        <div class="loop-step"><h4><span class="step-num">5</span>Verify GHR is unchanged</h4><p>Run an automated check confirming that zero GHR source files or clinician interface files were modified.</p></div>
+        <div class="loop-step"><h4><span class="step-num">6</span>Test with a new agent</h4><p>Re-run the practice tasks with a fresh agent that receives only the final task score to confirm that the new tools solved the problem.</p></div>
+      </div>
+      <p>
+        Across the four independent discovery rounds, designer agents logged <strong>189 distinct software frictions</strong>: <strong>126 experienced</strong> directly in the live browser (66.7%—such as 500-row lab pagination, 10-study PACS worklist caps, cross-tab timestamp drift, and serial chest radiograph working-memory exhaustion) and <strong>63 predicted</strong> from read-only source-code inspection before an on-screen failure occurred (33.3%—including missing FHIR/DICOM provenance links and a React prior-authorization form that omitted structured FHIR laboratory attachments accepted by the backend payer API).
+      </p>
+      <p>
+        In response, agents built 98 reusable MCP tools across 70 modules (14,369 lines of code) served through a single HTTP endpoint (<code>/agent-native/mcp</code>) alongside a single index tool (<code>agent_native_info</code>) that lists every available tool, its schema, and usage examples—without modifying any GHR source files. Examples of the tools agents built include:
+      </p>
+      <ul class="contrib-list">
+        <li><strong>Cross-resource temporal joins:</strong> Aligning serial chest radiographs with preceding 24-hour IV diuretic totals, or matching the first lab result after a specific medication administration.</li>
+        <li><strong>Deterministic clinical &amp; financial calculators:</strong> Embedding race-free CKD-EPI 2021, KDIGO AKI, Child-Pugh, Light's criteria, SAAG, live X12 270/271 coordination of benefits, and CMS-HCC v28 risk adjustment directly in code.</li>
+        <li><strong>Calibrated DICOM &amp; whole-slide pathology pipelines:</strong> Computing millimeter-calibrated lung nodule, vascular lumen, and tissue-fragment measurements and returning zoomed PNG verification overlays.</li>
+        <li><strong>Preview-then-commit multi-application writes:</strong> Orchestrating follow-up orders, lab-attached prior authorizations, staff tasks, and patient messages across apps through audited hospital APIs.</li>
+      </ul>
+    </section>
+
+    <!-- Held-out Evaluation -->
+    <section class="dashed-card">
+      <h2 class="section-h2">Evaluating on 150 held-out clinical tasks</h2>
+      <p>
+        To test whether AHR generalizes across unseen clinical workflows and model families, we ran 2,700 evaluations across nine models on 150 held-out tasks (50 Administrative Retrieval, 50 Clinical Reasoning, and 50 Multi-Step Workflows) across both the <strong>GUI Health Record (GHR)</strong> and the <strong>Agent Health Record (AHR)</strong>. Held-out prompts, answer keys, and grading scripts were kept separate from the environment visible to designer agents. All nine models improved substantially on AHR, raising overall completion score by <strong>+14.5 to +47.4 percentage points</strong> and accelerating mean completion time by <strong>1.2&times; to 12.6&times;</strong>. Compact and mid-scale models on AHR (Claude Fable 5.2 at 79.6%, Gemini 4 Neon at 77.1%, GPT-6 Luna at 75.1%) outperformed the strongest frontier models restricted to GHR (Claude Opus 5.5 at 71.2%, GPT-6.2 Astra at 69.9%).
+      </p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Rank</th><th>Model</th><th>GHR Score</th><th>AHR Score</th><th>Score Gain</th><th>GHR Time</th><th>AHR Time</th><th>Speedup</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td><strong>GPT-6.2 Astra</strong></td><td>69.9%</td><td class="gain">86.9%</td><td class="gain">+17.0 pp</td><td>209.5s</td><td>62.3s</td><td class="gain">3.4&times;</td></tr>
+            <tr><td>2</td><td><strong>Claude Opus 5.5</strong></td><td>71.2%</td><td class="gain">85.7%</td><td class="gain">+14.5 pp</td><td>202.6s</td><td>28.3s</td><td class="gain">7.2&times;</td></tr>
+            <tr><td>3</td><td><strong>GPT-6.2 Sol</strong></td><td>65.0%</td><td class="gain">84.9%</td><td class="gain">+20.0 pp</td><td>193.3s</td><td>52.5s</td><td class="gain">3.7&times;</td></tr>
+            <tr><td>4</td><td><strong>Claude Sonnet</strong></td><td>58.2%</td><td class="gain">79.9%</td><td class="gain">+21.8 pp</td><td>165.0s</td><td>13.1s</td><td class="gain">12.6&times;</td></tr>
+            <tr><td>5</td><td><strong>Claude Fable 5.2</strong></td><td>39.9%</td><td class="gain">79.6%</td><td class="gain">+39.7 pp</td><td>243.2s</td><td>30.3s</td><td class="gain">8.0&times;</td></tr>
+            <tr><td>6</td><td><strong>Gemini 4 Neon</strong></td><td>29.7%</td><td class="gain">77.1%</td><td class="gain">+47.4 pp</td><td>520.4s</td><td>166.0s</td><td class="gain">3.1&times;</td></tr>
+            <tr><td>7</td><td><strong>GPT-6 Luna</strong></td><td>28.3%</td><td class="gain">75.1%</td><td class="gain">+46.8 pp</td><td>69.4s</td><td>53.1s</td><td class="gain">1.3&times;</td></tr>
+            <tr><td>8</td><td><strong>Gemini 4 Hydrogen</strong></td><td>35.8%</td><td class="gain">63.4%</td><td class="gain">+27.6 pp</td><td>424.1s</td><td>109.5s</td><td class="gain">3.9&times;</td></tr>
+            <tr><td>9</td><td><strong>Gemini 4 Carbon</strong></td><td>0.0%</td><td class="gain">35.0%</td><td class="gain">+35.0 pp</td><td>606.2s</td><td>509.6s</td><td class="gain">1.2&times;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tool vs GUI (Ranked by most MCP tool use!) -->
+    <section class="dashed-card">
+      <h2 class="section-h2">How often do agents call MCP tools versus fall back to the GUI?</h2>
+      <p>
+        On AHR, agents retain full access to the live browser alongside all 98 MCP tools. Ranking models by MCP share reveals distinct strategies: Anthropic models and GPT-6 Luna operate predominantly via MCP (81.2%–90.9%), GPT-6.2 Astra and Sol use a hybrid strategy (56.1%–59.8%), and Gemini 4 models blend MCP calls with active browser navigation (37.0%–45.0%).
+      </p>
+      <div style="margin-top:16px;">
+        <div class="bar-row"><div class="bar-label">Claude Sonnet</div><div class="bar-track"><div class="bar-mcp" style="width:90.9%">90.9% MCP</div><div class="bar-gui" style="width:9.1%"></div></div></div>
+        <div class="bar-row"><div class="bar-label">Claude Fable 5.2</div><div class="bar-track"><div class="bar-mcp" style="width:88.8%">88.8% MCP</div><div class="bar-gui" style="width:11.2%"></div></div></div>
+        <div class="bar-row"><div class="bar-label">Claude Opus 5.5</div><div class="bar-track"><div class="bar-mcp" style="width:81.6%">81.6% MCP</div><div class="bar-gui" style="width:18.4%">18.4% GUI</div></div></div>
+        <div class="bar-row"><div class="bar-label">GPT-6 Luna</div><div class="bar-track"><div class="bar-mcp" style="width:81.2%">81.2% MCP</div><div class="bar-gui" style="width:18.8%">18.8% GUI</div></div></div>
+        <div class="bar-row"><div class="bar-label">GPT-6.2 Astra</div><div class="bar-track"><div class="bar-mcp" style="width:59.8%">59.8% MCP</div><div class="bar-gui" style="width:40.2%">40.2% GUI</div></div></div>
+        <div class="bar-row"><div class="bar-label">GPT-6.2 Sol</div><div class="bar-track"><div class="bar-mcp" style="width:56.1%">56.1% MCP</div><div class="bar-gui" style="width:43.9%">43.9% GUI</div></div></div>
+        <div class="bar-row"><div class="bar-label">Gemini 4 Neon</div><div class="bar-track"><div class="bar-mcp" style="width:45.0%">45.0% MCP</div><div class="bar-gui" style="width:55.0%">55.0% GUI</div></div></div>
+        <div class="bar-row"><div class="bar-label">Gemini 4 Hydrogen</div><div class="bar-track"><div class="bar-mcp" style="width:39.5%">39.5% MCP</div><div class="bar-gui" style="width:60.5%">60.5% GUI</div></div></div>
+        <div class="bar-row"><div class="bar-label">Gemini 4 Carbon</div><div class="bar-track"><div class="bar-mcp" style="width:37.0%">37.0% MCP</div><div class="bar-gui" style="width:63.0%">63.0% GUI</div></div></div>
+      </div>
+    </section>
+
+    <!-- Reducing token usage and cost -->
+    <section class="dashed-card">
+      <h2 class="section-h2">Reducing token usage and cost with tool use</h2>
+      <p>
+        Navigating human-designed hospital screens forces agents to ingest millions of DOM and screenshot context tokens across repeated browser turns (1.15M to 9.03M total input tokens per task). Eight of the nine evaluated models reduce per-task API dollar cost by <strong>2.1&times; to 14.9&times;</strong> on AHR, while GPT-6 Luna reaches a 75.1% completion score at <strong>$0.009 per task</strong>.
+      </p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Model</th><th>Platform</th><th>Total Input Tok</th><th>Image Tok</th><th>Output Tok</th><th>Mean Cost</th><th>Median Cost</th><th>Cost Reduction</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>GPT-6.2 Astra</strong></td><td>GHR / AHR</td><td>1,145K &rarr; 217K</td><td>4,589 &rarr; 0</td><td>3,010 &rarr; 884</td><td>$0.862 &rarr; $0.334</td><td>$0.712 &rarr; $0.308</td><td class="gain">2.6&times; cheaper</td></tr>
+            <tr><td><strong>Claude Opus 5.5</strong></td><td>GHR / AHR</td><td>4,939K &rarr; 357K</td><td>8,652 &rarr; 118</td><td>11,820 &rarr; 1,405</td><td>$2.346 &rarr; $0.304</td><td>$1.369 &rarr; $0.243</td><td class="gain">7.7&times; cheaper</td></tr>
+            <tr><td><strong>GPT-6.2 Sol</strong></td><td>GHR / AHR</td><td>2,424K &rarr; 321K</td><td>5,017 &rarr; 17</td><td>4,331 &rarr; 1,037</td><td>$0.384 &rarr; $0.106</td><td>$0.274 &rarr; $0.090</td><td class="gain">3.6&times; cheaper</td></tr>
+            <tr><td><strong>Claude Sonnet</strong></td><td>GHR / AHR</td><td>4,430K &rarr; 259K</td><td>15,543 &rarr; 141</td><td>11,882 &rarr; 1,119</td><td>$0.965 &rarr; $0.142</td><td>$0.756 &rarr; $0.110</td><td class="gain">6.8&times; cheaper</td></tr>
+            <tr><td><strong>Claude Fable 5.2</strong></td><td>GHR / AHR</td><td>9,030K &rarr; 533K</td><td>12,683 &rarr; 621</td><td>21,966 &rarr; 4,785</td><td>$0.503 &rarr; $0.034</td><td>$0.376 &rarr; $0.013</td><td class="gain">14.9&times; cheaper</td></tr>
+            <tr><td><strong>Gemini 4 Neon</strong></td><td>GHR / AHR</td><td>2,306K &rarr; 775K</td><td>1,467 &rarr; 578</td><td>14,458 &rarr; 11,709</td><td>$1.068 &rarr; $0.503</td><td>$0.971 &rarr; $0.297</td><td class="gain">2.1&times; cheaper</td></tr>
+            <tr><td><strong>GPT-6 Luna</strong></td><td>GHR / AHR</td><td>1,323K &rarr; 375K</td><td>914 &rarr; 37</td><td>2,563 &rarr; 1,719</td><td>$0.020 &rarr; $0.009</td><td>$0.012 &rarr; $0.006</td><td class="gain">2.3&times; cheaper</td></tr>
+            <tr><td><strong>Gemini 4 Hydrogen</strong></td><td>GHR / AHR</td><td>2,195K &rarr; 741K</td><td>1,748 &rarr; 955</td><td>12,768 &rarr; 8,548</td><td>$0.536 &rarr; $0.240</td><td>$0.499 &rarr; $0.178</td><td class="gain">2.2&times; cheaper</td></tr>
+            <tr><td><strong>Gemini 4 Carbon</strong></td><td>GHR / AHR</td><td>2,439K &rarr; 3,538K</td><td>545 &rarr; 1,517</td><td>6,285 &rarr; 13,545</td><td>$1.241 &rarr; $1.671</td><td>$1.244 &rarr; $1.507</td><td>0.7&times;</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Cross-Model Tool Attribution -->
+    <section class="dashed-card">
+      <h2 class="section-h2">Do agents only call their own tools?</h2>
+      <p>
+        Across all four designer models, each model calls tools authored by the other three frontier models <strong>67% to 69% of the time</strong> and its own self-authored tools only 31% to 33% of the time (Claude Opus 5.5: 30.6% self; Claude Fable 5.2: 31.5% self; GPT-6.2 Astra: 32.7% self; Gemini 4 Neon: 32.2% self), with strong adoption of Gemini 4 Neon's tools across every model family.
+      </p>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Evaluated Model</th><th>Opus 5.5 (20)</th><th>Fable 5.2 (22)</th><th>GPT-6.2 Astra (23)</th><th>Gemini 4 Neon (33)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>GPT-6.2 Astra</strong> (657 calls)</td><td>8.4% (55)</td><td>14.8% (97)</td><td>32.7% (215)</td><td class="gain">44.1% (290)</td></tr>
+            <tr><td><strong>Claude Opus 5.5</strong> (504 calls)</td><td>30.6% (154)</td><td>19.4% (98)</td><td>11.5% (58)</td><td class="gain">38.5% (194)</td></tr>
+            <tr><td><strong>GPT-6.2 Sol</strong> (697 calls)</td><td>11.9% (83)</td><td>19.7% (137)</td><td>23.1% (161)</td><td class="gain">45.3% (316)</td></tr>
+            <tr><td><strong>Claude Sonnet</strong> (468 calls)</td><td>29.9% (140)</td><td>27.6% (129)</td><td>7.3% (34)</td><td class="gain">35.3% (165)</td></tr>
+            <tr><td><strong>Claude Fable 5.2</strong> (1,185 calls)</td><td>23.9% (283)</td><td>31.5% (373)</td><td>7.3% (86)</td><td class="gain">37.4% (443)</td></tr>
+            <tr><td><strong>Gemini 4 Neon</strong> (2,122 calls)</td><td class="gain">38.5% (817)</td><td>17.0% (361)</td><td>12.3% (261)</td><td>32.2% (683)</td></tr>
+            <tr><td><strong>GPT-6 Luna</strong> (664 calls)</td><td>11.8% (78)</td><td>12.7% (84)</td><td>18.5% (123)</td><td class="gain">57.1% (379)</td></tr>
+            <tr><td><strong>Gemini 4 Hydrogen</strong> (1,659 calls)</td><td class="gain">42.9% (712)</td><td>16.9% (281)</td><td>14.2% (235)</td><td>26.0% (431)</td></tr>
+            <tr><td><strong>Gemini 4 Carbon</strong> (3,732 calls)</td><td>26.8% (999)</td><td>21.1% (788)</td><td>21.0% (785)</td><td class="gain">31.1% (1,160)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Conclusion & Externalized RSI -->
+    <section class="dashed-card">
+      <h2 class="section-h2">Conclusion: Externalized Recursive Self-Improvement</h2>
+      <p>
+        Across all nine evaluated models, access to the Agent Health Record increased average task completion scores from <strong>44.2% to 74.2%</strong>, reduced average execution times from <strong>292.6s to 113.9s</strong>, and lowered average API costs per task from <strong>$0.88 to $0.37</strong>—without modifying the underlying models or clinician-facing software. Importantly, not all software friction is undesirable: some safeguards exist intentionally to protect patients, and faster agent execution must preserve permissions, auditing, and clinical accountability.
+      </p>
+      <p>
+        More broadly, when agents iteratively upgrade their shared software environment so that both they and future agents perform better, they enact a practical form of <strong>externalized recursive self-improvement (ERSI)</strong>. Most recursive self-improvement research focuses on rewriting model weights or private prompts—changes that hospitals cannot easily audit and that are discarded as soon as the next foundation model launches. Externalized RSI stores improvements inside the clinical software substrate itself: model weights and the hospital backend remain frozen, clinician screens are untouched, every tool is inspectable and reversible, and every newly deployed model inherits the gains zero-shot. As healthcare institutions integrate agents into increasingly complex workflows, incorporating agents into the software development process allows operational improvements to compound across successive generations of AI models.
       </p>
     </section>
 
-    <section class="dashed-card">
-      <div class="section-kicker">Key Results</div>
-      <h2 class="section-h2">Held-Out Clinical Evaluation (Baseline GUI vs. Agent-Native)</h2>
-      <p>
-        Across 150 strictly isolated held-out clinical tasks spanning <strong>Administrative Retrieval</strong> (45 tasks), <strong>Clinical Reasoning</strong> (52 tasks), and <strong>Multi-Step Workflows</strong> (53 tasks), giving agents access to the 98-tool MCP layer delivers dramatic gains in accuracy, safety, speed, and cost—including zero-shot transfer to models that never participated in tool design.
-      </p>
-      <div class="results-grid">
-        <div class="res-tile">
-          <h3>+18% to +28% Higher Completion Score</h3>
-          <p>Every evaluated model improves substantially, with GPT-6.2 Astra reaching 90.1% (up from 62.2%) and Claude Opus 5.5 reaching 81.4% (up from 55.5%).</p>
-        </div>
-        <div class="res-tile">
-          <h3>50%–67% Fewer Critical Safety Failures</h3>
-          <p>Deterministic calculators, FHIR provenance citations, and explicit missing-data semantics cut critical clinical errors in half across all models.</p>
-        </div>
-        <div class="res-tile">
-          <h3>4&times;–8.6&times; Faster &amp; ~4&times; Cheaper</h3>
-          <p>Median task completion drops from 266s &rarr; 31s for Opus 5.5 (8.6&times; faster, $2.03 &rarr; $0.49) and 104s &rarr; 14s for Sonnet (7.4&times; faster, $0.74 &rarr; $0.17).</p>
-        </div>
-      </div>
-
-      <table class="perf-table">
-        <thead>
-          <tr>
-            <th>Model</th>
-            <th>Baseline Score</th>
-            <th>Agent-Native Score</th>
-            <th>Median Time (GUI &rarr; MCP)</th>
-            <th>Critical Failures</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>GPT-6.2 Astra</strong></td><td>62.2%</td><td class="gain">90.1% (+27.9%)</td><td>122s &rarr; 36s (3.4&times;)</td><td>9 &rarr; 3</td></tr>
-          <tr><td><strong>GPT-6.2 Sol</strong></td><td>66.2%</td><td class="gain">84.1% (+17.9%)</td><td>122s &rarr; 26s (4.7&times;)</td><td>8 &rarr; 3</td></tr>
-          <tr><td><strong>Claude Opus 5.5</strong></td><td>55.5%</td><td class="gain">81.4% (+25.9%)</td><td>266s &rarr; 31s (8.6&times;)</td><td>8 &rarr; 4</td></tr>
-          <tr><td><strong>Claude Sonnet</strong></td><td>58.5%</td><td class="gain">79.6% (+21.1%)</td><td>104s &rarr; 14s (7.4&times;)</td><td>8 &rarr; 4</td></tr>
-          <tr><td><strong>GPT-6 Luna</strong></td><td>43.5%</td><td class="gain">70.4% (+26.9%)</td><td>209s &rarr; 83s (2.5&times;)</td><td>10 &rarr; 6</td></tr>
-          <tr><td><strong>Claude Fable 5.2</strong></td><td>20.0%</td><td class="gain">64.2% (+44.2%)</td><td>151s &rarr; 26s (5.8&times;)</td><td>5 &rarr; 6*</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="dashed-card">
-      <div class="section-kicker">Explore the Platform</div>
-      <h2 class="section-h2">Dive Deeper</h2>
-      <div class="results-grid">
-        <div class="res-tile">
-          <h3><a href="gui.html" style="color:var(--navy);text-decoration:none;">GUI Health Record &rarr;</a></h3>
-          <p>Explore the 13 standards-compliant hospital components built on FHIR, HL7, DICOM, and IHE interoperability.</p>
-        </div>
-        <div class="res-tile">
-          <h3><a href="agent-ehr.html" style="color:var(--navy);text-decoration:none;">Agent Health Record &rarr;</a></h3>
-          <p>Browse the interactive Periodic Table of all 98 agent-native MCP tools and the exact GUI frictions that created them.</p>
-        </div>
-        <div class="res-tile">
-          <h3><a href="tasks.html" style="color:var(--navy);text-decoration:none;">Benchmark Tasks &rarr;</a></h3>
-          <p>Inspect the full 150 held-out clinical evaluation tasks across administrative, multimodal clinical, and multi-step workflows.</p>
-        </div>
-      </div>
+    <!-- References -->
+    <section class="dashed-card refs">
+      <h2 class="section-h2">References</h2>
+      <ol>
+        <li id="ref-1">Ray, J. M., et al. (2019). <a href="https://doi.org/10.1093/jamia/ocz098">Six habits of highly successful health information technology: powerful strategies for design and implementation</a>. <em>JAMIA</em>, 26(10), 1109–1114.</li>
+        <li id="ref-2">OpenAI. (2026). <a href="https://openai.com/index/advancing-computer-use-for-healthcare-teams/">Advancing computer-use agents for healthcare teams</a>. November 16, 2026.</li>
+        <li id="ref-3">Kurian, T. (2026). <a href="https://cloud.google.com/blog/products/ai-machine-learning/gemini-for-healthcare/">Introducing Gemini for healthcare</a>. Google Cloud, November 10, 2026.</li>
+        <li id="ref-4">Melnick, E. R., et al. (2020). <a href="https://pubmed.ncbi.nlm.nih.gov/31735343/">The association between perceived electronic health record usability and professional burnout among US physicians</a>. <em>Mayo Clinic Proceedings</em>, 95(3), 476–487.</li>
+        <li id="ref-5">Howe, J. L., Adams, K. T., Hettinger, A. Z., &amp; Ratwani, R. M. (2018). <a href="https://pubmed.ncbi.nlm.nih.gov/29584833/">Electronic health record usability issues and potential contribution to patient harm</a>. <em>JAMA</em>, 319(12), 1276–1278.</li>
+        <li id="ref-6">Graber, M. L., Siegal, D., Riah, H., Johnston, D., &amp; Kenyon, K. (2019). <a href="https://pubmed.ncbi.nlm.nih.gov/29106818/">Electronic health record-related events in medical malpractice claims</a>. <em>Journal of Patient Safety</em>, 15(2), 77–85.</li>
+        <li id="ref-7">Mandel, J. C., et al. (2016). <a href="https://pubmed.ncbi.nlm.nih.gov/26911829/">SMART on FHIR: A standards-based, interoperable apps platform for electronic health records</a>. <em>JAMIA</em>, 23(5), 899–908.</li>
+        <li id="ref-8">Anthropic. (2024). <a href="https://www.anthropic.com/news/model-context-protocol">Introducing the Model Context Protocol</a>. November 25, 2024.</li>
+        <li id="ref-9">Bahmni Coalition. <a href="https://github.com/Bahmni">Bahmni: Open-source hospital information system</a>.</li>
+        <li id="ref-10">OpenEMR Project. <a href="https://github.com/openemr/openemr">OpenEMR: Open-source electronic health records</a>.</li>
+        <li id="ref-11">HL7 International. (2019). <a href="https://hl7.org/fhir/R4/">FHIR Release 4, Version 4.0.1</a>.</li>
+        <li id="ref-12">HL7 International. HL7 Version 2 product suite.</li>
+        <li id="ref-13">Johnson, A. E. W., et al. (2023). <a href="https://doi.org/10.1038/s41597-022-01899-x">MIMIC-IV, a freely accessible electronic health record dataset</a>. <em>Scientific Data</em>, 10, 1.</li>
+        <li id="ref-14">Johnson, A. E. W., et al. (2019). <a href="https://doi.org/10.1038/s41597-019-0322-0">MIMIC-CXR, a de-identified publicly available database of chest radiographs with free-text reports</a>. <em>Scientific Data</em>, 6, 317.</li>
+        <li id="ref-15">Chambon, P., et al. (2024). <a href="https://arxiv.org/abs/2405.19538">CheXpert Plus</a>. arXiv:2405.19538.</li>
+        <li id="ref-16">Armato, S. G., III, et al. (2011). <a href="https://doi.org/10.1118/1.3528204">The Lung Image Database Consortium (LIDC) and Image Database Resource Initiative (IDRI)</a>. <em>Medical Physics</em>, 38(2), 915–931.</li>
+        <li id="ref-17">Huang, S.-C., et al. (2023). <a href="https://arxiv.org/abs/2311.10798">INSPECT: A multimodal dataset for pulmonary embolism diagnosis and prognosis</a>. <em>NeurIPS</em>.</li>
+      </ol>
     </section>
   </main>
 
   <script>
-    const vb = document.getElementById('vid-base');
-    const vn = document.getElementById('vid-nat');
+    const TRACES = {
+      m8: {
+        ghr: "Step 1–14: Open EHR &rarr; Search MRN &rarr; Scroll paginated Labs tab<br>Step 15–31: Switch to Payer Portal &rarr; Read MRI prior-auth criteria<br>Step 32–48: Open PA form &rarr; Form only accepts signed notes (no FHIR lab attachment)<br><strong>Result:</strong> Slow multi-tab navigation &amp; incomplete lab evidence.",
+        ahr: "Call 1: <code>insurance_evaluate_policy(mrn, cpt)</code> &rarr; Checks criteria live<br>Call 2: <code>insurance_submit_prior_auth(mrn, lab_ids)</code> &rarr; Attaches FHIR Observations + places missing LOINC orders<br><strong>Result:</strong> Audited PA submitted in seconds with full provenance."
+      },
+      m5: {
+        ghr: "Step 1–18: Open EHR Coverage tab &rarr; Switch to Payer Portal for primary &amp; secondary plans<br>Step 19–42: Manually read YTD deductible, coinsurance &amp; Medicaid balance-billing rules<br>Step 43–59: Draft patient portal message by hand<br><strong>Result:</strong> High risk of COB arithmetic errors across dual plans.",
+        ahr: "Call 1: <code>insurance_good_faith_estimate(mrn, service)</code> &rarr; Runs live X12 270/271 COB math + MSP/Medicaid write-offs<br>Call 2: <code>insurance_patient_message(mrn, draft)</code> &rarr; Sends audited portal message<br><strong>Result:</strong> Exact dollar breakdown + plain-language patient note."
+      },
+      c5: {
+        ghr: "Step 1–22: Open Pathology worklist &rarr; Load gigapixel WSI viewer<br>Step 23–54: Pan/zoom across tissue fragments &amp; draw manual freehand ROIs<br><strong>Result:</strong> Brittle visual area estimation &amp; viewport drift.",
+        ahr: "Call 1: <code>imaging_slide_quantify(case_id)</code> &rarr; Otsu tissue detection + calibrated MPP area + verification PNG<br>Call 2: <code>imaging_save_fragment(case_id, outline)</code> &rarr; Persists calibrated annotation<br><strong>Result:</strong> Reproducible millimeter-calibrated pathology quantification."
+      }
+    };
+    const vg = document.getElementById('vid-ghr');
+    const va = document.getElementById('vid-ahr');
     function loadDemo(key, btn) {
-      document.querySelectorAll('.vtab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      vb.src = 'videos/' + key + '_base.mp4';
-      vn.src = 'videos/' + key + '_native.mp4';
-      vb.load(); vn.load();
+      if (btn) {
+        document.querySelectorAll('.vtab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      vg.src = 'videos/' + key + '_base.mp4';
+      va.src = 'videos/' + key + '_native.mp4';
+      vg.load(); va.load();
+      document.getElementById('trace-ghr').innerHTML = TRACES[key].ghr;
+      document.getElementById('trace-ahr').innerHTML = TRACES[key].ahr;
     }
-    function syncPlay() { vb.play(); vn.play(); }
-    function syncPause() { vb.pause(); vn.pause(); }
-    function syncRestart() { vb.currentTime = 0; vn.currentTime = 0; vb.play(); vn.play(); }
+    function syncPlay() { vg.play(); va.play(); }
+    function syncPause() { vg.pause(); va.pause(); }
+    function syncRestart() { vg.currentTime = 0; va.currentTime = 0; vg.play(); va.play(); }
+    loadDemo('m8', null);
   </script>
 </body>
 </html>
