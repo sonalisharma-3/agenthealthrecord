@@ -7,7 +7,7 @@
   <style>
     
 :root {
-  --ink: #1b2240;
+  --ink: #1d1d1f;
   --periwinkle: #A3CCFF;
   --periwinkle-dark: #2563eb;
   --periwinkle-soft: #eef6ff;
@@ -16,7 +16,7 @@
   --lavender-bg: #faf5fd;
   --blush: #FFDEDE;
   --text: #1f2433;
-  --muted: #586079;
+  --muted: #6e6e73;
   --border: #e6eaf2;
   --card-bg: #ffffff;
 }
@@ -31,7 +31,7 @@ body {
 a { color: var(--periwinkle-dark); }
 .top-nav {
   position: sticky; top: 0; z-index: 1000;
-  background: rgba(255,255,255,0.92);
+  background: rgba(255,255,255,0.82);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid #eceef8;
 }
@@ -39,19 +39,18 @@ a { color: var(--periwinkle-dark); }
   max-width: 1180px; margin: 0 auto; padding: 13px 24px;
   display: flex; align-items: center; justify-content: flex-end;
 }
-.nav-pills { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.nav-pills { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; background: #f2f2f7; padding: 4px; border-radius: 999px; }
 .nav-pill {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 8px 18px; border-radius: 999px;
-  font-size: 0.88rem; font-weight: 600; text-decoration: none;
-  color: var(--ink); background: #ffffff; border: 1px solid #dfe3f5;
-  box-shadow: 0 1px 2px rgba(79,70,229,0.05);
-  transition: all 0.15s ease;
+  padding: 7px 16px; border-radius: 999px;
+  font-size: 0.85rem; font-weight: 600; text-decoration: none;
+  color: #1d1d1f; background: transparent; border: none;
+  transition: all 0.16s ease;
 }
 .nav-pill:hover { border-color: var(--purple-light); background: var(--lavender-bg); transform: translateY(-1px); }
 .nav-pill.active {
-  background: #1b2240; color: #ffffff; border-color: #1b2240;
-  box-shadow: 0 4px 12px rgba(27,34,64,0.18);
+  background: #1d1d1f; color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
 }
 .hero-wrap {
   background: linear-gradient(125deg, rgba(163,204,255,0.28) 0%, rgba(231,208,242,0.22) 50%, rgba(255,222,222,0.28) 100%);
