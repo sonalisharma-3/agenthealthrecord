@@ -439,9 +439,7 @@ a { color: var(--periwinkle-dark); }
           <div class="tl-left">
             <button class="vbtn primary" id="btn-play" onclick="togglePlay()">&#9654; Play</button>
             <button class="vbtn" onclick="syncRestart()">&#8634; Restart</button>
-            <button class="vbtn spd" onclick="setSpeed(1, this)">1&times;</button>
-            <button class="vbtn spd active" onclick="setSpeed(2, this)">2&times;</button>
-            <button class="vbtn spd" onclick="setSpeed(4, this)">4&times;</button>
+            <span style="font-size:0.80rem;font-weight:600;color:#6e6e73;margin-left:6px;">Videos shown at 2&times; speed</span>
           </div>
           <div style="font-size:0.84rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;" id="tl-time">00:00 / 00:00</div>
         </div>
