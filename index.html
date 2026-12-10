@@ -307,6 +307,52 @@ a { color: var(--periwinkle-dark); }
     }
     .sm-skip:hover { background: rgba(255,255,255,0.16); color: #fff; }
 
+  
+    .fig-panel {
+      background: #ffffff; border: 1.5px dashed #d5dcef; border-radius: 20px;
+      padding: 22px 24px; margin: 22px 0;
+    }
+    .fig-head { font-size: 0.96rem; margin-bottom: 16px; color: #475467; }
+    .fig-head strong { color: #1d1d1f; font-weight: 800; }
+    .fig-head .fh-accent { color: #4f6ef7; font-weight: 800; }
+    .ghr-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 820px) { .ghr-shots { grid-template-columns: 1fr; } }
+    .ghr-win { border: 1px solid #dfe4f2; border-radius: 12px; overflow: hidden; background: #fff; }
+    .ghr-win-bar { background: #f6f8fc; padding: 6px 10px; font-size: 0.76rem; font-weight: 800; color: #334155; border-bottom: 1px solid #e6ebf5; display: flex; align-items: center; gap: 6px; }
+    .ghr-win img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
+    .also-strip { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 14px; font-size: 0.78rem; color: #64748b; }
+    .also-pill { padding: 3px 11px; border-radius: 999px; border: 1px solid #dbe4f8; background: #f5f8ff; color: #3b5bdb; font-weight: 600; }
+    .loop-cycle {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; position: relative;
+    }
+    @media (max-width: 820px) { .loop-cycle { grid-template-columns: 1fr; } }
+    .lc-card {
+      border-radius: 14px; padding: 14px 16px; border: 1.5px solid transparent;
+    }
+    .lc-1 { background: #fff1f2; border-color: #fecdd3; }
+    .lc-2 { background: #fffbeb; border-color: #fde68a; }
+    .lc-3 { background: #f0fdf4; border-color: #bbf7d0; }
+    .lc-4 { background: #ecfeff; border-color: #a5f3fc; }
+    .lc-5 { background: #eff6ff; border-color: #bfdbfe; }
+    .lc-6 { background: #f5f3ff; border-color: #ddd6fe; }
+    .lc-num { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: #1d1d1f; color: #fff; font-size: 0.74rem; font-weight: 800; align-items: center; justify-content: center; margin-right: 7px; }
+    .lc-card h4 { margin: 0 0 5px; font-size: 0.88rem; color: #1d1d1f; display: flex; align-items: center; }
+    .lc-card p { margin: 0; font-size: 0.80rem; color: #475467; line-height: 1.45; }
+    .dual-arch { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; }
+    @media (max-width: 880px) { .dual-arch { grid-template-columns: 1fr; } }
+    .da-stack { display: flex; flex-direction: column; gap: 10px; }
+    .da-top { background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; }
+    .da-mid { text-align: center; font-size: 0.76rem; font-weight: 700; color: #64748b; letter-spacing: 0.03em; }
+    .da-bot { background: #f0f8ff; border: 1.5px solid #bae6fd; border-radius: 14px; padding: 14px 16px; }
+    .da-suites { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    @media (max-width: 680px) { .da-suites { grid-template-columns: repeat(2, 1fr); } }
+    .da-suite { background: #fff; border: 1px solid #dbeafe; border-radius: 10px; padding: 8px 10px; font-size: 0.72rem; }
+    .da-suite strong { display: block; color: #1e40af; margin-bottom: 4px; font-size: 0.76rem; }
+    .da-eval { background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+    .da-vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin-top: 14px; }
+    .da-box { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 12px 8px; font-size: 0.78rem; font-weight: 800; color: #1d1d1f; }
+    .da-box.ahr { border-color: #85B5FF; background: #f2f9ff; color: #1e40af; }
+
   </style>
 </head>
 <body>
@@ -522,14 +568,70 @@ a { color: var(--periwinkle-dark); }
       <p>
         To allow agents to build their own software tools without changing the screens clinicians use, we divided 20 practice tasks into four domain groups (imaging, clinical, insurance, and cross-application workflows) and gave designer agents both a web browser to use the GUI Health Record (GHR) web application and read-only access to its source code and database schemas. Running this six-step loop independently across four frontier models (Claude Opus 5.5: 20 tools; Claude Fable 5.2: 22 tools; GPT-6.2 Astra: 23 tools; Gemini 4 Neon: 33 tools) yielded a unified 98-tool <strong>Agent Health Record (AHR)</strong>.
       </p>
-      <div class="loop-grid">
-        <div class="loop-step"><h4><span class="step-num">1</span>Attempt the task in GHR</h4><p>Sign in as the relevant clinical role and attempt the practice tasks through the live GUI Health Record (GHR) web application while reading the underlying source code.</p></div>
-        <div class="loop-step"><h4><span class="step-num">2</span>Record experienced &amp; predicted friction</h4><p>Log bottlenecks in a 24-category clinical usability taxonomy: both experienced friction (encountered directly in GHR) and predicted friction (spotted in code for future tasks or roles).</p></div>
-        <div class="loop-step"><h4><span class="step-num">3</span>Propose tool designs</h4><p>Write candidate tool specifications, map each design to a recorded friction point, and assess potential clinical safety risks.</p></div>
-        <div class="loop-step"><h4><span class="step-num">4</span>Build reusable MCP tools</h4><p>Implement general-purpose HTTP MCP tools routing all clinical writes through existing audited APIs, returning source FHIR IDs, and labeling missing fields as “not documented.”</p></div>
-        <div class="loop-step"><h4><span class="step-num">5</span>Verify GHR is unchanged</h4><p>Run an automated check confirming that zero GHR source files or clinician interface files were modified.</p></div>
-        <div class="loop-step"><h4><span class="step-num">6</span>Test with a new agent</h4><p>Re-run the practice tasks with a fresh agent that receives only the final task score to confirm that the new tools solved the problem.</p></div>
+      
+      <!-- Figure 1a: GUI Health Record (GHR) -->
+      <div class="fig-panel">
+        <div class="fig-head"><strong>a</strong> <span class="fh-accent">GUI Health Record (GHR)</span> emulates the clinical applications used across hospital and clinic workflows</div>
+        <div class="ghr-shots">
+          <div class="ghr-win"><div class="ghr-win-bar">EHR</div><img src="EHR.png" alt="EHR" /></div>
+          <div class="ghr-win"><div class="ghr-win-bar">PACS</div><img src="Radiology.png" alt="PACS" /></div>
+          <div class="ghr-win"><div class="ghr-win-bar">WSI Pathology</div><img src="WSI Pathology.png" alt="WSI Pathology" /></div>
+        </div>
+        <div class="also-strip">
+          <span>Also:</span>
+          <span class="also-pill">Pharmacy</span><span class="also-pill">Laboratory</span><span class="also-pill">Ward</span>
+          <span class="also-pill">Insurance payer</span><span class="also-pill">Patient portal</span><span class="also-pill">Front desk</span><span class="also-pill">Billing</span>
+        </div>
       </div>
+
+      <!-- Figure 1b: Glass-Box Discovery Loop -->
+      <div class="fig-panel">
+        <div class="fig-head"><strong>b</strong> <span class="fh-accent">Glass-Box Discovery Loop</span> agents use the live GUI Health Record while inspecting read-only code to build reusable MCP tools</div>
+        <div class="loop-cycle">
+          <div class="lc-card lc-1"><h4><span class="lc-num">1</span>Attempt practice task in GHR</h4><p>Sign in as the clinical role and attempt practice tasks through the live GHR web application.</p></div>
+          <div class="lc-card lc-2"><h4><span class="lc-num">2</span>Experienced &amp; predicted friction</h4><p>Log GUI bottlenecks encountered directly plus code-visible risks for future tasks and roles.</p></div>
+          <div class="lc-card lc-3"><h4><span class="lc-num">3</span>Propose a solution</h4><p>Specify candidate MCP tool designs, provenance rules, and clinical safety checks.</p></div>
+          <div class="lc-card lc-4"><h4><span class="lc-num">4</span>Implement MCP tools</h4><p>Build reusable HTTP MCP tools routing all writes through existing audited hospital APIs.</p></div>
+          <div class="lc-card lc-5"><h4><span class="lc-num">5</span>Verify GHR unchanged &amp; retry</h4><p>Confirm zero GHR files were altered and re-run the same task using the new tools.</p></div>
+          <div class="lc-card lc-6"><h4><span class="lc-num">6</span>Measure the outcome</h4><p>Evaluate with a fresh agent receiving score-only feedback to confirm the friction is resolved.</p></div>
+        </div>
+      </div>
+
+      <!-- Figure 1c: Dual-Interface Architecture & Evaluation -->
+      <div class="fig-panel">
+        <div class="fig-head"><strong>c</strong> <span class="fh-accent">Dual-Interface Architecture &amp; Evaluation</span> GUI-preserving human desktop on top, parallel Agent Health Record underneath, evaluated on 150 held-out tasks</div>
+        <div class="dual-arch">
+          <div class="da-stack">
+            <div class="da-top">
+              <strong style="font-size:0.86rem;color:#1d1d1f;">GUI Health Record (GHR)</strong>
+              <span style="font-size:0.80rem;color:#64748b;margin-left:8px;">Untouched clinical desktop clinicians already know (EHR, PACS, WSI, Payer, Portal)</span>
+            </div>
+            <div class="da-mid">&uarr;&darr; same audited backend, FHIR records, RBAC &amp; AuditEvents &uarr;&darr;</div>
+            <div class="da-bot">
+              <strong style="font-size:0.86rem;color:#1e40af;">Agent Health Record (AHR)</strong>
+              <span style="font-size:0.80rem;color:#475467;margin-left:8px;">98 parallel MCP tools built via glass-box practice</span>
+              <div class="da-suites">
+                <div class="da-suite"><strong>Imaging (24)</strong>CT nodule screen<br>Serial CXR timeline<br>PACS annotations<br>WSI tissue area</div>
+                <div class="da-suite"><strong>Clinical (28)</strong>Untruncated labs<br>eMAR reconcile<br>CKD / AKI staging<br>Causal exposure</div>
+                <div class="da-suite"><strong>Insurance (22)</strong>Policy evaluation<br>Lab-attached PA<br>Denial appeals<br>Good faith est.</div>
+                <div class="da-suite"><strong>Cross-App (24)</strong>Batch CXR triage<br>Incidental f/u<br>HCC v28 coding<br>Trial pre-screen</div>
+              </div>
+            </div>
+          </div>
+          <div class="da-eval">
+            <div>
+              <div style="font-weight:800;font-size:0.90rem;color:#166534;">Evaluate on 150 held-out tasks</div>
+              <div style="font-size:0.80rem;color:#475467;margin-top:4px;">Same 9 models, same isolated clinical database, identical time limits</div>
+            </div>
+            <div class="da-vs">
+              <div class="da-box">GUI Health Record<br><span style="font-weight:500;font-size:0.72rem;color:#64748b;">Human Browser Only</span></div>
+              <div style="font-weight:800;color:#64748b;font-size:0.85rem;">VS</div>
+              <div class="da-box ahr">Agent Health Record<br><span style="font-weight:500;font-size:0.72rem;color:#2563eb;">Browser + 98 MCP Tools</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <p>
         Across the four independent discovery rounds, designer agents logged <strong>189 distinct software frictions</strong>: <strong>126 experienced</strong> directly in the live browser (66.7%, such as 500-row lab pagination, 10-study PACS worklist caps, cross-tab timestamp drift, and serial chest radiograph working-memory exhaustion) and <strong>63 predicted</strong> from read-only source-code inspection before an on-screen failure occurred (33.3%, including missing FHIR/DICOM provenance links and a React prior-authorization form that omitted structured FHIR laboratory attachments accepted by the backend payer API).
       </p>
