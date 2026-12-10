@@ -320,7 +320,7 @@ a { color: var(--periwinkle-dark); }
             <span class="sm-title">clinical-workstation — zsh</span>
           </div>
           <div class="sm-line"><span class="sm-prompt">&gt;</span><span id="sm-typed"></span><span class="sm-cursor"></span></div>
-          <div class="sm-sub" id="sm-sub">&#10003; Launching Dual-Interface Platform (GHR + 98-Tool AHR)...</div>
+          
         </div>
       </div>
       <div class="sm-base"></div>
@@ -1148,16 +1148,15 @@ a { color: var(--periwinkle-dark); }
         if (sp) sp.style.display = 'none';
         return;
       }
-      const phrase = "Letting Agents Redesign EHR & Clinical Software";
+      const phrase = "Letting Agents Redesign Clinical Software";
       setTimeout(() => mac.classList.add('zoom-in'), 120);
       let i = 0;
       const iv = setInterval(() => {
         typed.textContent = phrase.slice(0, ++i);
         if (i >= phrase.length) {
           clearInterval(iv);
-          setTimeout(() => sub.classList.add('show'), 220);
-          setTimeout(() => mac.classList.add('zoom-through'), 950);
-          setTimeout(finishSplash, 1450);
+                    setTimeout(() => mac.classList.add('zoom-through'), 450);
+          setTimeout(finishSplash, 950);
         }
       }, 36);
     })();
