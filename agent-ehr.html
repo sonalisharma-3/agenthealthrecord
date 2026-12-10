@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent Health Record — Periodic Table of 98 MCP Tools</title>
+  <style>
+    
+:root {
+  --navy: #1b2240;
+  --rose: #f05a7e;
+  --text: #1e242b;
+  --muted: #5a6475;
+  --border: #e5e7eb;
+  --card-bg: #ffffff;
+  --lav: #b8b5f0;
+  --blue: #a3c4fa;
+  --pink: #f6b5d2;
+  --sage: #b7db9e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: #ffffff;
+  line-height: 1.6;
+}
+.top-nav {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #eef0f4;
+}
+.top-nav-inner {
+  max-width: 1180px; margin: 0 auto; padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.brand {
+  font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em;
+  color: var(--navy); text-decoration: none;
+}
+.brand span { color: var(--rose); }
+.nav-pills { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 18px; border-radius: 999px;
+  font-size: 0.88rem; font-weight: 600; text-decoration: none;
+  color: var(--text); background: #ffffff; border: 1px solid #e2e6ee;
+  box-shadow: 0 1px 2px rgba(16,24,40,0.04);
+  transition: all 0.15s ease;
+}
+.nav-pill:hover { border-color: #cbd2df; transform: translateY(-1px); }
+.nav-pill.active {
+  background: var(--navy); color: #ffffff; border-color: var(--navy);
+  box-shadow: 0 4px 12px rgba(27,34,64,0.18);
+}
+.nav-pill.accent {
+  background: var(--rose); color: #ffffff; border-color: var(--rose);
+}
+.hero-wrap {
+  background: linear-gradient(125deg, #eef0ff 0%, #ffffff 48%, #fff0f3 100%);
+  padding: 56px 24px 44px;
+  border-bottom: 1px solid #f0f2f6;
+}
+.hero-inner { max-width: 980px; margin: 0 auto; text-align: center; }
+.hero-title {
+  font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+  font-weight: 850; letter-spacing: -0.03em; line-height: 1.12;
+  color: var(--navy); margin: 0 0 16px;
+}
+.hero-sub {
+  font-size: 1.12rem; color: var(--muted); max-width: 740px; margin: 0 auto 24px;
+}
+.authors {
+  font-size: 0.98rem; font-weight: 600; color: var(--text); margin-bottom: 8px;
+}
+.authors sup { color: var(--rose); font-weight: 700; }
+.affils {
+  font-size: 0.84rem; color: var(--muted); line-height: 1.55; margin-bottom: 28px;
+}
+.stat-strip {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 14px; max-width: 860px; margin: 0 auto;
+}
+.stat-card {
+  background: #ffffff; border: 1px solid #e8ebf2; border-radius: 14px;
+  padding: 16px 14px; box-shadow: 0 2px 8px rgba(16,24,40,0.04);
+}
+.stat-val { font-size: 1.45rem; font-weight: 800; color: var(--navy); line-height: 1.15; }
+.stat-lbl { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.container { max-width: 1120px; margin: 0 auto; padding: 40px 24px 72px; }
+.dashed-card {
+  background: #ffffff; border: 1.5px dashed #d0d5dd; border-radius: 20px;
+  padding: 28px 32px; margin-bottom: 28px;
+}
+.section-kicker {
+  font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--rose); margin-bottom: 6px;
+}
+.section-h2 {
+  font-size: 1.65rem; font-weight: 800; color: var(--navy); margin: 0 0 14px; letter-spacing: -0.02em;
+}
+
+    .pt-controls {
+      display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; margin-bottom: 20px;
+    }
+    .pt-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .fbtn {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid #d9dee8;
+      background: #fff; font-weight: 600; font-size: 0.84rem; cursor: pointer; color: var(--text);
+    }
+    .fbtn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .pt-search {
+      padding: 8px 14px; border-radius: 999px; border: 1px solid #d0d5dd;
+      font-size: 0.88rem; min-width: 240px; outline: none;
+    }
+    .pt-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(142px, 1fr)); gap: 10px;
+    }
+    .pt-tile {
+      border-radius: 12px; padding: 12px 10px; cursor: pointer;
+      border: 1.5px solid transparent; transition: transform 0.14s ease, box-shadow 0.14s ease;
+      position: relative;
+    }
+    .pt-tile:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(27,34,64,0.10); }
+    .pt-tile.k-clinical  { background: #f2f1fe; border-color: #d6d3fa; }
+    .pt-tile.k-imaging   { background: #eef5ff; border-color: #c8defe; }
+    .pt-tile.k-insurance { background: #fff0f6; border-color: #fad0e2; }
+    .pt-tile.k-crossapp  { background: #f1faec; border-color: #cde8bd; }
+    .pt-tile.k-discovery { background: #f4f6f9; border-color: #d8dee6; }
+    .pt-num { font-size: 0.68rem; font-weight: 700; color: var(--muted); }
+    .pt-sym { font-size: 1.35rem; font-weight: 850; color: var(--navy); line-height: 1.1; margin: 2px 0 4px; }
+    .pt-name {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.68rem; color: #334155; word-break: break-word; line-height: 1.25;
+    }
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.45);
+      z-index: 2000; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: #fff; border-radius: 18px; max-width: 560px; width: 100%;
+      padding: 26px 28px; box-shadow: 0 20px 50px rgba(15,23,42,0.22);
+    }
+    .modal-close {
+      float: right; border: none; background: #f1f5f9; border-radius: 999px;
+      width: 30px; height: 30px; cursor: pointer; font-weight: 700;
+    }
+    .modal-suite { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--rose); }
+    .modal-title { font-family: ui-monospace, monospace; font-size: 1.15rem; font-weight: 800; color: var(--navy); margin: 6px 0 14px; word-break: break-all; }
+    .modal-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin: 12px 0 4px; }
+  </style>
+</head>
+<body>
+  
+<header class="top-nav">
+  <div class="top-nav-inner">
+    <a href="index.html" class="brand">Agents<span>Redesign</span></a>
+    <nav class="nav-pills">
+      <a href="index.html" class="nav-pill">Overview</a>
+      <a href="gui.html" class="nav-pill">GUI Health Record</a>
+      <a href="agent-ehr.html" class="nav-pill active">Agent Health Record</a>
+      <a href="tasks.html" class="nav-pill">Benchmark Tasks</a>
+    </nav>
+  </div>
+</header>
+
+  <section class="hero-wrap">
+    <div class="hero-inner">
+      <h1 class="hero-title">Agent Health Record</h1>
+      <p class="hero-sub">
+        Interactive Periodic Table of all 98 Agent-Native MCP Tools (plus live self-discovery). Click any element to inspect what the tool does and the exact GUI friction that caused frontier agents to invent it.
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="dashed-card">
+      <div class="pt-controls">
+        <div class="pt-filters">
+          <button class="fbtn active" onclick="setFilter('all', this)">All (98)</button>
+          <button class="fbtn" onclick="setFilter('clinical', this)">Clinical Chart (28)</button>
+          <button class="fbtn" onclick="setFilter('imaging', this)">Imaging &amp; Pathology (24)</button>
+          <button class="fbtn" onclick="setFilter('insurance', this)">Insurance &amp; Payer (22)</button>
+          <button class="fbtn" onclick="setFilter('crossapp', this)">Cross-App (24)</button>
+        </div>
+        <input class="pt-search" id="pt-search" type="text" placeholder="Search tools or frictions..." oninput="renderGrid()" />
+      </div>
+      <div class="pt-grid" id="pt-grid"></div>
+    </section>
+  </main>
+
+  <div class="modal-bg" id="modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+      <div class="modal-suite" id="m-suite"></div>
+      <div class="modal-title" id="m-name"></div>
+      <div class="modal-label">What This Tool Does</div>
+      <div id="m-desc"></div>
+      <div class="modal-label">Triggering GUI / Architectural Friction</div>
+      <div id="m-fric"></div>
+    </div>
+  </div>
+
+  <script>
+    const TOOLS = [{"name": "agent_native_info", "sym": "An", "suite": "Platform Infrastructure & Discovery", "key": "discovery", "desc": "Live platform manifest (/agent-native/info) listing every tool, schema, example, and changelog.", "fric": "Newly connected agents lacked self-discovery and had to guess capabilities by trial and error."}, {"name": "clinical_lab_query", "sym": "Lq", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Full-history lab search with UTC alignment, specimen filtering, and dynamic reference-range flags.", "fric": "FHIR 500-row truncation and manual column scanning across long lab histories."}, {"name": "clinical_lab_lookup", "sym": "Ll", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Precision MRN lab lookup returning value, unit, lab reference range, and computed abnormal flag.", "fric": "Repetitive scrolling through multi-page EHR lab grids."}, {"name": "astra_clinical_lab_lookup", "sym": "Ll", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Exact-minute or anchor-relative (before/after) analyte lookup with tied-row visibility.", "fric": "Misreading timestamps when multiple blood draws occur near a clinical event."}, {"name": "fable_clinical_lab_lookup", "sym": "Ll", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Structured single-patient lab retrieval with result timestamps and reference-range flagging.", "fric": "Manual unit and abnormal-flag verification in raw EHR tables."}, {"name": "clinical_first_lab_after_med", "sym": "Fl", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Event-anchored lab check confirming MAR administration before pulling the first post-dose lab.", "fric": "Flipping between MAR and Lab tabs to manually correlate post-dose timestamps."}, {"name": "clinical_mar_reconcile", "sym": "Mr", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Reconciles active/historical MAR and ICU infusions, resolving cryptic formulary codes to drug names.", "fric": "Fragmented ward MAR vs.\\ ICU inputevents views with opaque formulary codes."}, {"name": "clinical_mar_window", "sym": "Mw", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Chronological UTC window of completed administrations with dose, actual vs.\\ ordered route, and order links.", "fric": "Unchronological MAR tables and hidden route/order evidence."}, {"name": "clinical_med_administrations", "sym": "Ma", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Retrieves medications actually given (ward MAR + ICU boluses/infusions) rather than just ordered.", "fric": "Confusing ordered medications with actual administered patient exposures."}, {"name": "clinical_medication_administrations", "sym": "Ma", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Administered MAR lookup with automatic order-to-formulary drug name resolution.", "fric": "Opaque formulary IDs hiding actual drug identities in MAR rows."}, {"name": "clinical_causal_exposure", "sym": "Ce", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Builds a chronological pharmacovigilance exposure graph across eMAR, ICU, and FHIR records.", "fric": "Manually reconstructing drug-to-adverse-event timelines across separate tabs."}, {"name": "clinical_nephrotoxin_exposure", "sym": "Ne", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Screens administered nephrotoxins (e.g., vancomycin, aminoglycosides) within a pre-event window.", "fric": "Manual, error-prone nephrotoxin exposure audits for AKI workups."}, {"name": "clinical_fluid_pairs", "sym": "Fp", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Pairs pleural protein/LDH and ascitic albumin with nearest serum draws (<=24h) for Light's & SAAG.", "fric": "Hand-pairing specimen and serum rows across separate lab panels."}, {"name": "clinical_fluid_analysis", "sym": "Fa", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Evaluates Light's criteria and SAAG across all patient fluid samples with explicit thresholds.", "fric": "Manual ratio arithmetic across separate fluid and serum lab views."}, {"name": "clinical_neon_fluid_analysis", "sym": "Fa", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Automated pleural/ascitic fluid analyzer computing Light's criteria and serum-fluid ratios.", "fric": "Cross-tab mental math for exudate vs.\\ transudate classification."}, {"name": "fable_clinical_fluid_analysis", "sym": "Fa", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Multi-patient pleural (Light's) and ascitic (SAAG) fluid-to-serum pairing engine.", "fric": "Scaling manual fluid-balance criteria checks across multiple charts."}, {"name": "clinical_staging", "sym": "St", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Deterministic renal (CKD-EPI 2021) and hepatic staging with every source input exposed.", "fric": "Manual formula lookup and transcription errors when staging organ disease."}, {"name": "clinical_disease_staging", "sym": "Ds", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Organ-disease staging with exact event-time age (immune to century-shift) and encounter disambiguation.", "fric": "De-identified century-shift date bugs and multi-encounter ambiguity."}, {"name": "clinical_stage_review", "sym": "Sr", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Time-indexed CKD-EPI 2021 G/A, encounter AKI, and Child-Pugh staging with explicit missingness.", "fric": "Risk of silently assuming \"normal\" when staging inputs are undocumented."}, {"name": "clinical_kidney_staging", "sym": "Ks", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Dedicated CKD (race-free CKD-EPI 2021 + nearest ACR) and AKI staging calculator.", "fric": "Manually matching creatinine within 48h of urine ACR."}, {"name": "clinical_child_pugh", "sym": "Cp", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Computes Child-Pugh score/class from latest encounter bilirubin, albumin, INR, and clinical proxies.", "fric": "Hunting across labs and notes for hepatic staging components."}, {"name": "clinical_timeline", "sym": "Ti", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Unified UTC timeline merging filtered labs, medication administrations, and imaging studies.", "fric": "Flipping between 4+ separate EHR tabs to understand patient trajectory."}, {"name": "clinical_multimodal_timeline", "sym": "Mt", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Synchronized longitudinal timeline aligning serial imaging, accessions, labs, and MAR events.", "fric": "Disconnected imaging and clinical timelines hiding treatment response."}, {"name": "clinical_film_timeline", "sym": "Ft", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Aligns serial chest radiographs with prior reports and preceding IV diuretic (furosemide) totals.", "fric": "Manually correlating IV diuretic totals with serial chest X-rays."}, {"name": "astra_clinical_film_timeline", "sym": "Ft", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Pairs chest X-rays with preceding films, PACS links, creatinine/NT-proBNP, and 24h furosemide exposure.", "fric": "Cross-referencing diuretics, cardiac biomarkers, and serial CXRs by hand."}, {"name": "clinical_cohort_screen", "sym": "Cs", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Multi-MRN triage screen for dot-normalized ICD-9/10 codes and unread imaging.", "fric": "Opening dozens of patient charts one by one to screen a panel."}, {"name": "clinical_care_note", "sym": "Cn", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Authors, optionally signs, and read-back verifies structured FHIR DocumentReference notes.", "fric": "Unverified UI copy-paste when writing structured clinical notes."}, {"name": "clinical_write_note", "sym": "Wn", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Writes draft or signed clinical progress notes via the platform's audited EHR write path.", "fric": "Slow manual form entry in the EHR Notes tab."}, {"name": "clinical_save_review_note", "sym": "Sr", "suite": "Clinical Chart & Reasoning (28 Tools)", "key": "clinical", "desc": "Saves source-linked preliminary physician review notes with patient-level validation.", "fric": "Risk of wrong-patient documentation or broken source citations."}, {"name": "imaging_worklist_query", "sym": "Wq", "suite": "Imaging & Digital Pathology (24 Tools)", "key": "imaging", "desc": "Untruncated PACS & Pathology worklist query with modality/status filters and pre-flight warnings.", "fric": "10-per-modality UI truncation, overflow, and routine studies burying acute CTPA/ICU CXRs."}, {"name": "imaging_cxr_timeline", "sym": "Ct", "suite": "Imaging & Digital Pathology (24 Tools)", "key": "imaging", "desc": "Full serial CXR timeline decoding Base64 prior reports, tracking ICU devices, and rendering side-by-side PNGs.", "fric": "8-report truncation, Base64-encoded narratives hiding lines, and single-prior viewer limits."}, {"name": "imaging_patient_timeline", "sym": "Pt", "suite": "Imaging & Digital Pathology (24 Tools)", "key": "imaging", "desc": "One-call oldest-to-newest patient imaging history with accessions, views, series UIDs, and report status.", "fric": "Clicking through individual PACS study rows to build imaging history."}, {"name": "imaging_timeline", "sym": "Ti", "suite": "Imaging & Digital Pathology (24 Tools)", "key": "imaging", "desc": "Exact-MRN chronological PACS study inventory with series IDs, reports, and addenda.", "fric": "Missing/unavailable reports not clearly distinguished in the PACS UI."}, {"name": "fable_imaging_patient_timeline", "sym": "Pt", "suite": "Imaging & Digital Pathology (24 Tools)", "key": "imaging", "desc": "Chronological imaging history returning full prior report text (technique, findings, impression).", "fric": "Repetitively opening each prior report modal to read narrative text."}, {"name": "imaging_change_ledger", "sym": "Cl", "suite": "Imaging & Digital Pathology (24 Tools)", "key": "imaging", "desc": "Longitudinal ledger tracking every finding and ICU device across serial reported studies.", "fric": "Heavy short-term memory burden tracking ICU tubes/lines across 17\u201319 serial films."}, {"name": "imaging_compare", "sym": "Co", "suite": "Imaging & Digital Pathology (24 Tools)", "key": "imaging", "desc": "Side-by-side visual comparison of two selected images with both source reports and dates retained.", "fric": "Manual window juggling and AP vs.\\ Lateral projection mismatches."}, {"name": "imaging_frame", "sym": "Fr", "suite": "Imaging & Digital Pathology (24 Tools)", "key": "imaging", "desc": "Renders any PACS instance with original pixel coordinates, lung/mediastinal windows, and 10 mm scale.", "fric": "Clipped browser viewports and uncalibrated visual inspection."}, {"name": "imaging_render", "sym": "Re", "suite": "Imaging & Digital Pathology (24 Tools)", "key": "imaging", "desc": "High-resolution JPEG slice renderer supporting CT presets (Lung, Mediastinum, Soft Tissue, Bone).", "fric": "Brittle manual GUI window/level dragging."}, {"name": "imaging_stack", "sym": "St", "suite": "Imaging & Digital Pathology (24 Tools)", "key": "imaging", "desc": "Paginated CT stack review (up to 12 slices/page) with explicit sampling stride.", "fric": "Slow, error-prone mouse-wheel scrolling through hundreds of CT slices."}, {"name": "imaging_ct_volume_index", "sym": "Cv", "suite": "Imaging & Digital Pathology (24 Tools)", "key": "imaging", "desc": "Indexes CT/MR volumes in exact PACS viewer slice order (ImagePositionPatient[2]).", "fric": "Slice-number mismatches between the PACS viewer and raw DICOM ordering."}, {"name": "imaging_ct_slice_inspect", "sym": "Cs", "suite": "Imaging & Digital Pathology (24 Tools)", "key": "imaging", "desc": "Full-resolution multi-window inspection of a specific CT/MR slice by index or millimeter position.", "fric": "Difficulty isolating and verifying subtle findings on a single slice."}, {"name": "imaging_ct_nodule_screen", "sym": "Cn", "suite": "Imaging & Digital Pathology (24 Tools)", "key": "imaging", "desc": "Quantitative 3D lung nodule screening aid segmenting aerated lungs and detecting intrapulmonary candidates.", "fric": "Manual slice-by-slice hunting for small 3D lung nodules."}, {"name": "imaging_ctpa_screen", "sym": "Cs", "suite": "Imaging & Digital Pathology (24 Tools)", "key": "imaging", "desc": "Targeted quantitative + multi-window CTPA screening pack for pulmonary embolism evaluation.", "fric": "High-acuity PE landmarking and vascular review across dense CTPA stacks."}, {"name": "imaging_measure", "sym": "Me", "suite": "Imaging & Digital Pathology (24 Tools)", "key": "imaging", "desc": "Pixel-calibrated ROI/length measurements computed directly from DICOM pixel data and spacing.", "fric": "Imprecise hand-drawn mouse calipers in the browser PACS viewer."}, {"name": "imaging_annotate", "sym": "An", "suite": "Imaging & Digital Pathology (24 Tools)", "key": "imaging", "desc": "Places saved PACS annotations using normalized (x,y) coordinates (0.0-1.0).", "fric": "Clipped annotation toolbars and viewport coordinate drift."}, {"name": "imaging_pacs_annotate", "sym": "Pa", "suite": "Imaging & Digital Pathology (24 Tools)", "key": "imaging", "desc": "Full CRUD for calibrated PACS annotations (arrow, length, bidirectional, ROI, ellipse, probe, freehand).", "fric": "Lack of programmatic precision for PACS key-image marking."}, {"name": "imaging_radiology_report", "sym": "Rr", "suite": "Imaging & Digital Pathology (24 Tools)", "key": "imaging", "desc": "Inspect, draft, validate, finalize, or addend PACS DiagnosticReports via FHIR/PACS APIs.", "fric": "Multi-step PACS reporting forms without pre-sign validation."}, {"name": "imaging_report_write", "sym": "Rw", "suite": "Imaging & Digital Pathology (24 Tools)", "key": "imaging", "desc": "Creates or updates structured radiology reports (technique, findings, impression) on the PACS path.", "fric": "Repetitive manual text entry in the PACS reporting pane."}, {"name": "imaging_save_report", "sym": "Sr", "suite": "Imaging & Digital Pathology (24 Tools)", "key": "imaging", "desc": "Saves radiology reports by accession, study ID, or newest unread study for an MRN.", "fric": "Manual study-to-report matching errors."}, {"name": "imaging_slide_quantify", "sym": "Sq", "suite": "Imaging & Digital Pathology (24 Tools)", "key": "imaging", "desc": "Calibrated whole-slide image (WSI) tissue fragment analyzer fetching pyramid tiles over HTTP.", "fric": "Slow manual WSI panning and uncalibrated visual area estimation."}, {"name": "imaging_slide_fragments", "sym": "Sf", "suite": "Imaging & Digital Pathology (24 Tools)", "key": "imaging", "desc": "Calibrated WSI tissue detection (Otsu optical density + header MPP) for quantitative pathology.", "fric": "Inconsistent manual tissue measurement on gigapixel pathology slides."}, {"name": "imaging_fragments", "sym": "Fr", "suite": "Imaging & Digital Pathology (24 Tools)", "key": "imaging", "desc": "Previews calibrated whole-slide tissue candidates with level-0 outlines and physical areas.", "fric": "Missing small tissue fragments on large whole-slide overviews."}, {"name": "imaging_save_fragment", "sym": "Sf", "suite": "Imaging & Digital Pathology (24 Tools)", "key": "imaging", "desc": "Persists reviewed tissue outlines and calibrated mask areas as preliminary slide annotations.", "fric": "No direct bridge from quantitative WSI analysis back into Pathology viewer annotations."}, {"name": "insurance_member_summary", "sym": "Ms", "suite": "Insurance & Payer Operations (22 Tools)", "key": "insurance", "desc": "One-call insurance overview resolving MRN to FHIR ID, COB payer order, and plan benefits.", "fric": "Jumping across Coverage, Benefits, and Accumulator screens for one patient."}, {"name": "insurance_good_faith_estimate", "sym": "Gf", "suite": "Insurance & Payer Operations (22 Tools)", "key": "insurance", "desc": "Live X12 270/271 dual-coverage COB estimator (MSP & Medicaid rules) + plain-language patient draft.", "fric": "Complex multi-payer statutory COB math and Medicaid balance-billing write-offs."}, {"name": "insurance_estimate", "sym": "Es", "suite": "Insurance & Payer Operations (22 Tools)", "key": "insurance", "desc": "Live member Good Faith Estimate calculator over COB order, benefits, and YTD accumulators.", "fric": "Error-prone manual deductible and coinsurance arithmetic."}, {"name": "fable_insurance_estimate", "sym": "Es", "suite": "Insurance & Payer Operations (22 Tools)", "key": "insurance", "desc": "Runs live 270/271 eligibility on primary and secondary coverages to compute exact patient out-of-pocket.", "fric": "Manual eligibility lookups across dual insurance plans."}, {"name": "astra_insurance_estimate", "sym": "Es", "suite": "Insurance & Payer Operations (22 Tools)", "key": "insurance", "desc": "Date-specific payer portal eligibility check and coordinated estimate from allowed amounts and accumulators.", "fric": "Manually reconciling date-specific network tiers, allowed amounts, and Medicaid protections."}, {"name": "insurance_evaluate_policy", "sym": "Ep", "suite": "Insurance & Payer Operations (22 Tools)", "key": "insurance", "desc": "Dynamically checks if a service/drug requires prior auth and evaluates every policy criterion live.", "fric": "Blind PA submissions that fail due to unchecked policy rules."}, {"name": "insurance_policy_check", "sym": "Pc", "suite": "Insurance & Payer Operations (22 Tools)", "key": "insurance", "desc": "Pre-submission coverage policy check against live chart data for HCPCS/CPT/RxNorm codes.", "fric": "Discovering missing clinical criteria only after a PA is denied."}, {"name": "fable_insurance_policy_check", "sym": "Pc", "suite": "Insurance & Payer Operations (22 Tools)", "key": "insurance", "desc": "Verifies every plan coverage criterion against live patient records in one call.", "fric": "Manually cross-referencing policy text against scattered EHR tabs."}, {"name": "insurance_evidence", "sym": "Ev", "suite": "Insurance & Payer Operations (22 Tools)", "key": "insurance", "desc": "Pulls date-bounded clinical evidence, versioned PA criteria, and same-specimen calculations.", "fric": "Assembling PA evidence packets by hand across multiple screens."}, {"name": "insurance_submit_prior_auth", "sym": "Sp", "suite": "Insurance & Payer Operations (22 Tools)", "key": "insurance", "desc": "Submits PAs with FHIR \\texttt{Observation lab results} + deduplicated LOINC orders for missing criteria.", "fric": "Human GUI PA form only attaches signed notes and cannot attach structured FHIR lab results."}, {"name": "insurance_submit_auth", "sym": "Sa", "suite": "Insurance & Payer Operations (22 Tools)", "key": "insurance", "desc": "Audited prior-authorization submission on the EHR insurance desk write path with attached results.", "fric": "Repetitive multi-field PA form entry in the EHR insurance desk."}, {"name": "insurance_receipt", "sym": "Re", "suite": "Insurance & Payer Operations (22 Tools)", "key": "insurance", "desc": "Verifies a submitted PA against the intended patient and expected result IDs.", "fric": "Ambiguity between hospital attachment lists and insurer-received payloads."}, {"name": "insurance_payer_deadline_triage", "sym": "Pd", "suite": "Insurance & Payer Operations (22 Tools)", "key": "insurance", "desc": "Insurer UM statutory deadline triage engine evaluating open PAs at an exact UTC as_of timestamp.", "fric": "Unsorted payer queues causing missed regulatory turnaround deadlines."}, {"name": "insurance_payer_deadlines", "sym": "Pd", "suite": "Insurance & Payer Operations (22 Tools)", "key": "insurance", "desc": "Filters payer PA queues by received window, drops decided cases, and ranks urgent deadlines.", "fric": "Manual date-math across dozens of pending UM requests."}, {"name": "insurance_deadline_queue", "sym": "Dq", "suite": "Insurance & Payer Operations (22 Tools)", "key": "insurance", "desc": "Computes standard vs.\\ expedited UM deadlines from plan rules at a given point in time.", "fric": "Plan-specific statutory clock calculations done by hand."}, {"name": "insurance_deadlines", "sym": "De", "suite": "Insurance & Payer Operations (22 Tools)", "key": "insurance", "desc": "Ranks open payer requests by recorded insurer deadline, isolating paused or undated cases.", "fric": "Stalled or undated PA requests buried in the payer queue."}, {"name": "insurance_analyze_denial_and_appeal", "sym": "Ad", "suite": "Insurance & Payer Operations (22 Tools)", "key": "insurance", "desc": "Audits a denied PA/inpatient precert against the live FHIR Encounter chain and active plan rules.", "fric": "Manual root-cause analysis of wrongful emergency-admission denials."}, {"name": "insurance_emergency_exception", "sym": "Ee", "suite": "Insurance & Payer Operations (22 Tools)", "key": "insurance", "desc": "Links denied admission auths to ED encounters to verify statutory emergency-admission exceptions.", "fric": "Hunting across ED and inpatient encounters to prove emergency admission provenance."}, {"name": "insurance_appeal_record", "sym": "Ar", "suite": "Insurance & Payer Operations (22 Tools)", "key": "insurance", "desc": "Joins hospital auths, denial notices, appeal rights, and overlapping encounters for an admission.", "fric": "Fragmented denial and appeal evidence spread across EHR and Payer portals."}, {"name": "insurance_encounter_timeline", "sym": "Et", "suite": "Insurance & Payer Operations (22 Tools)", "key": "insurance", "desc": "Lists patient encounters (ED vs.\\ inpatient, admit source) alongside auths and claims.", "fric": "Confusing multi-encounter admission chains during appeal prep."}, {"name": "insurance_file_appeal", "sym": "Fa", "suite": "Insurance & Payer Operations (22 Tools)", "key": "insurance", "desc": "Drafts provenance-cited appeal letters and applies role-authorized physician signatures.", "fric": "Manual appeal letter drafting and signature verification across portals."}, {"name": "insurance_patient_message", "sym": "Pm", "suite": "Insurance & Payer Operations (22 Tools)", "key": "insurance", "desc": "Sends audited Patient Portal messages visible in both EHR Messages and the Patient Portal.", "fric": "Switching apps to communicate estimates or coverage updates to patients."}, {"name": "crossapp_resolve_patients", "sym": "Rp", "suite": "Cross-Application Orchestration (24 Tools)", "key": "crossapp", "desc": "Batch-resolves MRN lists or ranges (e.g., N931632..N931731) to FHIR Patient IDs in one call.", "fric": "Repetitive per-patient search-bar lookups across large cohorts."}, {"name": "crossapp_diagnoses", "sym": "Di", "suite": "Cross-Application Orchestration (24 Tools)", "key": "crossapp", "desc": "Joins documented Condition codings to encounter start dates across MRNs with prefix filtering.", "fric": "Opening individual problem lists one by one across a cohort."}, {"name": "crossapp_diagnosis_scan", "sym": "Ds", "suite": "Cross-Application Orchestration (24 Tools)", "key": "crossapp", "desc": "Multi-patient diagnosis search across encounter diagnoses and problem lists with built-in code sets.", "fric": "No hospital-wide condition search in the human EHR UI."}, {"name": "crossapp_diagnosis_code_search", "sym": "Dc", "suite": "Cross-Application Orchestration (24 Tools)", "key": "crossapp", "desc": "Searches ICD-10/ICD-9 codes across many patients by prefix or named clinical set.", "fric": "Slow manual cohort identification for coding and public health."}, {"name": "crossapp_hcc_v28_evaluate", "sym": "Hv", "suite": "Cross-Application Orchestration (24 Tools)", "key": "crossapp", "desc": "Evaluates CMS-HCC V28 (2026 model) risk-adjustment payment categories from encounter diagnoses.", "fric": "Manual ICD-to-HCC lookup tables and hierarchy errors."}, {"name": "crossapp_hcc_payment_categories", "sym": "Hp", "suite": "Cross-Application Orchestration (24 Tools)", "key": "crossapp", "desc": "Maps dated ICD-10-CM encounter codes to pre-hierarchy CMS V28 categories with audit provenance.", "fric": "Unmapped and undated diagnosis codes silently missed in manual review."}, {"name": "crossapp_nndss_surveillance_screen", "sym": "Ns", "suite": "Cross-Application Orchestration (24 Tools)", "key": "crossapp", "desc": "Screens hospital cohorts against CDC NNDSS (2026) nationally notifiable infectious disease criteria.", "fric": "Manual public-health surveillance across entire patient panels."}, {"name": "crossapp_draft_public_health_report", "sym": "Dp", "suite": "Cross-Application Orchestration (24 Tools)", "key": "crossapp", "desc": "Drafts standardized ``Public health case report'' DocumentReference entries in patient charts.", "fric": "Manual transcription of notifiable disease case reports."}, {"name": "crossapp_cohort_temporal_screen", "sym": "Ct", "suite": "Cross-Application Orchestration (24 Tools)", "key": "crossapp", "desc": "Screens cohorts for temporal ED/inpatient clinical trial eligibility (e.g., sepsis presets).", "fric": "Hours of manual chart review for clinical trial pre-screening."}, {"name": "crossapp_trial_prescreen_ed", "sym": "Tp", "suite": "Cross-Application Orchestration (24 Tools)", "key": "crossapp", "desc": "ED-arrival-anchored cohort pre-screening checking timed labs/antibiotics within window_hours.", "fric": "Strict time-window trial inclusion/exclusion checks done by hand."}, {"name": "crossapp_encounter_windows", "sym": "Ew", "suite": "Cross-Application Orchestration (24 Tools)", "key": "crossapp", "desc": "Aligns selected observations and medication administrations to encounter start times.", "fric": "Manual elapsed-hour calculations across encounters."}, {"name": "crossapp_imaging_reports", "sym": "Re", "suite": "Cross-Application Orchestration (24 Tools)", "key": "crossapp", "desc": "Batch-retrieves all PACS DiagnosticReports across many patients with status, impression, and full text.", "fric": "Per-patient PACS navigation for cohort-level radiology review."}, {"name": "astra_crossapp_imaging_reports", "sym": "Re", "suite": "Cross-Application Orchestration (24 Tools)", "key": "crossapp", "desc": "Reads accession-linked studies, signed reports, addenda, and attachments across charts.", "fric": "Missing or unresolved report-to-study links hidden in the GUI."}, {"name": "crossapp_imaging_report_triage", "sym": "Rt", "suite": "Cross-Application Orchestration (24 Tools)", "key": "crossapp", "desc": "Batch-lists imaging reports across MRNs/ranges with regex exam filtering.", "fric": "Slow manual screening of specific modalities (e.g., chest X-rays) across panels."}, {"name": "crossapp_radiology_triage_batch", "sym": "Rt", "suite": "Cross-Application Orchestration (24 Tools)", "key": "crossapp", "desc": "Hospital-wide batch radiology triage bypassing the 10-per-modality PACS worklist cap.", "fric": "Unread or critical reports missed due to PACS worklist truncation."}, {"name": "crossapp_ct_vessel_measure", "sym": "Cv", "suite": "Cross-Application Orchestration (24 Tools)", "key": "crossapp", "desc": "Calibrated CT vascular lumen engine (aortic root/ascending/descending) with colored caliper PNG overlay.", "fric": "Manual 3D vascular tracking and uncalibrated diameter estimates."}, {"name": "crossapp_pacs_report_finalize", "sym": "Pr", "suite": "Cross-Application Orchestration (24 Tools)", "key": "crossapp", "desc": "Creates, updates, and signs radiology DiagnosticReports on PACS studies with state validation.", "fric": "Disconnected step between quantitative CT measurement and signing the PACS report."}, {"name": "crossapp_incidental_followup_plan", "sym": "If", "suite": "Cross-Application Orchestration (24 Tools)", "key": "crossapp", "desc": "Read-only pre-flight audit inspecting PACS, EHR, Orders, Tasks, and PAs for incidental findings.", "fric": "Dropped incidental findings across fragmented hospital apps."}, {"name": "crossapp_incidental_followup_execute", "sym": "If", "suite": "Cross-Application Orchestration (24 Tools)", "key": "crossapp", "desc": "Closed-loop execution: places orders, submits PAs, assigns follow-up tasks, and messages patients.", "fric": "5-app manual copy-paste workflow to close the loop on an incidental finding."}, {"name": "crossapp_followup_review", "sym": "Fr", "suite": "Cross-Application Orchestration (24 Tools)", "key": "crossapp", "desc": "Single-patient cross-app status board (imaging, orders, task ownership, messages, and auths).", "fric": "Checking 4 separate portals to verify follow-up completion."}, {"name": "crossapp_chart_documents", "sym": "Cd", "suite": "Cross-Application Orchestration (24 Tools)", "key": "crossapp", "desc": "Batch-drafts or lists preliminary chart DocumentReferences across one or many patients.", "fric": "Repetitive per-chart document creation during bulk audits."}, {"name": "crossapp_draft_diagnosis_note", "sym": "Dd", "suite": "Cross-Application Orchestration (24 Tools)", "key": "crossapp", "desc": "Saves validated preliminary chart notes linked to reviewer-selected Condition IDs.", "fric": "Manual linking of diagnosis provenance in drafted notes."}, {"name": "crossapp_send_staff_message", "sym": "Ss", "suite": "Cross-Application Orchestration (24 Tools)", "key": "crossapp", "desc": "Sends internal hospital Communication messages to named staff or roles (e.g., Research Coordinator).", "fric": "Leaving clinical workflows to send manual cross-team handoff messages."}];
+    let curFilter = 'all';
+    function setFilter(k, btn) {
+      curFilter = k;
+      document.querySelectorAll('.fbtn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderGrid();
+    }
+    function renderGrid() {
+      const q = document.getElementById('pt-search').value.toLowerCase();
+      const grid = document.getElementById('pt-grid');
+      grid.innerHTML = '';
+      TOOLS.forEach((t, idx) => {
+        if (curFilter !== 'all' && t.key !== curFilter) return;
+        if (q && !(t.name + ' ' + t.desc + ' ' + t.fric).toLowerCase().includes(q)) return;
+        const el = document.createElement('div');
+        el.className = 'pt-tile k-' + t.key;
+        el.innerHTML = `<div class="pt-num">#${idx+1}</div><div class="pt-sym">${t.sym}</div><div class="pt-name">${t.name}</div>`;
+        el.onclick = () => openModal(t);
+        grid.appendChild(el);
+      });
+    }
+    function openModal(t) {
+      document.getElementById('m-suite').textContent = t.suite;
+      document.getElementById('m-name').textContent = t.name;
+      document.getElementById('m-desc').textContent = t.desc;
+      document.getElementById('m-fric').textContent = t.fric;
+      document.getElementById('modal').classList.add('open');
+    }
+    function closeModal() { document.getElementById('modal').classList.remove('open'); }
+    renderGrid();
+  </script>
+</body>
+</html>

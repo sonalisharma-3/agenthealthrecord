@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Letting Agents Redesign EHR &amp; Clinical Software</title>
+  <style>
+    
+:root {
+  --navy: #1b2240;
+  --rose: #f05a7e;
+  --text: #1e242b;
+  --muted: #5a6475;
+  --border: #e5e7eb;
+  --card-bg: #ffffff;
+  --lav: #b8b5f0;
+  --blue: #a3c4fa;
+  --pink: #f6b5d2;
+  --sage: #b7db9e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: #ffffff;
+  line-height: 1.6;
+}
+.top-nav {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #eef0f4;
+}
+.top-nav-inner {
+  max-width: 1180px; margin: 0 auto; padding: 12px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+}
+.brand {
+  font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em;
+  color: var(--navy); text-decoration: none;
+}
+.brand span { color: var(--rose); }
+.nav-pills { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 18px; border-radius: 999px;
+  font-size: 0.88rem; font-weight: 600; text-decoration: none;
+  color: var(--text); background: #ffffff; border: 1px solid #e2e6ee;
+  box-shadow: 0 1px 2px rgba(16,24,40,0.04);
+  transition: all 0.15s ease;
+}
+.nav-pill:hover { border-color: #cbd2df; transform: translateY(-1px); }
+.nav-pill.active {
+  background: var(--navy); color: #ffffff; border-color: var(--navy);
+  box-shadow: 0 4px 12px rgba(27,34,64,0.18);
+}
+.nav-pill.accent {
+  background: var(--rose); color: #ffffff; border-color: var(--rose);
+}
+.hero-wrap {
+  background: linear-gradient(125deg, #eef0ff 0%, #ffffff 48%, #fff0f3 100%);
+  padding: 56px 24px 44px;
+  border-bottom: 1px solid #f0f2f6;
+}
+.hero-inner { max-width: 980px; margin: 0 auto; text-align: center; }
+.hero-title {
+  font-size: clamp(2.1rem, 4.4vw, 3.35rem);
+  font-weight: 850; letter-spacing: -0.03em; line-height: 1.12;
+  color: var(--navy); margin: 0 0 16px;
+}
+.hero-sub {
+  font-size: 1.12rem; color: var(--muted); max-width: 740px; margin: 0 auto 24px;
+}
+.authors {
+  font-size: 0.98rem; font-weight: 600; color: var(--text); margin-bottom: 8px;
+}
+.authors sup { color: var(--rose); font-weight: 700; }
+.affils {
+  font-size: 0.84rem; color: var(--muted); line-height: 1.55; margin-bottom: 28px;
+}
+.stat-strip {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 14px; max-width: 860px; margin: 0 auto;
+}
+.stat-card {
+  background: #ffffff; border: 1px solid #e8ebf2; border-radius: 14px;
+  padding: 16px 14px; box-shadow: 0 2px 8px rgba(16,24,40,0.04);
+}
+.stat-val { font-size: 1.45rem; font-weight: 800; color: var(--navy); line-height: 1.15; }
+.stat-lbl { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+.container { max-width: 1120px; margin: 0 auto; padding: 40px 24px 72px; }
+.dashed-card {
+  background: #ffffff; border: 1.5px dashed #d0d5dd; border-radius: 20px;
+  padding: 28px 32px; margin-bottom: 28px;
+}
+.section-kicker {
+  font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--rose); margin-bottom: 6px;
+}
+.section-h2 {
+  font-size: 1.65rem; font-weight: 800; color: var(--navy); margin: 0 0 14px; letter-spacing: -0.02em;
+}
+
+    .video-section { max-width: 1120px; margin: 36px auto 12px; padding: 0 24px; }
+    .video-tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .vtab {
+      padding: 8px 16px; border-radius: 999px; border: 1px solid #d9dee8;
+      background: #fff; font-weight: 600; font-size: 0.88rem; cursor: pointer; color: var(--text);
+    }
+    .vtab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .video-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    }
+    @media (max-width: 820px) { .video-grid { grid-template-columns: 1fr; } }
+    .video-box {
+      background: #fff; border: 1.5px dashed #d0d5dd; border-radius: 16px; padding: 14px;
+    }
+    .video-head {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;
+      font-weight: 700; font-size: 0.92rem;
+    }
+    .badge-base { background: #eef1f5; color: #475467; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; }
+    .badge-an { background: #e8f0fe; color: #1d4ed8; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; }
+    .video-box video { width: 100%; border-radius: 10px; background: #0f172a; display: block; }
+    .video-controls { text-align: center; margin-top: 14px; display: flex; justify-content: center; gap: 10px; }
+    .vbtn {
+      padding: 7px 16px; border-radius: 999px; border: 1px solid #d0d5dd;
+      background: #fff; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+    }
+    .vbtn:hover { background: #f8fafc; }
+    .results-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-top: 18px;
+    }
+    .res-tile {
+      background: #fafbff; border: 1px solid #e6e9f2; border-radius: 14px; padding: 18px 20px;
+    }
+    .res-tile h3 { margin: 0 0 8px; font-size: 1.02rem; color: var(--navy); }
+    .res-tile p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+    .perf-table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 0.92rem; }
+    .perf-table th, .perf-table td { padding: 10px 12px; border-bottom: 1px solid #eef0f4; text-align: left; }
+    .perf-table th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .gain { color: #059669; font-weight: 700; }
+  </style>
+</head>
+<body>
+  
+<header class="top-nav">
+  <div class="top-nav-inner">
+    <a href="index.html" class="brand">Agents<span>Redesign</span></a>
+    <nav class="nav-pills">
+      <a href="index.html" class="nav-pill active">Overview</a>
+      <a href="gui.html" class="nav-pill">GUI Health Record</a>
+      <a href="agent-ehr.html" class="nav-pill accent">Agent Health Record</a>
+      <a href="tasks.html" class="nav-pill">Benchmark Tasks</a>
+    </nav>
+  </div>
+</header>
+
+  <section class="hero-wrap">
+    <div class="hero-inner">
+      <h1 class="hero-title">Letting Agents Redesign EHR &amp; Clinical Software</h1>
+      <p class="hero-sub">
+        A glass-box discovery framework where frontier AI agents operate a live hospital workstation, diagnose usability bottlenecks, and synthesize a 98-tool Model Context Protocol (MCP) layer—leaving 100% of the human clinician GUI untouched.
+      </p>
+      <div class="authors">
+        Sonali Sharma<sup>1</sup> &middot; Jake Silberg<sup>1</sup> &middot; Ahmed Alaa<sup>2,3</sup> &middot; James Zou<sup>1</sup>
+      </div>
+      <div class="affils">
+        <sup>1</sup>Stanford University &nbsp;&nbsp;|&nbsp;&nbsp;
+        <sup>2</sup>University of California, Berkeley &nbsp;&nbsp;|&nbsp;&nbsp;
+        <sup>3</sup>University of California, San Francisco
+      </div>
+      <div class="stat-strip">
+        <div class="stat-card"><div class="stat-val">170</div><div class="stat-lbl">Clinical Tasks</div></div>
+        <div class="stat-card"><div class="stat-val">98</div><div class="stat-lbl">Agent-Native MCP Tools</div></div>
+        <div class="stat-card"><div class="stat-val">189</div><div class="stat-lbl">Logged GUI Frictions</div></div>
+        <div class="stat-card"><div class="stat-val">100%</div><div class="stat-lbl">Human GUI Unchanged</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Side-by-side Videos directly under Hero -->
+  <section class="video-section">
+    <div class="video-tabs">
+      <button class="vtab active" onclick="loadDemo('m8', this)">Prior Authorization (M8)</button>
+      <button class="vtab" onclick="loadDemo('m5', this)">Dual-Coverage Estimate (M5)</button>
+      <button class="vtab" onclick="loadDemo('c5', this)">Whole-Slide Pathology (C5)</button>
+    </div>
+    <div class="video-grid">
+      <div class="video-box">
+        <div class="video-head">
+          <span>Baseline Platform (Human GUI Only)</span>
+          <span class="badge-base">Browser Only</span>
+        </div>
+        <video id="vid-base" src="videos/m8_base.mp4" controls muted playsinline preload="auto"></video>
+      </div>
+      <div class="video-box">
+        <div class="video-head">
+          <span>Agent-Native Platform (98 MCP Tools)</span>
+          <span class="badge-an">Dual-Interface MCP</span>
+        </div>
+        <video id="vid-nat" src="videos/m8_native.mp4" controls muted playsinline preload="auto"></video>
+      </div>
+    </div>
+    <div class="video-controls">
+      <button class="vbtn" onclick="syncPlay()">&#9654; Play Side-by-Side</button>
+      <button class="vbtn" onclick="syncPause()">&#10074;&#10074; Pause</button>
+      <button class="vbtn" onclick="syncRestart()">&#8634; Restart Both</button>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="dashed-card">
+      <div class="section-kicker">Abstract &amp; Motivation</div>
+      <h2 class="section-h2">Why Redesign Clinical Software for Agents?</h2>
+      <p>
+        Modern hospital software—spanning Electronic Health Records (EHRs), Picture Archiving and Communication Systems (PACS), whole-slide digital pathology viewers, and insurance payer portals—was engineered for human eyes and mouse clicks. When clinical AI agents operate inside human-first GUIs, they hit the exact same cognitive and mechanical bottlenecks that drive clinician burnout: truncated worklists, Base64-hidden prior reports, unchronological medication administration records, clipped imaging viewports, and siloed prior-authorization forms.
+      </p>
+      <p>
+        Instead of replacing clinician screens or brittlely scraping pixels, we introduce a <strong>dual-interface agent-native architecture</strong>. Starting from a frozen, standards-compliant hospital workstation (FHIR R4, DICOMweb, HL7 v2, X12 5010), four frontier models (Claude Opus 5.5, Claude Fable 5.2, Gemini 4 Neon, and GPT-6.2 Astra) independently executed a six-step <em>glass-box discovery loop</em> on 20 practice tasks—logging 189 usability frictions (126 experienced in the live browser; 63 predicted from source code) and synthesizing <strong>98 general-purpose MCP tools</strong> across 4 clinical domains while leaving 100% of the human GUI untouched.
+      </p>
+    </section>
+
+    <section class="dashed-card">
+      <div class="section-kicker">Key Results</div>
+      <h2 class="section-h2">Held-Out Clinical Evaluation (Baseline GUI vs. Agent-Native)</h2>
+      <p>
+        Across 150 strictly isolated held-out clinical tasks spanning <strong>Administrative Retrieval</strong> (45 tasks), <strong>Clinical Reasoning</strong> (52 tasks), and <strong>Multi-Step Workflows</strong> (53 tasks), giving agents access to the 98-tool MCP layer delivers dramatic gains in accuracy, safety, speed, and cost—including zero-shot transfer to models that never participated in tool design.
+      </p>
+      <div class="results-grid">
+        <div class="res-tile">
+          <h3>+18% to +28% Higher Completion Score</h3>
+          <p>Every evaluated model improves substantially, with GPT-6.2 Astra reaching 90.1% (up from 62.2%) and Claude Opus 5.5 reaching 81.4% (up from 55.5%).</p>
+        </div>
+        <div class="res-tile">
+          <h3>50%–67% Fewer Critical Safety Failures</h3>
+          <p>Deterministic calculators, FHIR provenance citations, and explicit missing-data semantics cut critical clinical errors in half across all models.</p>
+        </div>
+        <div class="res-tile">
+          <h3>4&times;–8.6&times; Faster &amp; ~4&times; Cheaper</h3>
+          <p>Median task completion drops from 266s &rarr; 31s for Opus 5.5 (8.6&times; faster, $2.03 &rarr; $0.49) and 104s &rarr; 14s for Sonnet (7.4&times; faster, $0.74 &rarr; $0.17).</p>
+        </div>
+      </div>
+
+      <table class="perf-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Baseline Score</th>
+            <th>Agent-Native Score</th>
+            <th>Median Time (GUI &rarr; MCP)</th>
+            <th>Critical Failures</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>GPT-6.2 Astra</strong></td><td>62.2%</td><td class="gain">90.1% (+27.9%)</td><td>122s &rarr; 36s (3.4&times;)</td><td>9 &rarr; 3</td></tr>
+          <tr><td><strong>GPT-6.2 Sol</strong></td><td>66.2%</td><td class="gain">84.1% (+17.9%)</td><td>122s &rarr; 26s (4.7&times;)</td><td>8 &rarr; 3</td></tr>
+          <tr><td><strong>Claude Opus 5.5</strong></td><td>55.5%</td><td class="gain">81.4% (+25.9%)</td><td>266s &rarr; 31s (8.6&times;)</td><td>8 &rarr; 4</td></tr>
+          <tr><td><strong>Claude Sonnet</strong></td><td>58.5%</td><td class="gain">79.6% (+21.1%)</td><td>104s &rarr; 14s (7.4&times;)</td><td>8 &rarr; 4</td></tr>
+          <tr><td><strong>GPT-6 Luna</strong></td><td>43.5%</td><td class="gain">70.4% (+26.9%)</td><td>209s &rarr; 83s (2.5&times;)</td><td>10 &rarr; 6</td></tr>
+          <tr><td><strong>Claude Fable 5.2</strong></td><td>20.0%</td><td class="gain">64.2% (+44.2%)</td><td>151s &rarr; 26s (5.8&times;)</td><td>5 &rarr; 6*</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="dashed-card">
+      <div class="section-kicker">Explore the Platform</div>
+      <h2 class="section-h2">Dive Deeper</h2>
+      <div class="results-grid">
+        <div class="res-tile">
+          <h3><a href="gui.html" style="color:var(--navy);text-decoration:none;">GUI Health Record &rarr;</a></h3>
+          <p>Explore the 13 standards-compliant hospital components built on FHIR, HL7, DICOM, and IHE interoperability.</p>
+        </div>
+        <div class="res-tile">
+          <h3><a href="agent-ehr.html" style="color:var(--navy);text-decoration:none;">Agent Health Record &rarr;</a></h3>
+          <p>Browse the interactive Periodic Table of all 98 agent-native MCP tools and the exact GUI frictions that created them.</p>
+        </div>
+        <div class="res-tile">
+          <h3><a href="tasks.html" style="color:var(--navy);text-decoration:none;">Benchmark Tasks &rarr;</a></h3>
+          <p>Inspect the full 150 held-out clinical evaluation tasks across administrative, multimodal clinical, and multi-step workflows.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const vb = document.getElementById('vid-base');
+    const vn = document.getElementById('vid-nat');
+    function loadDemo(key, btn) {
+      document.querySelectorAll('.vtab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      vb.src = 'videos/' + key + '_base.mp4';
+      vn.src = 'videos/' + key + '_native.mp4';
+      vb.load(); vn.load();
+    }
+    function syncPlay() { vb.play(); vn.play(); }
+    function syncPause() { vb.pause(); vn.pause(); }
+    function syncRestart() { vb.currentTime = 0; vn.currentTime = 0; vb.play(); vn.play(); }
+  </script>
+</body>
+</html>
