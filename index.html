@@ -507,12 +507,12 @@ a { color: var(--periwinkle-dark); }
 
     <!-- Building and validating GHR -->
     <section class="dashed-card">
-      <h2 class="section-h2">Building and validating the GUI Health Record (GHR)</h2>
+      <h2 class="section-h2">Building and validating the GUI Health Record</h2>
       <p>
         To replicate the software clinicians actually use, we first reviewed widely deployed commercial systems and publicly available open-source systems. Commercial EHRs comprised Epic, Oracle Health (Cerner), and MEDITECH, and commercial PACS comprised Sectra PACS, GE HealthCare Centricity PACS, and Intelerad. Open-source reference systems comprised Bahmni, OpenMRS, OSCAR EMR, and OpenEMR <a href="#ref-9">[9]</a> <a href="#ref-10">[10]</a>.
       </p>
       <p>
-        The <strong>GUI Health Record (GHR)</strong> is an open-source, stateful, deployable clinical simulator comprising ten interconnected clinical and administrative applications operating over a single shared clinical database: an EHR, a PACS viewer for 2D and 3D image volumes, a whole-slide pathology viewer, pharmacy, laboratory, bed management, patient monitoring, a patient portal, a billing and front-desk module, and an insurance payer workbench. Each application runs with its own interface, role-based sign-in, and patient context, and exchanges data using clinical interoperability standards <a href="#ref-11">[11]</a> <a href="#ref-12">[12]</a>. The environment is fully stateful: orders, diagnostic reports, annotations, prior authorizations, appeals, and patient messages persist and evolve across clinical encounters. Crucially, GHR was built to emulate the general, recurring categories of usability friction found across real-world hospital software rather than artificial benchmark quirks. These simulated usability issues span fragmented multi-tab charts, long paginated laboratory and medication tables, single-prior imaging comparisons, manual cross-system reconciliation, and siloed prior-authorization forms that clinicians encounter daily in commercial EHR and PACS environments.
+        GHR is an open-source, stateful, deployable clinical simulator comprising ten interconnected clinical and administrative applications operating over a single shared clinical database: an EHR, a PACS viewer for 2D and 3D image volumes, a whole-slide pathology viewer, pharmacy, laboratory, bed management, patient monitoring, a patient portal, a billing and front-desk module, and an insurance payer workbench. Each application runs with its own interface, role-based sign-in, and patient context, and exchanges data using clinical interoperability standards <a href="#ref-11">[11]</a> <a href="#ref-12">[12]</a>. The environment is fully stateful: orders, diagnostic reports, annotations, prior authorizations, appeals, and patient messages persist and evolve across clinical encounters. Crucially, GHR was built to emulate the general, recurring categories of usability friction found across real-world hospital software rather than artificial benchmark quirks. These simulated usability issues span fragmented multi-tab charts, long paginated laboratory and medication tables, single-prior imaging comparisons, manual cross-system reconciliation, and siloed prior-authorization forms that clinicians encounter daily in commercial EHR and PACS environments.
       </p>
       <p>
         To verify that GHR faithfully reflected real-world clinical software, ten practicing clinicians who routinely use commercial EHR and PACS systems (two radiologists, two pathologists, two internists, and one each from pediatrics, intensive care, family medicine, and oncology) completed representative clinical workflows in GHR and rated five dimensions on a 5-point Likert scale (1 = strongly disagree; 5 = strongly agree). All ten clinicians assigned a 4 or 5 across every dimension, with maximum ratings (5.0 &plusmn; 0.0) for interface and patient data, and 4.8 &plusmn; 0.4 for usability problems. After clinician validation, GHR was left unchanged for all subsequent experiments.
@@ -564,14 +564,14 @@ a { color: var(--periwinkle-dark); }
 
     <!-- Glass-Box Discovery Loop -->
     <section class="dashed-card">
-      <h2 class="section-h2">Building the Agent Health Record (AHR) through the glass-box discovery loop</h2>
+      <h2 class="section-h2">Building the Agent Health Record through the glass-box discovery loop</h2>
       <p>
-        To allow agents to build their own software tools without changing the screens clinicians use, we divided 20 practice tasks into four domain groups (imaging, clinical, insurance, and cross-application workflows) and gave designer agents both a web browser to use the GUI Health Record (GHR) web application and read-only access to its source code and database schemas. Running this six-step loop independently across four frontier models (Claude Opus 5.5: 20 tools; Claude Fable 5.2: 22 tools; GPT-6.2 Astra: 23 tools; Gemini 4 Neon: 33 tools) yielded a unified 98-tool <strong>Agent Health Record (AHR)</strong>.
+        To allow agents to build their own software tools without changing the screens clinicians use, we divided 20 practice tasks into four domain groups (imaging, clinical, insurance, and cross-application workflows) and gave designer agents both a web browser to use the GUI Health Record web application and read-only access to its source code and database schemas. Running this six-step loop independently across four frontier models (Claude Opus 5.5: 20 tools; Claude Fable 5.2: 22 tools; GPT-6.2 Astra: 23 tools; Gemini 4 Neon: 33 tools) yielded a unified 98-tool <strong>Agent Health Record</strong>.
       </p>
       
-      <!-- Figure 1a: GUI Health Record (GHR) -->
+      <!-- Figure 1a: GUI Health Record -->
       <div class="fig-panel">
-        <div class="fig-head"><strong>a</strong> <span class="fh-accent">GUI Health Record (GHR)</span> emulates the clinical applications used across hospital and clinic workflows</div>
+        <div class="fig-head"><strong>a</strong> <span class="fh-accent">GUI Health Record</span> emulates the clinical applications used across hospital and clinic workflows</div>
         <div class="ghr-shots">
           <div class="ghr-win"><div class="ghr-win-bar">EHR</div><img src="EHR.png" alt="EHR" /></div>
           <div class="ghr-win"><div class="ghr-win-bar">PACS</div><img src="Radiology.png" alt="PACS" /></div>
@@ -603,12 +603,12 @@ a { color: var(--periwinkle-dark); }
         <div class="dual-arch">
           <div class="da-stack">
             <div class="da-top">
-              <strong style="font-size:0.86rem;color:#1d1d1f;">GUI Health Record (GHR)</strong>
+              <strong style="font-size:0.86rem;color:#1d1d1f;">GUI Health Record</strong>
               <span style="font-size:0.80rem;color:#64748b;margin-left:8px;">Untouched clinical desktop clinicians already know (EHR, PACS, WSI, Payer, Portal)</span>
             </div>
             <div class="da-mid">&uarr;&darr; same audited backend, FHIR records, RBAC &amp; AuditEvents &uarr;&darr;</div>
             <div class="da-bot">
-              <strong style="font-size:0.86rem;color:#1e40af;">Agent Health Record (AHR)</strong>
+              <strong style="font-size:0.86rem;color:#1e40af;">Agent Health Record</strong>
               <span style="font-size:0.80rem;color:#475467;margin-left:8px;">98 parallel MCP tools built via glass-box practice</span>
               <div class="da-suites">
                 <div class="da-suite"><strong>Imaging (24)</strong>CT nodule screen<br>Serial CXR timeline<br>PACS annotations<br>WSI tissue area</div>
@@ -643,15 +643,15 @@ a { color: var(--periwinkle-dark); }
     <section class="dashed-card">
       <h2 class="section-h2">Evaluating on 150 held-out clinical tasks</h2>
       <p>
-        To test whether AHR generalizes across unseen clinical workflows and model families, we ran 2,700 evaluations across nine models on 150 held-out tasks (50 Administrative Retrieval, 50 Clinical Reasoning, and 50 Multi-Step Workflows) across both the <strong>GUI Health Record (GHR)</strong> and the <strong>Agent Health Record (AHR)</strong>. Held-out prompts, answer keys, and grading scripts were kept separate from the environment visible to designer agents. All nine models improved substantially on AHR, raising overall completion score by <strong>+14.5 to +47.4 percentage points</strong> and accelerating mean completion time by <strong>1.2&times; to 12.6&times;</strong>. Compact and mid-scale models on AHR (Claude Fable 5.2 at 79.6%, Gemini 4 Neon at 77.1%, GPT-6 Luna at 75.1%) outperformed the strongest frontier models restricted to GHR (Claude Opus 5.5 at 71.2%, GPT-6.2 Astra at 69.9%).
+        To test whether AHR generalizes across unseen clinical workflows and model families, we ran 2,700 evaluations across nine models on 150 held-out tasks (50 Administrative Retrieval, 50 Clinical Reasoning, and 50 Multi-Step Workflows) across both the <strong>GUI Health Record</strong> and the <strong>Agent Health Record</strong>. Held-out prompts, answer keys, and grading scripts were kept separate from the environment visible to designer agents. All nine models improved substantially on AHR, raising overall completion score by <strong>+14.5 to +47.4 percentage points</strong> and accelerating mean completion time by <strong>1.2&times; to 12.6&times;</strong>. Compact and mid-scale models on AHR (Claude Fable 5.2 at 79.6%, Gemini 4 Neon at 77.1%, GPT-6 Luna at 75.1%) outperformed the strongest frontier models restricted to GHR (Claude Opus 5.5 at 71.2%, GPT-6.2 Astra at 69.9%).
       </p>
       
       <div class="chart-card">
         <div class="chart-top">
           <div style="font-weight:800;font-size:1.02rem;color:#1d1d1f;">Completion Score (%)</div>
           <div class="chart-legend">
-            <span><i class="dot" style="background:#FF0A23;"></i>GUI Health Record (GHR)</span>
-            <span><i class="dot" style="background:#84C6FA;"></i>Agent Health Record (AHR)</span>
+            <span><i class="dot" style="background:#FF0A23;"></i>GUI Health Record</span>
+            <span><i class="dot" style="background:#84C6FA;"></i>Agent Health Record</span>
           </div>
         </div>
         <div class="panel3-grid">
@@ -902,8 +902,8 @@ a { color: var(--periwinkle-dark); }
         <div class="chart-top">
           <div style="font-weight:800;font-size:1.02rem;color:#1d1d1f;">Mean API Cost per Task (USD): GHR vs. AHR</div>
           <div class="chart-legend">
-            <span><i class="dot" style="background:#FF0A23;"></i>GUI Health Record (GHR)</span>
-            <span><i class="dot" style="background:#84C6FA;"></i>Agent Health Record (AHR)</span>
+            <span><i class="dot" style="background:#FF0A23;"></i>GUI Health Record</span>
+            <span><i class="dot" style="background:#84C6FA;"></i>Agent Health Record</span>
           </div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;">

@@ -141,7 +141,7 @@ a { color: var(--periwinkle-dark); }
   <main class="container">
 
     <section class="dashed-card" style="padding-top: 8px;">
-      <h2 class="section-h2">What Is the Agent Health Record (AHR) and How Was It Built?</h2>
+      <h2 class="section-h2">What Is the Agent Health Record and How Was It Built?</h2>
       <p>
         The <strong>Agent Health Record (AHR)</strong> is a parallel Model Context Protocol (MCP) software layer served through a single streamable HTTP endpoint (<code>/agent-native/mcp</code>) alongside a self-discovery index (<code>agent_native_info</code>). It contains <strong>98 reusable clinical and operational tools</strong> organized across four domains: <strong>Clinical Chart &amp; Reasoning</strong> (28 tools), <strong>Imaging &amp; Digital Pathology</strong> (24 tools), <strong>Insurance &amp; Payer Operations</strong> (22 tools), and <strong>Cross-Application Orchestration</strong> (24 tools). Every tool routes all reads and writes through the hospital's existing audited FHIR R4, DICOMweb, HL7, and Payer HTTP APIs, preserving role-based access control, FHIR <code>AuditEvent</code> logging, source provenance, and explicit <code>"not documented"</code> missingness while leaving every screen in the <strong>GUI Health Record (GHR)</strong> completely unchanged.
       </p>
