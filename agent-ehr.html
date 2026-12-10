@@ -125,7 +125,7 @@ a { color: var(--periwinkle-dark); }
 <header class="top-nav">
   <div class="top-nav-inner">
     <nav class="nav-pills">
-      <a href="index.html" class="nav-pill">Overview</a>
+      <a href="index.html#overview" class="nav-pill">Overview</a>
       <a href="gui.html" class="nav-pill">GUI Health Record</a>
       <a href="agent-ehr.html" class="nav-pill active">Agent Health Record</a>
       <a href="tasks.html" class="nav-pill">Benchmark Tasks</a>
@@ -148,6 +148,27 @@ a { color: var(--periwinkle-dark); }
       <p style="margin-bottom:0;">
         Rather than hand-coding static API wrappers, we built AHR through a six-step <strong>glass-box discovery loop</strong>. Four frontier models (Claude Opus 5.5, Claude Fable 5.2, GPT-6.2 Astra, and Gemini 4 Neon) independently operated GHR in a live browser on 20 practice tasks while inspecting its read-only source code and database schemas. Across these rounds, agents logged <strong>189 usability frictions</strong> (126 experienced directly in the GUI and 63 predicted from code), designed and implemented general-purpose MCP tools to resolve them, verified that zero GHR source files were modified, and validated each tool with a fresh agent.
       </p>
+
+      <div style="margin-top:18px; padding-top:16px; border-top:1px solid #eceef8;">
+        <div style="font-size:0.82rem; font-weight:750; color:#475467; margin-bottom:10px;">
+          Includes all 13 unchanged GUI Health Record applications, plus the 98 MCP tools below:
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <span style="padding:5px 12px;border-radius:999px;background:#f2f9ff;border:1px solid #d5e5ff;font-size:0.80rem;font-weight:600;color:#1d1d1f;">Standards &amp; interoperability</span>
+          <span style="padding:5px 12px;border-radius:999px;background:#f2f9ff;border:1px solid #d5e5ff;font-size:0.80rem;font-weight:600;color:#1d1d1f;">Role-based access</span>
+          <span style="padding:5px 12px;border-radius:999px;background:#f2f9ff;border:1px solid #d5e5ff;font-size:0.80rem;font-weight:600;color:#1d1d1f;">EHR</span>
+          <span style="padding:5px 12px;border-radius:999px;background:#f2f9ff;border:1px solid #d5e5ff;font-size:0.80rem;font-weight:600;color:#1d1d1f;">PACS</span>
+          <span style="padding:5px 12px;border-radius:999px;background:#f2f9ff;border:1px solid #d5e5ff;font-size:0.80rem;font-weight:600;color:#1d1d1f;">WSI Pathology Viewer</span>
+          <span style="padding:5px 12px;border-radius:999px;background:#f2f9ff;border:1px solid #d5e5ff;font-size:0.80rem;font-weight:600;color:#1d1d1f;">Pharmacy</span>
+          <span style="padding:5px 12px;border-radius:999px;background:#f2f9ff;border:1px solid #d5e5ff;font-size:0.80rem;font-weight:600;color:#1d1d1f;">Laboratory information system (LIS)</span>
+          <span style="padding:5px 12px;border-radius:999px;background:#f2f9ff;border:1px solid #d5e5ff;font-size:0.80rem;font-weight:600;color:#1d1d1f;">Bed management</span>
+          <span style="padding:5px 12px;border-radius:999px;background:#f2f9ff;border:1px solid #d5e5ff;font-size:0.80rem;font-weight:600;color:#1d1d1f;">Central Station</span>
+          <span style="padding:5px 12px;border-radius:999px;background:#f2f9ff;border:1px solid #d5e5ff;font-size:0.80rem;font-weight:600;color:#1d1d1f;">Scheduling and registration</span>
+          <span style="padding:5px 12px;border-radius:999px;background:#f2f9ff;border:1px solid #d5e5ff;font-size:0.80rem;font-weight:600;color:#1d1d1f;">Coding and billing</span>
+          <span style="padding:5px 12px;border-radius:999px;background:#f2f9ff;border:1px solid #d5e5ff;font-size:0.80rem;font-weight:600;color:#1d1d1f;">Insurance (payer)</span>
+          <span style="padding:5px 12px;border-radius:999px;background:#f2f9ff;border:1px solid #d5e5ff;font-size:0.80rem;font-weight:600;color:#1d1d1f;">Patient portal</span>
+        </div>
+      </div>
     </section>
 
     <section class="dashed-card">
