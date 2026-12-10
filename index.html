@@ -371,6 +371,18 @@ a { color: var(--periwinkle-dark); }
             <span class="sm-dot r"></span><span class="sm-dot y"></span><span class="sm-dot g"></span>
             <span class="sm-title">clinical-workstation — zsh</span>
           </div>
+          <div style="margin-bottom:14px;text-align:center;">
+            <svg class="cute-bot" width="52" height="52" viewBox="0 0 48 48" fill="none">
+              <line x1="24" y1="5" x2="24" y2="12" stroke="#85B5FF" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="24" cy="4.5" r="3" fill="#85B5FF"/>
+              <rect x="8" y="12" width="32" height="24" rx="8" fill="#172038" stroke="#85B5FF" stroke-width="2.4"/>
+              <circle class="bot-eye" cx="18" cy="23" r="2.8" fill="#85B5FF"/>
+              <circle class="bot-eye" cx="30" cy="23" r="2.8" fill="#85B5FF"/>
+              <path d="M19 30c2 2 8 2 10 0" stroke="#85B5FF" stroke-width="2.2" stroke-linecap="round"/>
+              <rect x="4" y="20" width="4" height="8" rx="2" fill="#85B5FF"/>
+              <rect x="40" y="20" width="4" height="8" rx="2" fill="#85B5FF"/>
+            </svg>
+          </div>
           <div class="sm-line"><span class="sm-prompt">&gt;</span><span id="sm-typed"></span><span class="sm-cursor"></span></div>
           
         </div>
@@ -394,6 +406,18 @@ a { color: var(--periwinkle-dark); }
 
   <section class="hero-wrap">
     <div class="hero-inner">
+      <div style="margin-bottom:10px;">
+        <svg class="cute-bot" width="46" height="46" viewBox="0 0 48 48" fill="none">
+          <line x1="24" y1="5" x2="24" y2="12" stroke="#85B5FF" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="24" cy="4.5" r="3" fill="#85B5FF"/>
+          <rect x="8" y="12" width="32" height="24" rx="8" fill="#ffffff" stroke="#85B5FF" stroke-width="2.4"/>
+          <circle class="bot-eye" cx="18" cy="23" r="2.8" fill="#1d1d1f"/>
+          <circle class="bot-eye" cx="30" cy="23" r="2.8" fill="#1d1d1f"/>
+          <path d="M19 30c2 2 8 2 10 0" stroke="#85B5FF" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="4" y="20" width="4" height="8" rx="2" fill="#85B5FF"/>
+          <rect x="40" y="20" width="4" height="8" rx="2" fill="#85B5FF"/>
+        </svg>
+      </div>
       <h1 class="hero-title">Letting Agents Redesign EHR &amp; Clinical Software</h1>
       <div class="authors">
         Sonali Sharma<sup>1</sup> &middot; Jake Silberg<sup>1</sup> &middot; Ahmed Alaa<sup>2,3</sup> &middot; James Zou<sup>1</sup>
@@ -602,14 +626,78 @@ a { color: var(--periwinkle-dark); }
   <rect x="4" y="20" width="4" height="8" rx="2" fill="#85B5FF"/>
   <rect x="40" y="20" width="4" height="8" rx="2" fill="#85B5FF"/>
 </svg><div><strong>b</strong> <span class="fh-accent">Glass-Box Discovery Loop</span> agents use the live GUI Health Record while inspecting read-only code to build reusable MCP tools</div></div>
-        <div class="loop-cycle">
-          <div class="lc-card lc-1"><h4><span class="lc-num">1</span>Attempt practice task in GHR</h4><p>Sign in as the clinical role and attempt practice tasks through the live GHR web application.</p></div>
-          <div class="lc-card lc-2"><h4><span class="lc-num">2</span>Experienced &amp; predicted friction</h4><p>Log GUI bottlenecks encountered directly plus code-visible risks for future tasks and roles.</p></div>
-          <div class="lc-card lc-3"><h4><span class="lc-num">3</span>Propose a solution</h4><p>Specify candidate MCP tool designs, provenance rules, and clinical safety checks.</p></div>
-          <div class="lc-card lc-4"><h4><span class="lc-num">4</span>Implement MCP tools</h4><p>Build reusable HTTP MCP tools routing all writes through existing audited hospital APIs.</p></div>
-          <div class="lc-card lc-5"><h4><span class="lc-num">5</span>Verify GHR unchanged &amp; retry</h4><p>Confirm zero GHR files were altered and re-run the same task using the new tools.</p></div>
-          <div class="lc-card lc-6"><h4><span class="lc-num">6</span>Measure the outcome</h4><p>Evaluate with a fresh agent receiving score-only feedback to confirm the friction is resolved.</p></div>
-        </div>
+        <svg style="width:100%;height:auto;display:block;" width="730" height="225" viewBox="0 0 730 225">
+                <defs>
+                  <marker id="loop-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+                  </marker>
+                </defs>
+                <ellipse cx="365" cy="112" rx="195" ry="62" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="5 5"/>
+                <rect x="266" y="96" width="198" height="32" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
+                <text x="365" y="116" text-anchor="middle" font-size="11" font-weight="800" fill="#1d4ed8">Glass-Box Discovery Loop</text>
+
+                <path d="M 224 44 Q 246 36 266 44" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#loop-arr)"/>
+                <path d="M 464 44 Q 484 36 504 44" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#loop-arr)"/>
+                <path d="M 656 86 Q 684 112 656 138" fill="none" stroke="#0d9488" stroke-width="2.2" marker-end="url(#loop-arr)"/>
+                <path d="M 504 180 Q 484 188 464 180" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#loop-arr)"/>
+                <path d="M 266 180 Q 246 188 224 180" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#loop-arr)"/>
+                <path d="M 74 138 Q 46 112 74 86" fill="none" stroke="#9333ea" stroke-width="2.2" marker-end="url(#loop-arr)"/>
+
+                <g transform="translate(36, 12)">
+                  <rect width="184" height="70" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1.5"/>
+                  <circle cx="19" cy="21" r="10" fill="#dc2626"/>
+                  <text x="19" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">1</text>
+                  <text x="35" y="25" font-size="11.5" font-weight="700" fill="#0f172a">Attempt 1 practice task</text>
+                  <text x="35" y="42" font-size="10" fill="#0f172a">1 task per family via the</text>
+                  <text x="35" y="55" font-size="10" fill="#0f172a">live GUI across apps</text>
+                </g>
+
+                <g transform="translate(273, 12)">
+                  <rect width="184" height="70" rx="10" fill="#fff7ed" stroke="#fdba74" stroke-width="1.8"/>
+                  <circle cx="19" cy="21" r="10" fill="#ea580c"/>
+                  <text x="19" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">2</text>
+                  <text x="35" y="24" font-size="10.5" font-weight="800" fill="#9a3412">Experienced &amp; predicted</text>
+                  <text x="35" y="36" font-size="10.5" font-weight="800" fill="#9a3412">friction</text>
+                  <text x="35" y="50" font-size="9.5" fill="#0f172a">GUI failures + code-visible</text>
+                  <text x="35" y="61" font-size="9.5" fill="#0f172a">risks for future tasks</text>
+                </g>
+
+                <g transform="translate(510, 12)">
+                  <rect width="184" height="70" rx="10" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.5"/>
+                  <circle cx="19" cy="21" r="10" fill="#16a34a"/>
+                  <text x="19" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">3</text>
+                  <text x="35" y="25" font-size="11.5" font-weight="700" fill="#0f172a">Propose a solution</text>
+                  <text x="35" y="42" font-size="10" fill="#0f172a">What tool or MCP would</text>
+                  <text x="35" y="55" font-size="10" fill="#0f172a">remove the friction</text>
+                </g>
+
+                <g transform="translate(510, 142)">
+                  <rect width="184" height="70" rx="10" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1.5"/>
+                  <circle cx="19" cy="21" r="10" fill="#0d9488"/>
+                  <text x="19" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">4</text>
+                  <text x="35" y="25" font-size="11.5" font-weight="700" fill="#0f172a">Implement tools &amp; MCP</text>
+                  <text x="35" y="42" font-size="10" fill="#0f172a">New agent tools, MCP</text>
+                  <text x="35" y="55" font-size="10" fill="#0f172a">servers, helper services</text>
+                </g>
+
+                <g transform="translate(273, 142)">
+                  <rect width="184" height="70" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.5"/>
+                  <circle cx="19" cy="21" r="10" fill="#2563eb"/>
+                  <text x="19" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">5</text>
+                  <text x="35" y="25" font-size="11.5" font-weight="700" fill="#0f172a">Retry</text>
+                  <text x="35" y="42" font-size="10" fill="#0f172a">The same task using the</text>
+                  <text x="35" y="55" font-size="10" fill="#0f172a">new tools &amp; MCP</text>
+                </g>
+
+                <g transform="translate(36, 142)">
+                  <rect width="184" height="70" rx="10" fill="#faf5ff" stroke="#e9d5ff" stroke-width="1.5"/>
+                  <circle cx="19" cy="21" r="10" fill="#9333ea"/>
+                  <text x="19" y="25" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">6</text>
+                  <text x="35" y="25" font-size="11.5" font-weight="700" fill="#0f172a">Measure the outcome</text>
+                  <text x="35" y="42" font-size="10" fill="#0f172a">Score-only feedback on</text>
+                  <text x="35" y="55" font-size="10" fill="#0f172a">task completion</text>
+                </g>
+              </svg>
       </div>
 
       <!-- Figure 1c: Dual-Interface Architecture & Evaluation -->
