@@ -451,7 +451,7 @@ a { color: var(--periwinkle-dark); }
         <div class="race-col">
           <div class="vid-frame">
             <div class="vid-pill-float"><span>GUI Health Record</span> &middot; <span class="vp-clk" id="clk-ghr">00:00</span> <span id="st-ghr" style="display:none;"></span></div>
-            <video id="vid-ghr" src="videos/m8_base.mp4" muted playsinline preload="auto"></video>
+            <video id="vid-ghr" src="videos/m8_base.mp4" muted playsinline autoplay loop preload="auto" onclick="togglePlay()" style="cursor:pointer;"></video>
             <div class="done-pill" id="done-ghr">&#10003; Task completed</div>
           </div>
         </div>
@@ -459,7 +459,7 @@ a { color: var(--periwinkle-dark); }
         <div class="race-col">
           <div class="vid-frame">
             <div class="vid-pill-float"><span>Agent Health Record</span> &middot; <span class="vp-clk" id="clk-ahr">00:00</span> <span id="st-ahr" style="display:none;"></span></div>
-            <video id="vid-ahr" src="videos/m8_native.mp4" muted playsinline preload="auto"></video>
+            <video id="vid-ahr" src="videos/m8_native.mp4" muted playsinline autoplay loop preload="auto" onclick="togglePlay()" style="cursor:pointer;"></video>
             <div class="done-pill" id="done-ahr">&#10003; Task completed</div>
           </div>
         </div>
@@ -1324,8 +1324,10 @@ a { color: var(--periwinkle-dark); }
       va.src = 'videos/' + key + '_native.mp4';
       vg.playbackRate = curSpeed; va.playbackRate = curSpeed;
       vg.load(); va.load();
-      document.getElementById('btn-play').innerHTML = '&#9654; Play';
-      tick();
+      vg.playbackRate = curSpeed; va.playbackRate = curSpeed;
+      vg.play().catch(()=>{}); va.play().catch(()=>{});
+      document.getElementById('btn-play').innerHTML = '&#10074;&#10074; Pause';
+      rafId = requestAnimationFrame(tick);
     }
 
     function togglePlay() {
@@ -1376,7 +1378,7 @@ a { color: var(--periwinkle-dark); }
       const sp = document.getElementById('intro-splash');
       const mac = document.getElementById('splash-mac');
       const typed = document.getElementById('sm-typed');
-      const sub = document.getElementById('sm-sub');
+      
       if (!sp) {
         if (sp) sp.style.display = 'none';
         return;
