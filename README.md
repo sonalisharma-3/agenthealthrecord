@@ -1,6 +1,6 @@
 # Letting Agents Redesign EHR & Clinical Software
 
-**Live Website:** https://sonalisharma-3.github.io/Agent-health-record/
+**Live Website:** https://sonalisharma-3.github.io/agenthealthrecord/
 
 Redesigned multi-page research website featuring:
 - **Overview & Side-by-Side Video Demos** (`index.html`)
