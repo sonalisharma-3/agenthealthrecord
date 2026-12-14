@@ -29,41 +29,106 @@ body {
   background: #ffffff;
   line-height: 1.65;
 }
-a { color: var(--periwinkle-dark); }
+a { color: #3b76e5; }
+.term-dots { display: inline-flex; gap: 6px; align-items: center; }
+.tdot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.tdot.r { background: #ff5f56; } .tdot.y { background: #ffbd2e; } .tdot.g { background: #27c93f; }
+@keyframes heroBlink {
+  0%, 42% { opacity: 1; }
+  48%, 88% { opacity: 0; }
+  94%, 100% { opacity: 1; }
+}
 .top-nav {
   position: sticky; top: 0; z-index: 1000;
-  background: rgba(255,255,255,0.82);
+  background: rgba(255,255,255,0.92);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid #eceef8;
+  border-bottom: 1px solid #dfe5f0;
 }
 .top-nav-inner {
-  max-width: 1180px; margin: 0 auto; padding: 13px 24px;
-  display: flex; align-items: center; justify-content: flex-end;
+  max-width: 1180px; margin: 0 auto; padding: 10px 24px;
+  display: flex; align-items: center; justify-content: flex-end; gap: 14px; flex-wrap: wrap;
 }
-.nav-pills { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; background: #f2f2f7; padding: 4px; border-radius: 999px; }
+.nav-term-brand {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  font-size: 0.78rem; color: #475467; text-decoration: none;
+}
+.nav-term-path {
+  background: #f6f8fb; border: 1px solid #e2e8f0; border-radius: 6px;
+  padding: 3px 9px; color: #334155; font-weight: 600;
+}
+.nav-status-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #22c55e; display: inline-block;
+  box-shadow: 0 0 0 3px rgba(34,197,94,0.15);
+}
+.nav-pills {
+  display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap;
+  background: #f4f6fa; padding: 4px; border-radius: 10px; border: 1px solid #e2e7f1;
+}
 .nav-pill {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 7px 16px; border-radius: 999px;
-  font-size: 0.85rem; font-weight: 600; text-decoration: none;
-  color: #1d1d1f; background: transparent; border: none;
+  padding: 6px 14px; border-radius: 7px;
+  font-size: 0.84rem; font-weight: 600; text-decoration: none;
+  color: #334155; background: transparent; border: 1px solid transparent;
   transition: all 0.16s ease;
 }
-.nav-pill:hover { border-color: var(--purple-light); background: var(--lavender-bg); transform: translateY(-1px); }
+.nav-pill:hover { background: #ffffff; border-color: #d5deec; color: #1d1d1f; }
 .nav-pill.active {
-  background: #1d1d1f; color: #ffffff;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  background: #1d1d1f; color: #ffffff; border-color: #1d1d1f;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+}
+.nav-pill.active::before {
+  content: ">";
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  color: #85B5FF; font-weight: 800; margin-right: 1px;
 }
 .hero-wrap {
-  background: linear-gradient(180deg, #E3F0FF 0%, #F2F9FF 58%, #FFFFFF 100%);
-  padding: 76px 24px 48px;
-  border-bottom: none;
+  background-color: #ffffff;
+  background-image: radial-gradient(#dce4f0 1.1px, transparent 1.1px);
+  background-size: 22px 22px;
+  padding: 40px 24px 32px;
+  border-bottom: 1px dashed #dfe5f0;
 }
-.hero-inner { max-width: 980px; margin: 0 auto; text-align: center; }
+.hero-term-window {
+  max-width: 1060px; margin: 0 auto;
+  background: #ffffff; border: 1px solid #d7dfed; border-radius: 16px;
+  box-shadow: 0 16px 44px rgba(15, 23, 42, 0.06); overflow: hidden;
+}
+.hero-term-bar {
+  background: #f6f8fb; border-bottom: 1px solid #e2e8f0;
+  padding: 9px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  font-size: 0.75rem; color: #64748b;
+}
+.hero-term-meta { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: #475467; }
+.hero-term-tag {
+  background: #ffffff; border: 1px solid #dce4f2; border-radius: 5px;
+  padding: 2px 8px; font-size: 0.71rem; color: #3b66c4; font-weight: 700;
+}
+.hero-inner { max-width: 960px; margin: 0 auto; text-align: center; padding: 36px 28px 34px; }
 .hero-title {
-  font-size: clamp(2.15rem, 4.5vw, 3.45rem);
-  font-weight: 850; letter-spacing: -0.03em; line-height: 1.12;
-  color: #85B5FF; text-shadow: none; margin: 0 0 18px;
+  font-size: clamp(2.05rem, 4.3vw, 3.3rem);
+  font-weight: 850; letter-spacing: -0.03em; line-height: 1.14;
+  color: #6ea4ff; text-shadow: none; margin: 0 0 16px;
 }
+.hero-prompt {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  color: #85B5FF; font-weight: 700; margin-right: 10px;
+}
+.hero-cursor {
+  display: inline-block; width: 11px; height: 0.86em;
+  background: #85B5FF; vertical-align: -3px; margin-left: 6px;
+  border-radius: 2px; animation: heroBlink 0.75s ease-in-out 2 forwards;
+}
+.hero-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 18px; border-radius: 9px;
+  font-size: 0.85rem; font-weight: 600; text-decoration: none;
+  color: #1d1d1f; background: #f8fafd; border: 1px solid #d5deec;
+  box-shadow: 0 1px 3px rgba(15,23,42,0.04); transition: all 0.15s ease;
+}
+.hero-btn:hover { background: #ffffff; border-color: #85B5FF; transform: translateY(-1px); }
+.hero-btn.primary { background: #1d1d1f; color: #ffffff; border-color: #1d1d1f; }
 .authors {
   font-size: 1.02rem; font-weight: 600; color: var(--ink); margin-bottom: 8px;
 }
@@ -71,13 +136,27 @@ a { color: var(--periwinkle-dark); }
 .affils {
   font-size: 0.88rem; color: var(--muted); line-height: 1.55; margin-bottom: 0;
 }
-.container { max-width: 1140px; margin: 0 auto; padding: 44px 32px 96px; }
+.container { max-width: 1140px; margin: 0 auto; padding: 36px 32px 72px; }
 .dashed-card {
   background: transparent; border: none; border-radius: 0;
-  padding: 24px 0 36px; margin-bottom: 12px; border-bottom: 1px solid #eef1f6;
+  padding: 24px 0 36px; margin-bottom: 12px; border-bottom: 1px dashed #d8e0ee;
 }
 .section-h2 {
   font-size: 1.62rem; font-weight: 800; color: var(--ink); margin: 0 0 14px; letter-spacing: -0.02em;
+}
+.section-h2::before {
+  content: "> ";
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  color: #6ea4ff; font-weight: 700;
+}
+.term-footer {
+  border-top: 1px solid #dfe5f0; background: #f7f9fc;
+  padding: 14px 24px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  font-size: 0.76rem; color: #64748b;
+}
+.term-footer-inner {
+  max-width: 1140px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
 }
 .section-h3 {
   font-size: 1.12rem; font-weight: 750; color: var(--ink); margin: 22px 0 10px;
@@ -113,11 +192,19 @@ a { color: var(--periwinkle-dark); }
 </header>
 
   <section class="hero-wrap">
-    <div class="hero-inner">
-      <h1 class="hero-title">GUI Health Record</h1>
-      <div style="margin-top:18px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-        <a href="https://github.com/sonalisharma-3/GUI-Health-Record" target="_blank" rel="noopener" class="nav-pill" style="background:#1d1d1f;color:#fff;padding:9px 20px;box-shadow:0 4px 12px rgba(0,0,0,0.12);"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> GUI Health Record Code</a>
-        <a href="https://gui-health-record.web.app" target="_blank" rel="noopener" class="nav-pill" style="background:#ffffff;color:#1d1d1f;border:1px solid #d5dce8;padding:9px 20px;box-shadow:0 2px 8px rgba(0,0,0,0.05);"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Demo Website</a>
+    <div class="hero-term-window">
+      <div class="hero-term-bar">
+        <div class="hero-term-meta">
+          <span class="term-dots"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span></span>
+          <span>~/gui health record</span>
+        </div>
+      </div>
+      <div class="hero-inner">
+        <h1 class="hero-title"><span class="hero-prompt">&gt;</span>GUI Health Record<span class="hero-cursor"></span></h1>
+        <div style="margin-top:18px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <a href="https://github.com/sonalisharma-3/GUI-Health-Record" target="_blank" rel="noopener" class="hero-btn primary"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> GUI Health Record Code</a>
+          <a href="https://gui-health-record.web.app" target="_blank" rel="noopener" class="hero-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Demo Website</a>
+        </div>
       </div>
     </div>
   </section>

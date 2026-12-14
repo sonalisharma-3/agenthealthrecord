@@ -28,55 +28,144 @@ body {
   background: #ffffff;
   line-height: 1.65;
 }
-a { color: var(--periwinkle-dark); }
+a { color: #3b76e5; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+p code, li code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  font-size: 0.85em;
+  background: #f4f7fc;
+  border: 1px solid #dce4f2;
+  color: #1e3a8a;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
 .top-nav {
   position: sticky; top: 0; z-index: 1000;
-  background: rgba(255,255,255,0.82);
+  background: rgba(255,255,255,0.92);
   backdrop-filter: blur(12px);
-  border-bottom: 1px solid #eceef8;
+  border-bottom: 1px solid #dfe5f0;
 }
 .top-nav-inner {
-  max-width: 1180px; margin: 0 auto; padding: 13px 24px;
-  display: flex; align-items: center; justify-content: flex-end;
+  max-width: 1180px; margin: 0 auto; padding: 10px 24px;
+  display: flex; align-items: center; justify-content: flex-end; gap: 14px; flex-wrap: wrap;
 }
-.nav-pills { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; background: #f2f2f7; padding: 4px; border-radius: 999px; }
+.nav-term-brand {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  font-size: 0.78rem; color: #475467; text-decoration: none;
+}
+.nav-term-path {
+  background: #f6f8fb; border: 1px solid #e2e8f0; border-radius: 6px;
+  padding: 3px 9px; color: #334155; font-weight: 600;
+}
+.nav-status-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #22c55e; display: inline-block;
+  box-shadow: 0 0 0 3px rgba(34,197,94,0.15);
+}
+.nav-pills {
+  display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap;
+  background: #f4f6fa; padding: 4px; border-radius: 10px; border: 1px solid #e2e7f1;
+}
 .nav-pill {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: 7px 16px; border-radius: 999px;
-  font-size: 0.85rem; font-weight: 600; text-decoration: none;
-  color: #1d1d1f; background: transparent; border: none;
+  padding: 6px 14px; border-radius: 7px;
+  font-size: 0.84rem; font-weight: 600; text-decoration: none;
+  color: #334155; background: transparent; border: 1px solid transparent;
   transition: all 0.16s ease;
 }
-.nav-pill:hover { border-color: var(--purple-light); background: var(--lavender-bg); transform: translateY(-1px); }
+.nav-pill:hover { background: #ffffff; border-color: #d5deec; color: #1d1d1f; }
 .nav-pill.active {
-  background: #1d1d1f; color: #ffffff;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  background: #1d1d1f; color: #ffffff; border-color: #1d1d1f;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+}
+.nav-pill.active::before {
+  content: ">";
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  color: #85B5FF; font-weight: 800; margin-right: 1px;
 }
 .hero-wrap {
-  background: linear-gradient(180deg, #E3F0FF 0%, #F2F9FF 58%, #FFFFFF 100%);
-  padding: 76px 24px 48px;
-  border-bottom: none;
+  background-color: #ffffff;
+  background-image: radial-gradient(#dce4f0 1.1px, transparent 1.1px);
+  background-size: 22px 22px;
+  padding: 40px 24px 32px;
+  border-bottom: 1px dashed #dfe5f0;
 }
-.hero-inner { max-width: 980px; margin: 0 auto; text-align: center; }
+.hero-term-window {
+  max-width: 1060px; margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #d7dfed;
+  border-radius: 16px;
+  box-shadow: 0 16px 44px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(15, 23, 42, 0.03);
+  overflow: hidden;
+}
+.hero-term-bar {
+  background: #f6f8fb;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 9px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  font-size: 0.75rem; color: #64748b;
+}
+.hero-term-meta {
+  display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: #475467;
+}
+.hero-term-tag {
+  background: #ffffff; border: 1px solid #dce4f2; border-radius: 5px;
+  padding: 2px 8px; font-size: 0.71rem; color: #3b66c4; font-weight: 700;
+}
+.hero-inner { max-width: 960px; margin: 0 auto; text-align: center; padding: 38px 28px 36px; }
 .hero-title {
-  font-size: clamp(2.15rem, 4.5vw, 3.45rem);
-  font-weight: 850; letter-spacing: -0.03em; line-height: 1.12;
-  color: #85B5FF; text-shadow: none; margin: 0 0 24px;
+  font-size: clamp(2.05rem, 4.3vw, 3.3rem);
+  font-weight: 850; letter-spacing: -0.03em; line-height: 1.14;
+  color: #6ea4ff; text-shadow: none; margin: 0 0 22px;
+}
+.hero-prompt {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  color: #85B5FF; font-weight: 700; margin-right: 10px;
+}
+@keyframes heroBlink {
+  0%, 42% { opacity: 1; }
+  48%, 88% { opacity: 0; }
+  94%, 100% { opacity: 1; }
+}
+.hero-cursor {
+  display: inline-block; width: 11px; height: 0.86em;
+  background: #85B5FF; vertical-align: -3px; margin-left: 6px;
+  border-radius: 2px; opacity: 1;
+}
+.hero-cursor.run-blink {
+  animation: heroBlink 0.75s ease-in-out 2 forwards;
 }
 .authors {
   font-size: 1.02rem; font-weight: 600; color: var(--ink); margin-bottom: 8px;
 }
-.authors sup { color: var(--periwinkle); font-weight: 700; }
+.authors sup { color: #5c97ff; font-weight: 700; }
 .affils {
   font-size: 0.88rem; color: var(--muted); line-height: 1.55; margin-bottom: 0;
 }
-.container { max-width: 1140px; margin: 0 auto; padding: 44px 32px 96px; }
+.hero-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 18px; border-radius: 9px;
+  font-size: 0.85rem; font-weight: 600; text-decoration: none;
+  color: #1d1d1f; background: #f8fafd; border: 1px solid #d5deec;
+  box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  transition: all 0.15s ease;
+}
+.hero-btn:hover { background: #ffffff; border-color: #85B5FF; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(133,181,255,0.18); }
+.hero-btn.primary { background: #1d1d1f; color: #ffffff; border-color: #1d1d1f; box-shadow: 0 4px 12px rgba(0,0,0,0.10); }
+.hero-btn.primary:hover { background: #2c2c30; border-color: #2c2c30; }
+.container { max-width: 1140px; margin: 0 auto; padding: 36px 32px 72px; }
 .dashed-card {
   background: transparent; border: none; border-radius: 0;
-  padding: 28px 0 36px; margin-bottom: 12px; border-bottom: 1px solid #eef1f6;
+  padding: 28px 0 36px; margin-bottom: 12px; border-bottom: 1px dashed #d8e0ee;
 }
 .section-h2 {
   font-size: 1.62rem; font-weight: 800; color: var(--ink); margin: 0 0 14px; letter-spacing: -0.02em;
+}
+.section-h2::before {
+  content: "> ";
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  color: #6ea4ff;
+  font-weight: 700;
 }
 .section-h3 {
   font-size: 1.12rem; font-weight: 750; color: var(--ink); margin: 22px 0 10px;
@@ -86,28 +175,37 @@ a { color: var(--periwinkle-dark); }
   font-size: 0.76rem; font-weight: 700; background: var(--periwinkle-soft); color: var(--periwinkle-dark);
 }
 
-    .video-section { max-width: 100%; margin: 0 auto 32px; padding: 16px 20px 44px; background: linear-gradient(180deg, #FFFFFF 0%, #F0F6FF 35%, #F6F9FF 72%, #FFFFFF 100%); }
+    .video-section { max-width: 1180px; margin: 22px auto 20px; padding: 0 24px; background: #ffffff; }
     .video-banner {
-      max-width: 100%; margin: 0 auto; background: transparent; border: none; border-radius: 0; padding: 0; box-shadow: none;
+      max-width: 100%; margin: 0 auto; background: #ffffff;
+      border: 1px solid #d7dfed; border-radius: 16px; padding: 0;
+      box-shadow: 0 14px 38px rgba(15, 23, 42, 0.05); overflow: hidden;
     }
+    .video-banner-bar {
+      background: #f6f8fb; border-bottom: 1px solid #e2e8f0;
+      padding: 9px 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 0.75rem; color: #475467; font-weight: 600;
+    }
+    .video-banner-body { padding: 20px 22px 22px; }
     .video-tabs {
       display: inline-flex; gap: 4px; flex-wrap: wrap; justify-content: center;
-      background: #f2f2f7; padding: 5px; border-radius: 999px; margin: 0 auto 24px;
+      background: #f4f6fa; padding: 4px; border-radius: 10px; border: 1px solid #e2e7f1; margin: 0 auto 20px;
     }
     @media (max-width: 780px) { .video-tabs { grid-template-columns: 1fr; } }
     .vtab {
-      padding: 9px 18px; border-radius: 999px; border: none;
-      background: transparent; font-weight: 600; font-size: 0.86rem; cursor: pointer; color: #1d1d1f;
+      padding: 8px 16px; border-radius: 7px; border: 1px solid transparent;
+      background: transparent; font-weight: 600; font-size: 0.84rem; cursor: pointer; color: #334155;
       transition: all 0.16s ease;
     }
-    .vtab:hover { border-color: var(--purple-light); }
-    .vtab.active { background: #1d1d1f; color: #ffffff; box-shadow: 0 2px 10px rgba(0,0,0,0.14); }
+    .vtab:hover { background: #ffffff; border-color: #d5deec; color: #1d1d1f; }
+    .vtab.active { background: #1d1d1f; color: #ffffff; box-shadow: 0 1px 5px rgba(0,0,0,0.12); }
     .task-meta-bar {
-      background: #fafaff; border: 1px solid #e6e8f6; border-radius: 14px;
-      padding: 14px 18px; margin-bottom: 18px; font-size: 0.92rem;
+      background: #f8fafd; border: 1px solid #dce4f2; border-left: 3px solid #85B5FF; border-radius: 10px;
+      padding: 13px 16px; margin-bottom: 18px; font-size: 0.91rem;
     }
     .task-meta-bar .tm-task { font-weight: 700; color: var(--ink); margin-bottom: 3px; }
-    .task-meta-bar .tm-model { font-size: 0.84rem; color: var(--muted); }
+    .task-meta-bar .tm-model { font-size: 0.83rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; }
     .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
     @media (max-width: 880px) { .video-grid { grid-template-columns: 1fr; } }
     .race-col { display: flex; flex-direction: column; gap: 12px; }
@@ -118,10 +216,11 @@ a { color: var(--periwinkle-dark); }
     .race-status { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
     .race-status.done { color: #059669; }
     .vid-frame {
-      position: relative; border-radius: 14px; overflow: hidden;
-      border: 1px solid #e2e6f0; background: #ffffff;
+      position: relative; overflow: hidden;
+      background: #ffffff;
       aspect-ratio: 16 / 10; width: 100%;
-      border: none; border-radius: 20px; box-shadow: 0 32px 80px rgba(27,34,64,0.14), 0 4px 18px rgba(133,181,255,0.18);
+      border: 1px solid #d7dfed; border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
     }
     .vid-frame video { width: 100%; height: 100%; display: block; object-fit: contain; background: #ffffff; }
     .done-pill {
@@ -138,12 +237,12 @@ a { color: var(--periwinkle-dark); }
     .callout-ahr { background: rgba(171,209,255,0.22); border: 1px solid #ABD1FF; color: #1e3a8a; }
     .callout-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 3px; }
     .term-window {
-      background: #ffffff; color: #1e2433; border-radius: 14px; overflow: hidden;
-      border: 1px solid #e2e6f0; box-shadow: 0 8px 24px rgba(27,34,64,0.06);
+      background: #ffffff; color: #1e2433; border-radius: 11px; overflow: hidden;
+      border: 1px solid #d7dfed; box-shadow: 0 6px 18px rgba(15,23,42,0.04);
     }
     .term-bar {
-      background: #f5f6f8; padding: 9px 14px; display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 1px solid #e5e7eb; font-size: 0.76rem; font-weight: 700; color: #475467;
+      background: #f6f8fb; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 0.74rem; font-weight: 700; color: #475467;
     }
     .term-dots { display: flex; gap: 6px; align-items: center; }
     .tdot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
@@ -175,9 +274,10 @@ a { color: var(--periwinkle-dark); }
     .tl-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
     .tl-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .vbtn {
-      padding: 7px 16px; border-radius: 999px; border: 1px solid #d5daf5;
-      background: #fff; font-weight: 700; font-size: 0.84rem; cursor: pointer; color: var(--ink);
+      padding: 6px 14px; border-radius: 8px; border: 1px solid #d5deec;
+      background: #fff; font-weight: 700; font-size: 0.83rem; cursor: pointer; color: var(--ink);
     }
+    .vbtn:hover { border-color: #85B5FF; background: #f8fbff; }
     .vbtn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
     .vbtn.spd.active { background: #1b2240; color: #fff; border-color: #1b2240; }
     .tl-scrubber { width: 100%; accent-color: var(--periwinkle); cursor: pointer; }
@@ -191,9 +291,10 @@ a { color: var(--periwinkle-dark); }
     .contrib-list { padding-left: 20px; margin: 14px 0 0; }
     .contrib-list li { margin-bottom: 10px; }
     .m-icon { width: 16px; height: 16px; vertical-align: -3px; margin-right: 6px; display: inline-block; flex-shrink: 0; }
-.data-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.87rem; }
-    .data-table th, .data-table td { padding: 9px 10px; border-bottom: 1px solid #eceef8; text-align: left; }
-    .data-table th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; background: #fafaff; }
+.data-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.87rem; font-variant-numeric: tabular-nums; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; }
+    .data-table th, .data-table td { padding: 9px 12px; border-bottom: 1px solid #eaeef6; text-align: left; }
+    .data-table tbody tr:hover { background: #f9fbff; }
+    .data-table th { color: #475467; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.05em; background: #f6f8fb; border-bottom: 1px solid #dfe5f0; }
     .gain { color: var(--periwinkle-dark); font-weight: 700; }
     .loop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 18px 0; }
     .loop-step {
@@ -231,14 +332,23 @@ a { color: var(--periwinkle-dark); }
 
   
     .vid-pill-float {
-      position: absolute; top: 14px; left: 14px; z-index: 5;
-      background: rgba(255,255,255,0.88); backdrop-filter: blur(10px);
-      border: 1px solid rgba(255,255,255,0.9); border-radius: 999px;
-      padding: 6px 14px; display: inline-flex; align-items: center; gap: 8px;
-      font-size: 0.80rem; font-weight: 700; color: #1d1d1f;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      position: absolute; top: 12px; left: 12px; z-index: 5;
+      background: rgba(255,255,255,0.93); backdrop-filter: blur(10px);
+      border: 1px solid #d7dfed; border-radius: 8px;
+      padding: 5px 12px; display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.79rem; font-weight: 700; color: #1d1d1f;
+      box-shadow: 0 3px 10px rgba(15,23,42,0.07);
     }
-    .vid-pill-float .vp-clk { font-variant-numeric: tabular-nums; color: #84C6FA; font-weight: 800; }
+    .vid-pill-float .vp-clk { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-variant-numeric: tabular-nums; color: #3b82f6; font-weight: 800; }
+    .term-footer {
+      border-top: 1px solid #dfe5f0; background: #f7f9fc;
+      padding: 14px 24px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 0.76rem; color: #64748b;
+    }
+    .term-footer-inner {
+      max-width: 1140px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
 
   
     .chart-card { background:#ffffff; border:1px solid #e6ebf5; border-radius:16px; padding:22px 24px; margin:20px 0 24px; }
@@ -393,7 +503,7 @@ a { color: var(--periwinkle-dark); }
   </div>
 
   
-<header class="top-nav">
+<header class="top-nav" id="overview">
   <div class="top-nav-inner">
     <nav class="nav-pills">
       <a href="index.html" class="nav-pill active">Overview</a>
@@ -405,38 +515,46 @@ a { color: var(--periwinkle-dark); }
 </header>
 
   <section class="hero-wrap">
-    <div class="hero-inner">
-      <div style="margin-bottom:10px;">
-        <svg class="cute-bot" width="46" height="46" viewBox="0 0 48 48" fill="none">
-          <line x1="24" y1="5" x2="24" y2="12" stroke="#85B5FF" stroke-width="2.6" stroke-linecap="round"/>
-          <circle cx="24" cy="4.5" r="3" fill="#85B5FF"/>
-          <rect x="8" y="12" width="32" height="24" rx="8" fill="#ffffff" stroke="#85B5FF" stroke-width="2.4"/>
-          <circle class="bot-eye" cx="18" cy="23" r="2.8" fill="#1d1d1f"/>
-          <circle class="bot-eye" cx="30" cy="23" r="2.8" fill="#1d1d1f"/>
-          <path d="M19 30c2 2 8 2 10 0" stroke="#85B5FF" stroke-width="2.2" stroke-linecap="round"/>
-          <rect x="4" y="20" width="4" height="8" rx="2" fill="#85B5FF"/>
-          <rect x="40" y="20" width="4" height="8" rx="2" fill="#85B5FF"/>
-        </svg>
+    <div class="hero-term-window">
+      <div class="hero-term-bar">
+        <div class="hero-term-meta">
+          <span class="term-dots"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span></span>
+          <span>~/project overview</span>
+        </div>
       </div>
-      <h1 class="hero-title">Letting Agents Redesign EHR &amp; Clinical Software</h1>
-      <div class="authors">
-        Sonali Sharma<sup>1</sup> &middot; Jake Silberg<sup>1</sup> &middot; Ahmed Alaa<sup>2,3</sup> &middot; Curtis Langlotz<sup>1</sup> &middot; James Zou<sup>1</sup>
-      </div>
-      <div class="affils">
-        <sup>1</sup>Stanford University &nbsp;&nbsp;|&nbsp;&nbsp;
-        <sup>2</sup>University of California, Berkeley &nbsp;&nbsp;|&nbsp;&nbsp;
-        <sup>3</sup>University of California, San Francisco
-      </div>
-      <div style="margin-top:22px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
-        <span class="nav-pill" style="background:#ffffff;color:#1d1d1f;border:1px solid #d5dce8;padding:9px 20px;box-shadow:0 2px 8px rgba(0,0,0,0.05);cursor:default;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg> arXiv Paper</span>
-        <a href="https://github.com/sonalisharma-3/GUI-Health-Record" target="_blank" rel="noopener" class="nav-pill" style="background:#1d1d1f;color:#fff;padding:9px 20px;box-shadow:0 4px 12px rgba(0,0,0,0.12);"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> GUI Health Record Code</a>
-        <a href="https://github.com/sonalisharma-3/Agent-Health-Record" target="_blank" rel="noopener" class="nav-pill" style="background:#ffffff;color:#1d1d1f;border:1px solid #d5dce8;padding:9px 20px;box-shadow:0 2px 8px rgba(0,0,0,0.05);"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> Agent Health Record Code</a>
+      <div class="hero-inner">
+        <div style="margin-bottom:12px;">
+          <svg class="cute-bot" width="46" height="46" viewBox="0 0 48 48" fill="none">
+            <line x1="24" y1="5" x2="24" y2="12" stroke="#85B5FF" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="24" cy="4.5" r="3" fill="#85B5FF"/>
+            <rect x="8" y="12" width="32" height="24" rx="8" fill="#ffffff" stroke="#85B5FF" stroke-width="2.4"/>
+            <circle class="bot-eye" cx="18" cy="23" r="2.8" fill="#1d1d1f"/>
+            <circle class="bot-eye" cx="30" cy="23" r="2.8" fill="#1d1d1f"/>
+            <path d="M19 30c2 2 8 2 10 0" stroke="#85B5FF" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="4" y="20" width="4" height="8" rx="2" fill="#85B5FF"/>
+            <rect x="40" y="20" width="4" height="8" rx="2" fill="#85B5FF"/>
+          </svg>
+        </div>
+        <h1 class="hero-title"><span class="hero-prompt">&gt;</span>Letting Agents Redesign EHR &amp; Clinical Software<span class="hero-cursor"></span></h1>
+        <div class="authors">
+          Sonali Sharma<sup>1</sup> &middot; Jake Silberg<sup>1</sup> &middot; Ahmed Alaa<sup>2,3</sup> &middot; Curtis Langlotz<sup>1</sup> &middot; James Zou<sup>1</sup>
+        </div>
+        <div class="affils">
+          <sup>1</sup>Stanford University &nbsp;&nbsp;|&nbsp;&nbsp;
+          <sup>2</sup>University of California, Berkeley &nbsp;&nbsp;|&nbsp;&nbsp;
+          <sup>3</sup>University of California, San Francisco
+        </div>
+        <div style="margin-top:22px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <span class="hero-btn" style="cursor:default;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg> arXiv Paper</span>
+          <a href="https://github.com/sonalisharma-3/GUI-Health-Record" target="_blank" rel="noopener" class="hero-btn primary"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> GUI Health Record Code</a>
+          <a href="https://github.com/sonalisharma-3/Agent-Health-Record" target="_blank" rel="noopener" class="hero-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> Agent Health Record Code</a>
+        </div>
       </div>
     </div>
   </section>
 
   
-  <section class="intro-above-vid" style="max-width: 1140px; margin: 12px auto 18px; padding: 0 32px; font-size: 1.02rem; color: var(--text);">
+  <section class="intro-above-vid" style="max-width: 1140px; margin: 26px auto 18px; padding: 0 32px; font-size: 1.02rem; color: var(--text);">
     <p>
       Clinical systems software has historically been designed around documentation, billing, legal and regulatory requirements, often at the expense of healthcare system workflows and the experience of its users <a href="#ref-1">[1]</a>. Computer-use agents are now being deployed directly into these environments across electronic health records (EHRs), medical imaging tools, and insurance payer portals <a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a>, inheriting design decisions linked to clinician burnout, fragmented care, patient harm events, and malpractice claims <a href="#ref-4">[4]</a> <a href="#ref-5">[5]</a> <a href="#ref-6">[6]</a>. Yet healthcare systems face steep barriers to changing this software: three proprietary vendors account for roughly 80% of hospital infrastructure, workflows remain siloed across separate systems, and redesigning clinician screens imposes heavy retraining costs, workflow disruption, and transition-related safety risks.
     </p>
@@ -450,8 +568,13 @@ a { color: var(--periwinkle-dark); }
 
   <!-- Synchronized Side-by-Side Race Player + Rolling Terminal Traces -->
   <section class="video-section">
-        <div class="video-banner">
-      <!-- Row 1: Side-by-side Videos on Top (Apple Embedded Stage) -->
+    <div class="video-banner">
+      <div class="video-banner-bar">
+        <div class="term-dots"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>&nbsp; side-by-side-race &mdash; live execution replay</div>
+        <span>GHR (browser) vs. AHR (browser + MCP)</span>
+      </div>
+      <div class="video-banner-body">
+      <!-- Row 1: Side-by-side Videos on Top -->
       <div class="video-grid" style="gap: 18px;">
         <div class="race-col">
           <div class="vid-frame">
@@ -531,6 +654,7 @@ a { color: var(--periwinkle-dark); }
           <div><div class="tls-lbl">Speedup</div><div class="tls-val spd" id="sum-spd">3.5&times;</div></div>
         </div>
       </div>
+      </div>
     </div>
   </section>
 
@@ -596,7 +720,6 @@ a { color: var(--periwinkle-dark); }
             <div></div>
           </div>
         </div>
-      </div>
       </div>
     </section>
 
@@ -771,7 +894,7 @@ a { color: var(--periwinkle-dark); }
         Across the four independent discovery rounds, designer agents logged <strong>189 distinct software frictions</strong>: <strong>126 experienced</strong> directly in the live browser (66.7%, such as 500-row lab pagination, 10-study PACS worklist caps, cross-tab timestamp drift, and serial chest radiograph working-memory exhaustion) and <strong>63 predicted</strong> from read-only source-code inspection before an on-screen failure occurred (33.3%, including missing FHIR/DICOM provenance links and a React prior-authorization form that omitted structured FHIR laboratory attachments accepted by the backend payer API).
       </p>
       <p>
-        In response, agents built a unified, deduplicated suite of 70 reusable MCP tools across five clinical and operational domains, served through a single HTTP endpoint (<code>/agent-native/mcp</code>) alongside a self-discovery index (<code>agent_native_info</code>) that lists every available tool, its schema, and usage examples, without modifying any GHR source files. The full list of all 70 MCP tools and their capabilities is available on the <a href="agent-ehr.html" class="nav-pill" style="display:inline-flex;padding:4px 14px;background:#f2f9ff;border:1px solid #cbd9f7;color:#1d1d1f;margin-left:4px;font-size:0.84rem;">Agent Health Record &rarr;</a> page.</p>
+        In response, agents built a unified, deduplicated suite of 70 reusable MCP tools across five clinical and operational domains, served through a single HTTP endpoint (<code>/agent-native/mcp</code>) alongside a self-discovery index (<code>agent_native_info</code>) that lists every available tool, its schema, and usage examples, without modifying any GHR source files. The full list of all 70 MCP tools and their capabilities is available on the <a href="agent-ehr.html" class="hero-btn" style="padding:3px 12px;margin-left:4px;font-size:0.83rem;">Agent Health Record &rarr;</a> page.</p>
     </section>
 
     <!-- Held-out Evaluation -->
@@ -1349,10 +1472,20 @@ a { color: var(--periwinkle-dark); }
 
 
   <script>
+    function startHeroCursorBlink() {
+      const hc = document.querySelector('.hero-cursor');
+      if (hc) {
+        hc.classList.remove('run-blink');
+        void hc.offsetWidth;
+        hc.classList.add('run-blink');
+      }
+    }
     function finishSplash() {
       const sp = document.getElementById('intro-splash');
-      if (sp) sp.classList.add('done');
-      
+      if (sp && !sp.classList.contains('done')) {
+        sp.classList.add('done');
+        startHeroCursorBlink();
+      }
     }
     (function() {
       const sp = document.getElementById('intro-splash');
@@ -1364,6 +1497,7 @@ a { color: var(--periwinkle-dark); }
       const fromOverviewLink = window.location.hash === '#overview';
       if (!sp || (fromOverviewLink && !isReload)) {
         if (sp) sp.style.display = 'none';
+        startHeroCursorBlink();
         return;
       }
       const phrase = "Letting Agents Redesign Clinical Software";
