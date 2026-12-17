@@ -479,7 +479,7 @@ p code, li code {
         <div class="sm-screen">
           <div class="sm-topbar">
             <span class="sm-dot r"></span><span class="sm-dot y"></span><span class="sm-dot g"></span>
-            <span class="sm-title">clinical-workstation — zsh</span>
+            <span class="sm-title">clinical-workstation - zsh</span>
           </div>
           <div style="margin-bottom:14px;text-align:center;">
             <svg class="cute-bot" width="52" height="52" viewBox="0 0 48 48" fill="none">
@@ -569,7 +569,7 @@ p code, li code {
   <section class="video-section">
     <div class="video-banner">
       <div class="video-banner-bar">
-        <div class="term-dots"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>&nbsp; side-by-side-race &mdash; live execution replay</div>
+        <div class="term-dots"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span>&nbsp; side-by-side-race - live execution replay</div>
         <span>GHR (browser) vs. AHR (browser + MCP)</span>
       </div>
       <div class="video-banner-body">
@@ -941,101 +941,133 @@ p code, li code {
     <section class="dashed-card">
       <h2 class="section-h2">How often do agents call MCP tools versus fall back to the GUI?</h2>
       <p>
-        We also evaluated how agents balance MCP tool calls against browser navigation and whether they show any bias toward calling their own tools. On AHR, agents retain full access to the live browser alongside all 70 MCP tools: Anthropic models and GPT-6 Luna operate predominantly via MCP (81.2%–90.9%), GPT-6.2 Astra and Sol use a hybrid strategy (56.1%–59.8%), and Gemini 4 models blend MCP calls with active browser navigation (37.0%–45.0%).
+        We also evaluated how agents balance MCP tool calls against browser navigation across the 150 MIMIC-IV-Agent held-out tasks. On AHR, agents retain full access to the live browser alongside all 78 MCP tools: Anthropic models operate predominantly via MCP (78.5% to 99.0%), Gemini 4 models and GPT-6 Luna invoke MCP tools for half to three-quarters of their actions (50.5% to 76.4%), and GPT-6.2 Astra and Sol use a hybrid strategy (36.0% to 44.1% MCP), pairing structured tool lookups with live browser inspection.
       </p>
       <div style="margin-top:16px;">
-        <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Sonnet 5.5</div><div class="bar-track"><div class="bar-mcp" style="width:90.9%">90.9% MCP</div><div class="bar-gui" style="width:9.1%"></div></div></div>
-        <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Fable 5.2</div><div class="bar-track"><div class="bar-mcp" style="width:88.8%">88.8% MCP</div><div class="bar-gui" style="width:11.2%"></div></div></div>
+        <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Sonnet 5.5</div><div class="bar-track"><div class="bar-mcp" style="width:99.0%">99.0% MCP</div><div class="bar-gui" style="width:1.0%"></div></div></div>
         <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Opus 5.5</div><div class="bar-track"><div class="bar-mcp" style="width:81.6%">81.6% MCP</div><div class="bar-gui" style="width:18.4%">18.4% GUI</div></div></div>
-        <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6 Luna</div><div class="bar-track"><div class="bar-mcp" style="width:81.2%">81.2% MCP</div><div class="bar-gui" style="width:18.8%">18.8% GUI</div></div></div>
-        <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6.2 Astra</div><div class="bar-track"><div class="bar-mcp" style="width:59.8%">59.8% MCP</div><div class="bar-gui" style="width:40.2%">40.2% GUI</div></div></div>
-        <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6.2 Sol</div><div class="bar-track"><div class="bar-mcp" style="width:56.1%">56.1% MCP</div><div class="bar-gui" style="width:43.9%">43.9% GUI</div></div></div>
-        <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm)"/></svg>Gemini 4 Neon</div><div class="bar-track"><div class="bar-mcp" style="width:45.0%">45.0% MCP</div><div class="bar-gui" style="width:55.0%">55.0% GUI</div></div></div>
-        <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm)"/></svg>Gemini 4 Hydrogen</div><div class="bar-track"><div class="bar-mcp" style="width:39.5%">39.5% MCP</div><div class="bar-gui" style="width:60.5%">60.5% GUI</div></div></div>
-        <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm)"/></svg>Gemini 4 Carbon</div><div class="bar-track"><div class="bar-mcp" style="width:37.0%">37.0% MCP</div><div class="bar-gui" style="width:63.0%">63.0% GUI</div></div></div>
+        <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Fable 5.2</div><div class="bar-track"><div class="bar-mcp" style="width:78.5%">78.5% MCP</div><div class="bar-gui" style="width:21.5%">21.5% GUI</div></div></div>
+        <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm)"/></svg>Gemini 4 Neon</div><div class="bar-track"><div class="bar-mcp" style="width:76.4%">76.4% MCP</div><div class="bar-gui" style="width:23.6%">23.6% GUI</div></div></div>
+        <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6 Luna</div><div class="bar-track"><div class="bar-mcp" style="width:67.3%">67.3% MCP</div><div class="bar-gui" style="width:32.7%">32.7% GUI</div></div></div>
+        <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm)"/></svg>Gemini 4 Hydrogen</div><div class="bar-track"><div class="bar-mcp" style="width:66.9%">66.9% MCP</div><div class="bar-gui" style="width:33.1%">33.1% GUI</div></div></div>
+        <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm)"/></svg>Gemini 4 Carbon</div><div class="bar-track"><div class="bar-mcp" style="width:50.5%">50.5% MCP</div><div class="bar-gui" style="width:49.5%">49.5% GUI</div></div></div>
+        <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6.2 Astra</div><div class="bar-track"><div class="bar-mcp" style="width:44.1%">44.1% MCP</div><div class="bar-gui" style="width:55.9%">55.9% GUI</div></div></div>
+        <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6.2 Sol</div><div class="bar-track"><div class="bar-mcp" style="width:36.0%">36.0% MCP</div><div class="bar-gui" style="width:64.0%">64.0% GUI</div></div></div>
       </div>
     </section>
 
-    <!-- Reducing token usage and cost -->
+    <!-- Reducing tool calls, tokens, and API cost -->
     <section class="dashed-card">
-      <h2 class="section-h2">Reducing token usage and cost with tool use</h2>
+      <h2 class="section-h2">Reducing tool calls, tokens, and API cost with tool use</h2>
       <p>
-        A major practical advantage of optimizing the software environment is a substantial reduction in token consumption and API cost. Navigating human-designed hospital screens forces agents to ingest millions of DOM and screenshot context tokens across repeated browser turns (1.15M to 9.03M total input tokens per task). Eight of the nine evaluated models reduce per-task API dollar cost by <strong>2.1&times; to 14.9&times;</strong> on AHR, while GPT-6 Luna reaches a 75.1% completion score at <strong>$0.009 per task</strong>.
+        A major practical advantage of optimizing the software environment is a substantial reduction in interaction volume, context token overhead, and API cost. Navigating human-designed hospital screens forces agents to execute 43.7 to 77.9 browser actions per task (nine-model average: 63.4 calls per task), re-ingesting DOM snapshots and screenshots at every step. With the 78 AHR tools, all nine models cut per-task tool calls by 2.6&times; to 24.4&times; (lowering the nine-model average from 63.4 to 9.3 calls per task, a 6.8&times; reduction). Across the three Anthropic models whose CLI harness logs metered API billing per run, mean per-task API dollar cost drops by 4.3&times; to 7.2&times;: Claude Opus 5.5 falls from $0.759 to $0.134 (5.7&times; cheaper), Claude Fable 5.2 from $1.141 to $0.267 (4.3&times; cheaper), and Claude Sonnet 5.5 from $0.379 to $0.053 (7.2&times; cheaper), reducing the three-model average from $0.760 to $0.151 per task (5.0&times; cheaper).
       </p>
-      
+
       <div class="chart-card">
         <div class="chart-top">
-          <div style="font-weight:800;font-size:1.02rem;color:#1d1d1f;">Mean API Cost per Task (USD): GHR vs. AHR</div>
+          <div style="font-weight:800;font-size:1.02rem;color:#1d1d1f;">Mean Tool Calls per Task (MIMIC-IV-Agent): GHR vs. AHR</div>
           <div class="chart-legend">
             <span><i class="dot" style="background:#FF0A23;"></i>GUI Health Record</span>
             <span><i class="dot" style="background:#84C6FA;"></i>Agent Health Record</span>
           </div>
         </div>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;">
-          
-      <div class="p3-row">
-        <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6.2 Astra</span><span><span style="color:#FF0A23;">$0.860</span> &rarr; <span style="color:#84C6FA;">$0.330</span></span></div>
-        <div class="p3-bars">
-          <div class="p3-track"><div class="p3-fill-ghr" style="width:34.4%;"></div></div>
-          <div class="p3-track"><div class="p3-fill-ahr" style="width:13.2%;"></div></div>
+          <div class="p3-row">
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Opus 5.5</span><span><span style="color:#FF0A23;">77.9</span> &rarr; <span style="color:#84C6FA;">4.1</span></span></div>
+            <div class="p3-bars">
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:97.4%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:5.1%;"></div></div>
+            </div>
+          </div>
+          <div class="p3-row">
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Neon</span><span><span style="color:#FF0A23;">62.5</span> &rarr; <span style="color:#84C6FA;">11.6</span></span></div>
+            <div class="p3-bars">
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:78.1%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:14.5%;"></div></div>
+            </div>
+          </div>
+          <div class="p3-row">
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Fable 5.2</span><span><span style="color:#FF0A23;">76.8</span> &rarr; <span style="color:#84C6FA;">5.6</span></span></div>
+            <div class="p3-bars">
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:96.0%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:7.0%;"></div></div>
+            </div>
+          </div>
+          <div class="p3-row">
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Hydrogen</span><span><span style="color:#FF0A23;">72.0</span> &rarr; <span style="color:#84C6FA;">11.0</span></span></div>
+            <div class="p3-bars">
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:90.0%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:13.8%;"></div></div>
+            </div>
+          </div>
+          <div class="p3-row">
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6.2 Astra</span><span><span style="color:#FF0A23;">58.6</span> &rarr; <span style="color:#84C6FA;">7.0</span></span></div>
+            <div class="p3-bars">
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:73.3%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:8.8%;"></div></div>
+            </div>
+          </div>
+          <div class="p3-row">
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Carbon</span><span><span style="color:#FF0A23;">68.6</span> &rarr; <span style="color:#84C6FA;">26.4</span></span></div>
+            <div class="p3-bars">
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:85.8%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:33.0%;"></div></div>
+            </div>
+          </div>
+          <div class="p3-row">
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6.2 Sol</span><span><span style="color:#FF0A23;">43.7</span> &rarr; <span style="color:#84C6FA;">9.2</span></span></div>
+            <div class="p3-bars">
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:54.6%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:11.5%;"></div></div>
+            </div>
+          </div>
+          <div class="p3-row">
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Sonnet 5.5</span><span><span style="color:#FF0A23;">64.0</span> &rarr; <span style="color:#84C6FA;">2.6</span></span></div>
+            <div class="p3-bars">
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:80.0%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:3.3%;"></div></div>
+            </div>
+          </div>
+          <div class="p3-row">
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6 Luna</span><span><span style="color:#FF0A23;">46.1</span> &rarr; <span style="color:#84C6FA;">6.6</span></span></div>
+            <div class="p3-bars">
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:57.6%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:8.3%;"></div></div>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="p3-row">
-        <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Opus 5.5</span><span><span style="color:#FF0A23;">$2.350</span> &rarr; <span style="color:#84C6FA;">$0.300</span></span></div>
-        <div class="p3-bars">
-          <div class="p3-track"><div class="p3-fill-ghr" style="width:94.0%;"></div></div>
-          <div class="p3-track"><div class="p3-fill-ahr" style="width:12.0%;"></div></div>
+
+      <div class="chart-card" style="margin-top:16px;">
+        <div class="chart-top">
+          <div style="font-weight:800;font-size:1.02rem;color:#1d1d1f;">Metered API Cost per Task (USD, Anthropic Models): GHR vs. AHR</div>
+          <div class="chart-legend">
+            <span><i class="dot" style="background:#FF0A23;"></i>GUI Health Record</span>
+            <span><i class="dot" style="background:#84C6FA;"></i>Agent Health Record</span>
+          </div>
         </div>
-      </div>
-      <div class="p3-row">
-        <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6.2 Sol</span><span><span style="color:#FF0A23;">$0.380</span> &rarr; <span style="color:#84C6FA;">$0.110</span></span></div>
-        <div class="p3-bars">
-          <div class="p3-track"><div class="p3-fill-ghr" style="width:15.2%;"></div></div>
-          <div class="p3-track"><div class="p3-fill-ahr" style="width:4.4%;"></div></div>
-        </div>
-      </div>
-      <div class="p3-row">
-        <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Sonnet 5.5</span><span><span style="color:#FF0A23;">$0.970</span> &rarr; <span style="color:#84C6FA;">$0.140</span></span></div>
-        <div class="p3-bars">
-          <div class="p3-track"><div class="p3-fill-ghr" style="width:38.8%;"></div></div>
-          <div class="p3-track"><div class="p3-fill-ahr" style="width:5.6%;"></div></div>
-        </div>
-      </div>
-      <div class="p3-row">
-        <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Fable 5.2</span><span><span style="color:#FF0A23;">$0.500</span> &rarr; <span style="color:#84C6FA;">$0.034</span></span></div>
-        <div class="p3-bars">
-          <div class="p3-track"><div class="p3-fill-ghr" style="width:20.0%;"></div></div>
-          <div class="p3-track"><div class="p3-fill-ahr" style="width:1.4%;"></div></div>
-        </div>
-      </div>
-      <div class="p3-row">
-        <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Neon</span><span><span style="color:#FF0A23;">$1.070</span> &rarr; <span style="color:#84C6FA;">$0.500</span></span></div>
-        <div class="p3-bars">
-          <div class="p3-track"><div class="p3-fill-ghr" style="width:42.8%;"></div></div>
-          <div class="p3-track"><div class="p3-fill-ahr" style="width:20.0%;"></div></div>
-        </div>
-      </div>
-      <div class="p3-row">
-        <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6 Luna</span><span><span style="color:#FF0A23;">$0.020</span> &rarr; <span style="color:#84C6FA;">$0.009</span></span></div>
-        <div class="p3-bars">
-          <div class="p3-track"><div class="p3-fill-ghr" style="width:0.8%;"></div></div>
-          <div class="p3-track"><div class="p3-fill-ahr" style="width:0.4%;"></div></div>
-        </div>
-      </div>
-      <div class="p3-row">
-        <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Hydrogen</span><span><span style="color:#FF0A23;">$0.540</span> &rarr; <span style="color:#84C6FA;">$0.240</span></span></div>
-        <div class="p3-bars">
-          <div class="p3-track"><div class="p3-fill-ghr" style="width:21.6%;"></div></div>
-          <div class="p3-track"><div class="p3-fill-ahr" style="width:9.6%;"></div></div>
-        </div>
-      </div>
-      <div class="p3-row">
-        <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Carbon</span><span><span style="color:#FF0A23;">$1.240</span> &rarr; <span style="color:#84C6FA;">$1.670</span></span></div>
-        <div class="p3-bars">
-          <div class="p3-track"><div class="p3-fill-ghr" style="width:49.6%;"></div></div>
-          <div class="p3-track"><div class="p3-fill-ahr" style="width:66.8%;"></div></div>
-        </div>
-      </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+          <div class="p3-row">
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Fable 5.2</span><span><span style="color:#FF0A23;">$1.141</span> &rarr; <span style="color:#84C6FA;">$0.267</span></span></div>
+            <div class="p3-bars">
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:95.1%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:22.3%;"></div></div>
+            </div>
+          </div>
+          <div class="p3-row">
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Opus 5.5</span><span><span style="color:#FF0A23;">$0.759</span> &rarr; <span style="color:#84C6FA;">$0.134</span></span></div>
+            <div class="p3-bars">
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:63.3%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:11.2%;"></div></div>
+            </div>
+          </div>
+          <div class="p3-row">
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Sonnet 5.5</span><span><span style="color:#FF0A23;">$0.379</span> &rarr; <span style="color:#84C6FA;">$0.053</span></span></div>
+            <div class="p3-bars">
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:31.6%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:4.4%;"></div></div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1043,29 +1075,32 @@ p code, li code {
         <table class="data-table">
           <thead>
             <tr>
-              <th>Model</th><th>Platform</th><th>Total Input Tok</th><th>Image Tok</th><th>Output Tok</th><th>Mean Cost</th><th>Median Cost</th><th>Cost Reduction</th>
+              <th>Model</th><th>Mean Calls (GHR &rarr; AHR)</th><th>Median Calls</th><th>Call Reduction</th><th>Mean Time (GHR &rarr; AHR)</th><th>Mean API Cost</th><th>Median API Cost</th><th>Cost Reduction</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg><strong>GPT-6.2 Astra</strong></td><td>GHR / AHR</td><td>1,145K &rarr; 217K</td><td>4,589 &rarr; 0</td><td>3,010 &rarr; 884</td><td>$0.862 &rarr; $0.334</td><td>$0.712 &rarr; $0.308</td><td class="gain">2.6&times; cheaper</td></tr>
-            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg><strong>Claude Opus 5.5</strong></td><td>GHR / AHR</td><td>4,939K &rarr; 357K</td><td>8,652 &rarr; 118</td><td>11,820 &rarr; 1,405</td><td>$2.346 &rarr; $0.304</td><td>$1.369 &rarr; $0.243</td><td class="gain">7.7&times; cheaper</td></tr>
-            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg><strong>GPT-6.2 Sol</strong></td><td>GHR / AHR</td><td>2,424K &rarr; 321K</td><td>5,017 &rarr; 17</td><td>4,331 &rarr; 1,037</td><td>$0.384 &rarr; $0.106</td><td>$0.274 &rarr; $0.090</td><td class="gain">3.6&times; cheaper</td></tr>
-            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg><strong>Claude Sonnet 5.5</strong></td><td>GHR / AHR</td><td>4,430K &rarr; 259K</td><td>15,543 &rarr; 141</td><td>11,882 &rarr; 1,119</td><td>$0.965 &rarr; $0.142</td><td>$0.756 &rarr; $0.110</td><td class="gain">6.8&times; cheaper</td></tr>
-            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg><strong>Claude Fable 5.2</strong></td><td>GHR / AHR</td><td>9,030K &rarr; 533K</td><td>12,683 &rarr; 621</td><td>21,966 &rarr; 4,785</td><td>$0.503 &rarr; $0.034</td><td>$0.376 &rarr; $0.013</td><td class="gain">14.9&times; cheaper</td></tr>
-            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm)"/></svg><strong>Gemini 4 Neon</strong></td><td>GHR / AHR</td><td>2,306K &rarr; 775K</td><td>1,467 &rarr; 578</td><td>14,458 &rarr; 11,709</td><td>$1.068 &rarr; $0.503</td><td>$0.971 &rarr; $0.297</td><td class="gain">2.1&times; cheaper</td></tr>
-            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg><strong>GPT-6 Luna</strong></td><td>GHR / AHR</td><td>1,323K &rarr; 375K</td><td>914 &rarr; 37</td><td>2,563 &rarr; 1,719</td><td>$0.020 &rarr; $0.009</td><td>$0.012 &rarr; $0.006</td><td class="gain">2.3&times; cheaper</td></tr>
-            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm)"/></svg><strong>Gemini 4 Hydrogen</strong></td><td>GHR / AHR</td><td>2,195K &rarr; 741K</td><td>1,748 &rarr; 955</td><td>12,768 &rarr; 8,548</td><td>$0.536 &rarr; $0.240</td><td>$0.499 &rarr; $0.178</td><td class="gain">2.2&times; cheaper</td></tr>
-            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm)"/></svg><strong>Gemini 4 Carbon</strong></td><td>GHR / AHR</td><td>2,439K &rarr; 3,538K</td><td>545 &rarr; 1,517</td><td>6,285 &rarr; 13,545</td><td>$1.241 &rarr; $1.671</td><td>$1.244 &rarr; $1.507</td><td>0.7&times;</td></tr>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg><strong>Claude Opus 5.5</strong></td><td>77.9 &rarr; 4.1</td><td>63 &rarr; 3</td><td class="gain">19.0&times; fewer</td><td>397.8s &rarr; 35.2s</td><td>$0.759 &rarr; $0.134</td><td>$0.549 &rarr; $0.091</td><td class="gain">5.7&times; cheaper</td></tr>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm)"/></svg><strong>Gemini 4 Neon</strong></td><td>62.5 &rarr; 11.6</td><td>54 &rarr; 6</td><td class="gain">5.4&times; fewer</td><td>463.8s &rarr; 116.5s</td><td>Not logged</td><td>Not logged</td><td>Not logged</td></tr>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg><strong>Claude Fable 5.2</strong></td><td>76.8 &rarr; 5.6</td><td>64 &rarr; 3</td><td class="gain">13.8&times; fewer</td><td>388.3s &rarr; 34.8s</td><td>$1.141 &rarr; $0.267</td><td>$0.895 &rarr; $0.156</td><td class="gain">4.3&times; cheaper</td></tr>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm)"/></svg><strong>Gemini 4 Hydrogen</strong></td><td>72.0 &rarr; 11.0</td><td>62 &rarr; 6</td><td class="gain">6.5&times; fewer</td><td>384.4s &rarr; 84.1s</td><td>Not logged</td><td>Not logged</td><td>Not logged</td></tr>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg><strong>GPT-6.2 Astra</strong></td><td>58.6 &rarr; 7.0</td><td>44 &rarr; 5</td><td class="gain">8.4&times; fewer</td><td>165.0s &rarr; 38.3s</td><td>Not logged</td><td>Not logged</td><td>Not logged</td></tr>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm)"/></svg><strong>Gemini 4 Carbon</strong></td><td>68.6 &rarr; 26.4</td><td>64 &rarr; 18</td><td class="gain">2.6&times; fewer</td><td>639.9s &rarr; 239.0s</td><td>Not logged</td><td>Not logged</td><td>Not logged</td></tr>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg><strong>GPT-6.2 Sol</strong></td><td>43.7 &rarr; 9.2</td><td>38 &rarr; 5</td><td class="gain">4.8&times; fewer</td><td>109.8s &rarr; 40.9s</td><td>Not logged</td><td>Not logged</td><td>Not logged</td></tr>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg><strong>Claude Sonnet 5.5</strong></td><td>64.0 &rarr; 2.6</td><td>54 &rarr; 2</td><td class="gain">24.4&times; fewer</td><td>302.0s &rarr; 21.3s</td><td>$0.379 &rarr; $0.053</td><td>$0.274 &rarr; $0.035</td><td class="gain">7.2&times; cheaper</td></tr>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg><strong>GPT-6 Luna</strong></td><td>46.1 &rarr; 6.6</td><td>40 &rarr; 4</td><td class="gain">6.9&times; fewer</td><td>169.7s &rarr; 56.5s</td><td>Not logged</td><td>Not logged</td><td>Not logged</td></tr>
           </tbody>
         </table>
       </div>
+      <p style="font-size:0.84rem;color:#64748b;margin-top:10px;margin-bottom:0;">
+        Note: Per-task USD API billing is emitted directly by the Anthropic CLI harness in run logs; OpenAI and Gemini CLI harnesses in the v2 evaluation do not log raw per-task token or USD totals, so their efficiency gains are measured via exact tool-call and wall-clock execution-time reductions across all 150 paired tasks.
+      </p>
     </section>
 
     <!-- Cross-Model Tool Attribution -->
     <section class="dashed-card">
       <h2 class="section-h2">Do agents only call their own tools?</h2>
       <p>
-        Across all four designer models, each model calls tools authored by the other three designer models <strong>67% to 69% of the time</strong> and its own self-authored tools only 31% to 33% of the time (Claude Opus 5.5: 30.6% self; Claude Fable 5.2: 31.5% self; GPT-6.2 Astra: 32.7% self; Gemini 4 Neon: 32.2% self), with strong adoption of Gemini 4 Neon's tools across every model family.
+        Across the 78 consolidated tools (primary authorship: 47 Claude Opus 5.5, 21 Gemini 4 Neon, 7 Claude Fable 5.2, and 3 GPT-6.2 Astra), every model family relies heavily on tools authored by other models. GPT-6.2 Astra invokes tools built by other models 98.3% of the time (1.7% self), Gemini 4 Neon invokes other models' tools 90.5% of the time (9.5% self), Claude Fable 5.2 invokes other models' tools 89.9% of the time (10.1% self), and Claude Opus 5.5 invokes its own tools 61.3% of the time (closely matching its 60.3% share of the 78-tool catalog) and other models' tools 38.7% of the time. All five models that did not participate in tool discovery adopt tools across all four designer families zero-shot.
       </p>
       <div class="table-scroll">
         <table class="data-table">
@@ -1075,15 +1110,15 @@ p code, li code {
             </tr>
           </thead>
           <tbody>
-            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg><strong>GPT-6.2 Astra</strong> (657 calls)</td><td>8.4% (55)</td><td>14.8% (97)</td><td>32.7% (215)</td><td class="gain">44.1% (290)</td></tr>
-            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg><strong>Claude Opus 5.5</strong> (504 calls)</td><td>30.6% (154)</td><td>19.4% (98)</td><td>11.5% (58)</td><td class="gain">38.5% (194)</td></tr>
-            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg><strong>GPT-6.2 Sol</strong> (697 calls)</td><td>11.9% (83)</td><td>19.7% (137)</td><td>23.1% (161)</td><td class="gain">45.3% (316)</td></tr>
-            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg><strong>Claude Sonnet 5.5</strong> (468 calls)</td><td>29.9% (140)</td><td>27.6% (129)</td><td>7.3% (34)</td><td class="gain">35.3% (165)</td></tr>
-            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg><strong>Claude Fable 5.2</strong> (1,185 calls)</td><td>23.9% (283)</td><td>31.5% (373)</td><td>7.3% (86)</td><td class="gain">37.4% (443)</td></tr>
-            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm)"/></svg><strong>Gemini 4 Neon</strong> (2,122 calls)</td><td class="gain">38.5% (817)</td><td>17.0% (361)</td><td>12.3% (261)</td><td>32.2% (683)</td></tr>
-            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg><strong>GPT-6 Luna</strong> (664 calls)</td><td>11.8% (78)</td><td>12.7% (84)</td><td>18.5% (123)</td><td class="gain">57.1% (379)</td></tr>
-            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm)"/></svg><strong>Gemini 4 Hydrogen</strong> (1,659 calls)</td><td class="gain">42.9% (712)</td><td>16.9% (281)</td><td>14.2% (235)</td><td>26.0% (431)</td></tr>
-            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm)"/></svg><strong>Gemini 4 Carbon</strong> (3,732 calls)</td><td>26.8% (999)</td><td>21.1% (788)</td><td>21.0% (785)</td><td class="gain">31.1% (1,160)</td></tr>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg><strong>Claude Opus 5.5</strong> (501 calls)</td><td class="gain">61.3% (307)</td><td>11.6% (58)</td><td>6.6% (33)</td><td>20.6% (103)</td></tr>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm)"/></svg><strong>Gemini 4 Neon</strong> (1,327 calls)</td><td class="gain">59.1% (784)</td><td>21.2% (281)</td><td>10.2% (136)</td><td>9.5% (126)</td></tr>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg><strong>Claude Fable 5.2</strong> (654 calls)</td><td class="gain">73.4% (480)</td><td>10.1% (66)</td><td>3.1% (20)</td><td>13.5% (88)</td></tr>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm)"/></svg><strong>Gemini 4 Hydrogen</strong> (1,100 calls)</td><td class="gain">65.1% (716)</td><td>18.0% (198)</td><td>4.9% (54)</td><td>12.0% (132)</td></tr>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg><strong>GPT-6.2 Astra</strong> (461 calls)</td><td class="gain">60.7% (280)</td><td>9.8% (45)</td><td>1.7% (8)</td><td>27.8% (128)</td></tr>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm)"/></svg><strong>Gemini 4 Carbon</strong> (1,981 calls)</td><td class="gain">47.8% (947)</td><td>23.2% (459)</td><td>20.5% (407)</td><td>8.5% (168)</td></tr>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg><strong>GPT-6.2 Sol</strong> (496 calls)</td><td class="gain">71.8% (356)</td><td>4.2% (21)</td><td>0.4% (2)</td><td>23.6% (117)</td></tr>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg><strong>Claude Sonnet 5.5</strong> (387 calls)</td><td class="gain">68.0% (263)</td><td>7.0% (27)</td><td>0.3% (1)</td><td>24.8% (96)</td></tr>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg><strong>GPT-6 Luna</strong> (670 calls)</td><td class="gain">69.6% (466)</td><td>9.9% (66)</td><td>6.1% (41)</td><td>14.5% (97)</td></tr>
           </tbody>
         </table>
       </div>
@@ -1104,10 +1139,10 @@ p code, li code {
     <section class="dashed-card">
       <h2 class="section-h2">The importance of optimizing the environment</h2>
       <p>
-        Across all nine evaluated models, access to the Agent Health Record increased average task completion scores from 44.2% to 74.2%, reduced average execution times from 292.6s to 113.9s, and lowered average API costs per task from $0.88 to $0.37, without modifying the underlying models or clinician-facing software. Compact and mid-scale models operating through AHR also outperformed the largest frontier models restricted to GHR, showing that improving the software environment can be just as consequential as scaling the model itself for both clinical capability and deployment cost.
+        Across all nine evaluated models on the 150 MIMIC-IV-Agent held-out tasks, access to the Agent Health Record increased average task pass rates from 61.5% to 89.7% (+28.2 percentage points) and completion scores from 71.0% to 94.6% (+23.7 percentage points), reduced average execution times from 335.6s to 74.1s (4.5&times; faster), cut mean tool calls per task from 63.4 to 9.3 (6.8&times; fewer), and lowered metered API costs across the three Anthropic models from $0.76 to $0.15 per task (5.0&times; cheaper), without modifying the underlying models or clinician-facing software. Compact and mid-scale models operating through AHR also outperformed the largest frontier models restricted to GHR, showing that improving the software environment can be just as consequential as scaling the model itself for both clinical capability and deployment cost.
       </p>
       <p style="margin-bottom:0;">
-        More broadly, this process demonstrates an iterative form of self-improvement that is externalized to the software environment rather than stored in model weights, fine-tuning, or private agent memory. Within the discovery loop, an agent improves its own performance across clinical workflows by diagnosing experienced and predicted friction, engineering reusable tools, and re-evaluating under score-only feedback. Because those improvements are materialized in a shared, inspectable software layer over standard clinical APIs, they simultaneously transfer to other agents: the four designer models invoke tools built by other models roughly two-thirds of the time, and all five models that did not participate in tool discovery achieved substantial zero-shot gains on the held-out tasks. As healthcare institutions deploy agents across new clinical workflows, agents can iteratively surface bottlenecks and contribute verified tools back into the environment, allowing operational improvements to accumulate within hospital infrastructure and carry forward across successive generations of AI models.
+        More broadly, this process demonstrates an iterative form of self-improvement that is externalized to the software environment rather than stored in model weights, fine-tuning, or private agent memory. Within the discovery loop, an agent improves its own performance across clinical workflows by diagnosing experienced and predicted friction, engineering reusable tools, and re-evaluating under score-only feedback. Because those improvements are materialized in a shared, inspectable software layer over standard clinical APIs, they simultaneously transfer to other agents: every designer model relies heavily on tools authored by other models, and all five models that did not participate in tool discovery achieved substantial zero-shot gains on the held-out tasks. As healthcare institutions deploy agents across new clinical workflows, agents can iteratively surface bottlenecks and contribute verified tools back into the environment, allowing operational improvements to accumulate within hospital infrastructure and carry forward across successive generations of AI models.
       </p>
     </section>
 
