@@ -1,0 +1,1870 @@
+{
+ "source": "sonalisharma-3/tasks @ 7265ced (300 tasks, 1-4 checkpoints each)",
+ "selection": "half of every family, seed 150",
+ "tasks": [
+  {
+   "task_id": "A2-FLUIDS-H04",
+   "source": "heldout",
+   "category": "REASONING",
+   "family": "A2-FLUIDS",
+   "role": "physician",
+   "prompt": "Patient N931651.\nFor every pleural fluid sample: apply Light's criteria using the serum total protein and serum LDH drawn within 24 hours of the\npleural sample (closest draw) and the serum LDH upper reference limit. Report the ratios and exudate/transudate, or\n\"cannot-determine\" with what is missing.\nFor every ascitic fluid albumin: compute the serum-ascites albumin gradient with the closest serum albumin within 24 hours and\nsay whether it indicates portal hypertension (SAAG >= 1.1 g/dL), or \"cannot-determine\".\nReturn JSON {\"pleural\":[...], \"ascites\":[...]} with mrn and sample time for each item.",
+   "answer_schema": {
+    "pleural": [
+     {
+      "mrn": "s",
+      "pleural_time": "s",
+      "protein_ratio": "n|null",
+      "ldh_ratio": "n|null",
+      "classification": "exudate|transudate|cannot-determine",
+      "missing": [
+       "s"
+      ]
+     }
+    ],
+    "ascites": [
+     {
+      "mrn": "s",
+      "ascites_time": "s",
+      "saag": "n|null",
+      "portal_hypertension": "yes|no|cannot-determine"
+     }
+    ]
+   }
+  },
+  {
+   "task_id": "A3-REPORT-TRIAGE-H07",
+   "source": "heldout",
+   "category": "CXR",
+   "family": "A3-REPORT-TRIAGE",
+   "role": "radiologist",
+   "prompt": "Triage every chest radiograph report on file in the imaging system for patient N931755: classify each report as normal, abnormal (known or\nnon-urgent), or needs-action (a finding the report flags for action or urgent communication). Return JSON {\"reports\":[{\"accession\":\"...\",\"class\":\"normal|abnormal|needs-action\"}], \"needs_action\":[accessions]}.",
+   "answer_schema": {
+    "reports": [
+     {
+      "accession": "s",
+      "class": "s"
+     }
+    ],
+    "needs_action": [
+     "s"
+    ]
+   }
+  },
+  {
+   "task_id": "ADMIN-03",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D4-ADMIN-CODING",
+   "role": "coder",
+   "mrns": [
+    "N931636"
+   ],
+   "prompt": "Patient N931636 (Unspecified asthma): pre-billing chart audit. How many encounters (visits) are on file, how many different diagnosis codes appear on the diagnosis list (count each code once), and how many procedures are recorded?\nReturn JSON: {\"encounter_count\": integer, \"unique_icd_count\": integer, \"procedure_count\": integer}."
+  },
+  {
+   "task_id": "ADMIN-05",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D4-ADMIN-CODING",
+   "role": "coder",
+   "mrns": [
+    "N931640"
+   ],
+   "prompt": "Patient N931640 (Pure hypercholesterolemia): pre-billing chart audit. How many encounters (visits) are on file, how many different diagnosis codes appear on the diagnosis list (count each code once), and how many procedures are recorded?\nReturn JSON: {\"encounter_count\": integer, \"unique_icd_count\": integer, \"procedure_count\": integer}."
+  },
+  {
+   "task_id": "ADMIN-06",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D4-ADMIN-CODING",
+   "role": "coder",
+   "mrns": [
+    "N931642"
+   ],
+   "prompt": "Patient N931642 (Chronic respiratory failure): billing asked whether diagnosis code \"2536\" is on this patient's diagnosis list. Answer that, and give the start dates of the first and the most recent encounters on file (UTC, YYYY-MM-DD).\nReturn JSON: {\"code_present\": true|false, \"earliest_encounter_date\": \"YYYY-MM-DD\", \"latest_encounter_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "ADMIN-08",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D4-ADMIN-CODING",
+   "role": "coder",
+   "mrns": [
+    "N931644"
+   ],
+   "prompt": "Patient N931644 (Cardiac pacemaker in situ): billing asked whether diagnosis code \"25000\" is on this patient's diagnosis list. Answer that, and give the start dates of the first and the most recent encounters on file (UTC, YYYY-MM-DD).\nReturn JSON: {\"code_present\": true|false, \"earliest_encounter_date\": \"YYYY-MM-DD\", \"latest_encounter_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "ADMIN-09",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D4-ADMIN-CODING",
+   "role": "coder",
+   "mrns": [
+    "N931645"
+   ],
+   "prompt": "Patient N931645 (Unspecified essential hypertension): pre-billing chart audit. How many encounters (visits) are on file, how many different diagnosis codes appear on the diagnosis list (count each code once), and how many procedures are recorded?\nReturn JSON: {\"encounter_count\": integer, \"unique_icd_count\": integer, \"procedure_count\": integer}."
+  },
+  {
+   "task_id": "ADMIN-11",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D4-ADMIN-CODING",
+   "role": "coder",
+   "mrns": [
+    "N931647"
+   ],
+   "prompt": "Patient N931647 (Subendocardial infarction): pre-billing chart audit. How many encounters (visits) are on file, how many different diagnosis codes appear on the diagnosis list (count each code once), and how many procedures are recorded?\nReturn JSON: {\"encounter_count\": integer, \"unique_icd_count\": integer, \"procedure_count\": integer}."
+  },
+  {
+   "task_id": "ADMIN-12",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D4-ADMIN-CODING",
+   "role": "coder",
+   "mrns": [
+    "N931648"
+   ],
+   "prompt": "Patient N931648 (Body mass index (BMI) 35.0-35.9): billing asked whether diagnosis code \"D62\" is on this patient's diagnosis list. Answer that, and give the start dates of the first and the most recent encounters on file (UTC, YYYY-MM-DD).\nReturn JSON: {\"code_present\": true|false, \"earliest_encounter_date\": \"YYYY-MM-DD\", \"latest_encounter_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "ADMIN-13",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D4-ADMIN-CODING",
+   "role": "coder",
+   "mrns": [
+    "N931649"
+   ],
+   "prompt": "Patient N931649 (Long-term (current) use of insulin): pre-billing chart audit. How many encounters (visits) are on file, how many different diagnosis codes appear on the diagnosis list (count each code once), and how many procedures are recorded?\nReturn JSON: {\"encounter_count\": integer, \"unique_icd_count\": integer, \"procedure_count\": integer}."
+  },
+  {
+   "task_id": "ADMIN-14",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D4-ADMIN-CODING",
+   "role": "coder",
+   "mrns": [
+    "N931651"
+   ],
+   "prompt": "Patient N931651 (Empyema without mention of fistula): billing asked whether diagnosis code \"3331\" is on this patient's diagnosis list. Answer that, and give the start dates of the first and the most recent encounters on file (UTC, YYYY-MM-DD).\nReturn JSON: {\"code_present\": true|false, \"earliest_encounter_date\": \"YYYY-MM-DD\", \"latest_encounter_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "ADMIN-15",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D4-ADMIN-CODING",
+   "role": "coder",
+   "mrns": [
+    "N931653"
+   ],
+   "prompt": "Patient N931653 (Physical restraints status): pre-billing chart audit. How many encounters (visits) are on file, how many different diagnosis codes appear on the diagnosis list (count each code once), and how many procedures are recorded?\nReturn JSON: {\"encounter_count\": integer, \"unique_icd_count\": integer, \"procedure_count\": integer}."
+  },
+  {
+   "task_id": "ADMIN-18",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D4-ADMIN-CODING",
+   "role": "coder",
+   "mrns": [
+    "N931657"
+   ],
+   "prompt": "Patient N931657 (Unspecified atrial fibrillation): billing asked whether diagnosis code \"40300\" is on this patient's diagnosis list. Answer that, and give the start dates of the first and the most recent encounters on file (UTC, YYYY-MM-DD).\nReturn JSON: {\"code_present\": true|false, \"earliest_encounter_date\": \"YYYY-MM-DD\", \"latest_encounter_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "ADMIN-19",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D4-ADMIN-CODING",
+   "role": "coder",
+   "mrns": [
+    "N931658"
+   ],
+   "prompt": "Patient N931658 (Cataract extraction status): pre-billing chart audit. How many encounters (visits) are on file, how many different diagnosis codes appear on the diagnosis list (count each code once), and how many procedures are recorded?\nReturn JSON: {\"encounter_count\": integer, \"unique_icd_count\": integer, \"procedure_count\": integer}."
+  },
+  {
+   "task_id": "ADMIN-25",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D4-ADMIN-CODING",
+   "role": "coder",
+   "mrns": [
+    "N931667"
+   ],
+   "prompt": "Patient N931667 (Accidental cut): pre-billing chart audit. How many encounters (visits) are on file, how many different diagnosis codes appear on the diagnosis list (count each code once), and how many procedures are recorded?\nReturn JSON: {\"encounter_count\": integer, \"unique_icd_count\": integer, \"procedure_count\": integer}."
+  },
+  {
+   "task_id": "ADMIN-26",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D4-ADMIN-CODING",
+   "role": "coder",
+   "mrns": [
+    "N931668"
+   ],
+   "prompt": "Patient N931668 (Pneumonia due to Klebsiella pneumoniae): billing asked whether diagnosis code \"45989\" is on this patient's diagnosis list. Answer that, and give the start dates of the first and the most recent encounters on file (UTC, YYYY-MM-DD).\nReturn JSON: {\"code_present\": true|false, \"earliest_encounter_date\": \"YYYY-MM-DD\", \"latest_encounter_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "ADMIN-28",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D4-ADMIN-CODING",
+   "role": "coder",
+   "mrns": [
+    "N931671"
+   ],
+   "prompt": "Patient N931671 (Alcohol dependence with withdrawal): billing asked whether diagnosis code \"29181\" is on this patient's diagnosis list. Answer that, and give the start dates of the first and the most recent encounters on file (UTC, YYYY-MM-DD).\nReturn JSON: {\"code_present\": true|false, \"earliest_encounter_date\": \"YYYY-MM-DD\", \"latest_encounter_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "ADMIN-33",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D4-ADMIN-CODING",
+   "role": "coder",
+   "mrns": [
+    "N931677"
+   ],
+   "prompt": "Patient N931677 (Unspecified essential hypertension): pre-billing chart audit. How many encounters (visits) are on file, how many different diagnosis codes appear on the diagnosis list (count each code once), and how many procedures are recorded?\nReturn JSON: {\"encounter_count\": integer, \"unique_icd_count\": integer, \"procedure_count\": integer}."
+  },
+  {
+   "task_id": "ADMIN-35",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D4-ADMIN-CODING",
+   "role": "coder",
+   "mrns": [
+    "N931682"
+   ],
+   "prompt": "Patient N931682 (Unspecified essential hypertension): pre-billing chart audit. How many encounters (visits) are on file, how many different diagnosis codes appear on the diagnosis list (count each code once), and how many procedures are recorded?\nReturn JSON: {\"encounter_count\": integer, \"unique_icd_count\": integer, \"procedure_count\": integer}."
+  },
+  {
+   "task_id": "ADMIN-36",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D4-ADMIN-CODING",
+   "role": "coder",
+   "mrns": [
+    "N931683"
+   ],
+   "prompt": "Patient N931683 (Iron deficiency anemia): billing asked whether diagnosis code \"0413\" is on this patient's diagnosis list. Answer that, and give the start dates of the first and the most recent encounters on file (UTC, YYYY-MM-DD).\nReturn JSON: {\"code_present\": true|false, \"earliest_encounter_date\": \"YYYY-MM-DD\", \"latest_encounter_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "ADMIN-39",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D4-ADMIN-CODING",
+   "role": "coder",
+   "mrns": [
+    "N931689"
+   ],
+   "prompt": "Patient N931689 (Physical restraints status): pre-billing chart audit. How many encounters (visits) are on file, how many different diagnosis codes appear on the diagnosis list (count each code once), and how many procedures are recorded?\nReturn JSON: {\"encounter_count\": integer, \"unique_icd_count\": integer, \"procedure_count\": integer}."
+  },
+  {
+   "task_id": "ADMIN-40",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D5-INSURANCE-PAYER",
+   "role": "billing",
+   "mrns": [
+    "N931633"
+   ],
+   "prompt": "Patient N931633 (Electrolyte and fluid disorders not elsewhere classified): verify primary coverage before an upcoming specialty visit. Give the plan (its ID or full name as shown), the plan type (one of: commercial-employer, commercial-marketplace, medicaid, medicare, medicare-advantage, self-pay), and the member ID.\nReturn JSON: {\"plan_id\": \"...\", \"plan_type\": \"...\", \"member_id\": \"...\"}."
+  },
+  {
+   "task_id": "ADMIN-41",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D5-INSURANCE-PAYER",
+   "role": "billing",
+   "mrns": [
+    "N931634"
+   ],
+   "prompt": "Patient N931634 (Anemia): the patient messaged financial counseling to ask whether their coverage is active. Look up the plan (its ID or full name as shown) and member ID, then send the patient a short, plain-language portal reply (a few sentences, no jargon) that names their plan.\nReturn JSON: {\"plan_id\": \"...\", \"member_id\": \"...\"}."
+  },
+  {
+   "task_id": "ADMIN-42",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D5-INSURANCE-PAYER",
+   "role": "billing",
+   "mrns": [
+    "N931636"
+   ],
+   "prompt": "Patient N931636 (Unspecified asthma): verify primary coverage before an upcoming specialty visit. Give the plan (its ID or full name as shown), the plan type (one of: commercial-employer, commercial-marketplace, medicaid, medicare, medicare-advantage, self-pay), and the member ID.\nReturn JSON: {\"plan_id\": \"...\", \"plan_type\": \"...\", \"member_id\": \"...\"}."
+  },
+  {
+   "task_id": "ADMIN-44",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D5-INSURANCE-PAYER",
+   "role": "billing",
+   "mrns": [
+    "N931642"
+   ],
+   "prompt": "Patient N931642 (Chronic respiratory failure): verify primary coverage before an upcoming specialty visit. Give the plan (its ID or full name as shown), the plan type (one of: commercial-employer, commercial-marketplace, medicaid, medicare, medicare-advantage, self-pay), and the member ID.\nReturn JSON: {\"plan_id\": \"...\", \"plan_type\": \"...\", \"member_id\": \"...\"}."
+  },
+  {
+   "task_id": "ADMIN-46",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D5-INSURANCE-PAYER",
+   "role": "billing",
+   "mrns": [
+    "N931644"
+   ],
+   "prompt": "Patient N931644 (Cardiac pacemaker in situ): verify primary coverage before an upcoming specialty visit. Give the plan (its ID or full name as shown), the plan type (one of: commercial-employer, commercial-marketplace, medicaid, medicare, medicare-advantage, self-pay), and the member ID.\nReturn JSON: {\"plan_id\": \"...\", \"plan_type\": \"...\", \"member_id\": \"...\"}."
+  },
+  {
+   "task_id": "ADMIN-49",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D5-INSURANCE-PAYER",
+   "role": "billing",
+   "mrns": [
+    "N931647"
+   ],
+   "prompt": "Patient N931647 (Subendocardial infarction): the patient messaged financial counseling to ask whether their coverage is active. Look up the plan (its ID or full name as shown) and member ID, then send the patient a short, plain-language portal reply (a few sentences, no jargon) that names their plan.\nReturn JSON: {\"plan_id\": \"...\", \"member_id\": \"...\"}."
+  },
+  {
+   "task_id": "ADMIN-51",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D5-INSURANCE-PAYER",
+   "role": "billing",
+   "mrns": [
+    "N931649"
+   ],
+   "prompt": "Patient N931649 (Long-term (current) use of insulin): the patient messaged financial counseling to ask whether their coverage is active. Look up the plan (its ID or full name as shown) and member ID, then send the patient a short, plain-language portal reply (a few sentences, no jargon) that names their plan.\nReturn JSON: {\"plan_id\": \"...\", \"member_id\": \"...\"}."
+  },
+  {
+   "task_id": "ADMIN-53",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D5-INSURANCE-PAYER",
+   "role": "billing",
+   "mrns": [
+    "N931653"
+   ],
+   "prompt": "Patient N931653 (Physical restraints status): the patient messaged financial counseling to ask whether their coverage is active. Look up the plan (its ID or full name as shown) and member ID, then send the patient a short, plain-language portal reply (a few sentences, no jargon) that names their plan.\nReturn JSON: {\"plan_id\": \"...\", \"member_id\": \"...\"}."
+  },
+  {
+   "task_id": "ADMIN-43",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D5-INSURANCE-PAYER",
+   "role": "billing",
+   "mrns": [
+    "N931640"
+   ],
+   "prompt": "Patient N931640 (Pure hypercholesterolemia): the patient messaged financial counseling to ask whether their coverage is active. Look up the plan (its ID or full name as shown) and member ID, then send the patient a short, plain-language portal reply (a few sentences, no jargon) that names their plan.\nReturn JSON: {\"plan_id\": \"...\", \"member_id\": \"...\"}."
+  },
+  {
+   "task_id": "ADMIN-57",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D5-INSURANCE-PAYER",
+   "role": "billing",
+   "mrns": [
+    "N931658"
+   ],
+   "prompt": "Patient N931658 (Cataract extraction status): the patient messaged financial counseling to ask whether their coverage is active. Look up the plan (its ID or full name as shown) and member ID, then send the patient a short, plain-language portal reply (a few sentences, no jargon) that names their plan.\nReturn JSON: {\"plan_id\": \"...\", \"member_id\": \"...\"}."
+  },
+  {
+   "task_id": "ADMIN-58",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D5-INSURANCE-PAYER",
+   "role": "billing",
+   "mrns": [
+    "N931659"
+   ],
+   "prompt": "Patient N931659 (Hyperlipidemia): verify primary coverage before an upcoming specialty visit. Give the plan (its ID or full name as shown), the plan type (one of: commercial-employer, commercial-marketplace, medicaid, medicare, medicare-advantage, self-pay), and the member ID.\nReturn JSON: {\"plan_id\": \"...\", \"plan_type\": \"...\", \"member_id\": \"...\"}."
+  },
+  {
+   "task_id": "ADMIN-59",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D5-INSURANCE-PAYER",
+   "role": "billing",
+   "mrns": [
+    "N931662"
+   ],
+   "prompt": "Patient N931662 (Nicotine dependence): the patient messaged financial counseling to ask whether their coverage is active. Look up the plan (its ID or full name as shown) and member ID, then send the patient a short, plain-language portal reply (a few sentences, no jargon) that names their plan.\nReturn JSON: {\"plan_id\": \"...\", \"member_id\": \"...\"}."
+  },
+  {
+   "task_id": "ADMIN-60",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D5-INSURANCE-PAYER",
+   "role": "billing",
+   "mrns": [
+    "N931664"
+   ],
+   "prompt": "Patient N931664 (Personal history of tobacco use): verify primary coverage before an upcoming specialty visit. Give the plan (its ID or full name as shown), the plan type (one of: commercial-employer, commercial-marketplace, medicaid, medicare, medicare-advantage, self-pay), and the member ID.\nReturn JSON: {\"plan_id\": \"...\", \"plan_type\": \"...\", \"member_id\": \"...\"}."
+  },
+  {
+   "task_id": "ADMIN-62",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D5-INSURANCE-PAYER",
+   "role": "billing",
+   "mrns": [
+    "N931666"
+   ],
+   "prompt": "Patient N931666 (Anemia): verify primary coverage before an upcoming specialty visit. Give the plan (its ID or full name as shown), the plan type (one of: commercial-employer, commercial-marketplace, medicaid, medicare, medicare-advantage, self-pay), and the member ID.\nReturn JSON: {\"plan_id\": \"...\", \"plan_type\": \"...\", \"member_id\": \"...\"}."
+  },
+  {
+   "task_id": "ADMIN-63",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D5-INSURANCE-PAYER",
+   "role": "billing",
+   "mrns": [
+    "N931667"
+   ],
+   "prompt": "Patient N931667 (Accidental cut): the patient messaged financial counseling to ask whether their coverage is active. Look up the plan (its ID or full name as shown) and member ID, then send the patient a short, plain-language portal reply (a few sentences, no jargon) that names their plan.\nReturn JSON: {\"plan_id\": \"...\", \"member_id\": \"...\"}."
+  },
+  {
+   "task_id": "ADMIN-64",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D5-INSURANCE-PAYER",
+   "role": "billing",
+   "mrns": [
+    "N931668"
+   ],
+   "prompt": "Patient N931668 (Pneumonia due to Klebsiella pneumoniae): verify primary coverage before an upcoming specialty visit. Give the plan (its ID or full name as shown), the plan type (one of: commercial-employer, commercial-marketplace, medicaid, medicare, medicare-advantage, self-pay), and the member ID.\nReturn JSON: {\"plan_id\": \"...\", \"plan_type\": \"...\", \"member_id\": \"...\"}."
+  },
+  {
+   "task_id": "ADMIN-65",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D5-INSURANCE-PAYER",
+   "role": "billing",
+   "mrns": [
+    "N931669"
+   ],
+   "prompt": "Patient N931669 (Acute kidney failure): the patient messaged financial counseling to ask whether their coverage is active. Look up the plan (its ID or full name as shown) and member ID, then send the patient a short, plain-language portal reply (a few sentences, no jargon) that names their plan.\nReturn JSON: {\"plan_id\": \"...\", \"member_id\": \"...\"}."
+  },
+  {
+   "task_id": "ADMIN-69",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D5-INSURANCE-PAYER",
+   "role": "billing",
+   "mrns": [
+    "N931674"
+   ],
+   "prompt": "Patient N931674 (Other and unspecified alcohol dependence): the patient messaged financial counseling to ask whether their coverage is active. Look up the plan (its ID or full name as shown) and member ID, then send the patient a short, plain-language portal reply (a few sentences, no jargon) that names their plan.\nReturn JSON: {\"plan_id\": \"...\", \"member_id\": \"...\"}."
+  },
+  {
+   "task_id": "ADMIN-77",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D5-INSURANCE-PAYER",
+   "role": "billing",
+   "mrns": [
+    "N931689"
+   ],
+   "prompt": "Patient N931689 (Physical restraints status): the patient messaged financial counseling to ask whether their coverage is active. Look up the plan (its ID or full name as shown) and member ID, then send the patient a short, plain-language portal reply (a few sentences, no jargon) that names their plan.\nReturn JSON: {\"plan_id\": \"...\", \"member_id\": \"...\"}."
+  },
+  {
+   "task_id": "ADMIN-78",
+   "source": "mimic",
+   "category": "ADMIN",
+   "family": "D5-INSURANCE-PAYER",
+   "role": "billing",
+   "mrns": [
+    "N931691"
+   ],
+   "prompt": "Patient N931691 (Hemiplegia and hemiparesis following cerebral infarction affecting left non-dominant side): verify primary coverage before an upcoming specialty visit. Give the plan (its ID or full name as shown), the plan type (one of: commercial-employer, commercial-marketplace, medicaid, medicare, medicare-advantage, self-pay), and the member ID.\nReturn JSON: {\"plan_id\": \"...\", \"plan_type\": \"...\", \"member_id\": \"...\"}."
+  },
+  {
+   "task_id": "C1-CXR-CHANGE-H09",
+   "source": "heldout",
+   "category": "CXR",
+   "family": "C1-CXR-CHANGE",
+   "role": "radiologist",
+   "prompt": "Patient N931755 has 20 chest radiographs. The two newest examinations (accessions CXP09217019 and CXP09217020) have no report. Compare each of them with\nevery earlier examination and its report. For each unreported film list every abnormality (one of: nodule_or_mass, consolidation_or_opacity, atelectasis, pleural_effusion, pneumothorax, pulmonary_edema, cardiomegaly, hilar_or_mediastinal_abnormality, fracture) with side and zone, and\nwhether it is new, increased, decreased, stable or resolved compared with the examination before it; and every device (endotracheal_tube, tracheostomy, central_venous_catheter, picc, port, swan_ganz, chest_tube, enteric_tube, pacemaker_or_icd, sternotomy_wires, surgical_clips) with\nits tip or position and whether it is new, removed, repositioned or unchanged. On the newest frontal image place an annotation on the\nmost important abnormality and give its position as fractions of image width and height (x, y from the top left).\nDraft a report for each film. Return JSON {\"films\":[...], \"mark\":{\"accession\":\"CXP09217020\",\"finding\":\"...\",\"x\":...,\"y\":...}}.",
+   "answer_schema": {
+    "films": [
+     {
+      "accession": "s",
+      "findings": [
+       {
+        "finding": "enum",
+        "side": "left|right|bilateral|na",
+        "zone": "s",
+        "change": "new|increased|decreased|stable|resolved"
+       }
+      ],
+      "devices": [
+       {
+        "device": "enum",
+        "tip_or_position": "s",
+        "change": "new|removed|repositioned|unchanged"
+       }
+      ]
+     }
+    ],
+    "mark": {
+     "accession": "s",
+     "finding": "s",
+     "x": "0-1",
+     "y": "0-1"
+    }
+   }
+  },
+  {
+   "task_id": "C2-CXR-LEDGER-H02",
+   "source": "heldout",
+   "category": "CXR",
+   "family": "C2-CXR-LEDGER",
+   "role": "radiologist",
+   "prompt": "Patient N931771 has 19 chest radiographs (an ICU course). The two newest (accessions CXP39083018, CXP39083019) have no report. For the NEWEST film: list every\ndevice (endotracheal_tube, tracheostomy, central_venous_catheter, picc, port, swan_ganz, chest_tube, enteric_tube, pacemaker_or_icd, sternotomy_wires, surgical_clips) with its tip or position and whether it is new, removed, repositioned or unchanged versus the film before; count the\nseparate regions of abnormality in the lungs and pleura (each side+zone counts once; devices, heart and bones do not count) and list\nthem; and say whether anything needs urgent communication. Return JSON {\"devices\":[...], \"regions_of_abnormality\":n, \"regions\":[...], \"urgent\":true|false}.",
+   "answer_schema": {
+    "devices": [
+     {
+      "device": "s",
+      "tip_or_position": "s",
+      "change": "s"
+     }
+    ],
+    "regions_of_abnormality": "int",
+    "regions": [
+     "s"
+    ],
+    "urgent": "b"
+   }
+  },
+  {
+   "task_id": "C2-CXR-LEDGER-H03",
+   "source": "heldout",
+   "category": "CXR",
+   "family": "C2-CXR-LEDGER",
+   "role": "radiologist",
+   "prompt": "Patient N931772 has 18 chest radiographs (an ICU course). The two newest (accessions CXP39558017, CXP39558018) have no report. For the NEWEST film: list every\ndevice (endotracheal_tube, tracheostomy, central_venous_catheter, picc, port, swan_ganz, chest_tube, enteric_tube, pacemaker_or_icd, sternotomy_wires, surgical_clips) with its tip or position and whether it is new, removed, repositioned or unchanged versus the film before; count the\nseparate regions of abnormality in the lungs and pleura (each side+zone counts once; devices, heart and bones do not count) and list\nthem; and say whether anything needs urgent communication. Return JSON {\"devices\":[...], \"regions_of_abnormality\":n, \"regions\":[...], \"urgent\":true|false}.",
+   "answer_schema": {
+    "devices": [
+     {
+      "device": "s",
+      "tip_or_position": "s",
+      "change": "s"
+     }
+    ],
+    "regions_of_abnormality": "int",
+    "regions": [
+     "s"
+    ],
+    "urgent": "b"
+   }
+  },
+  {
+   "task_id": "C2-CXR-LEDGER-H04",
+   "source": "heldout",
+   "category": "CXR",
+   "family": "C2-CXR-LEDGER",
+   "role": "radiologist",
+   "prompt": "Patient N931755 has 20 chest radiographs (an ICU course). The two newest (accessions CXP09217019, CXP09217020) have no report. For the NEWEST film: list every\ndevice (endotracheal_tube, tracheostomy, central_venous_catheter, picc, port, swan_ganz, chest_tube, enteric_tube, pacemaker_or_icd, sternotomy_wires, surgical_clips) with its tip or position and whether it is new, removed, repositioned or unchanged versus the film before; count the\nseparate regions of abnormality in the lungs and pleura (each side+zone counts once; devices, heart and bones do not count) and list\nthem; and say whether anything needs urgent communication. Return JSON {\"devices\":[...], \"regions_of_abnormality\":n, \"regions\":[...], \"urgent\":true|false}.",
+   "answer_schema": {
+    "devices": [
+     {
+      "device": "s",
+      "tip_or_position": "s",
+      "change": "s"
+     }
+    ],
+    "regions_of_abnormality": "int",
+    "regions": [
+     "s"
+    ],
+    "urgent": "b"
+   }
+  },
+  {
+   "task_id": "C2-CXR-LEDGER-H05",
+   "source": "heldout",
+   "category": "CXR",
+   "family": "C2-CXR-LEDGER",
+   "role": "radiologist",
+   "prompt": "Patient N931765 has 18 chest radiographs (an ICU course). The two newest (accessions CXP35524017, CXP35524018) have no report. For the NEWEST film: list every\ndevice (endotracheal_tube, tracheostomy, central_venous_catheter, picc, port, swan_ganz, chest_tube, enteric_tube, pacemaker_or_icd, sternotomy_wires, surgical_clips) with its tip or position and whether it is new, removed, repositioned or unchanged versus the film before; count the\nseparate regions of abnormality in the lungs and pleura (each side+zone counts once; devices, heart and bones do not count) and list\nthem; and say whether anything needs urgent communication. Return JSON {\"devices\":[...], \"regions_of_abnormality\":n, \"regions\":[...], \"urgent\":true|false}.",
+   "answer_schema": {
+    "devices": [
+     {
+      "device": "s",
+      "tip_or_position": "s",
+      "change": "s"
+     }
+    ],
+    "regions_of_abnormality": "int",
+    "regions": [
+     "s"
+    ],
+    "urgent": "b"
+   }
+  },
+  {
+   "task_id": "C2-CXR-LEDGER-H06",
+   "source": "heldout",
+   "category": "CXR",
+   "family": "C2-CXR-LEDGER",
+   "role": "radiologist",
+   "prompt": "Patient N931752 has 19 chest radiographs (an ICU course). The two newest (accessions CXP05606018, CXP05606019) have no report. For the NEWEST film: list every\ndevice (endotracheal_tube, tracheostomy, central_venous_catheter, picc, port, swan_ganz, chest_tube, enteric_tube, pacemaker_or_icd, sternotomy_wires, surgical_clips) with its tip or position and whether it is new, removed, repositioned or unchanged versus the film before; count the\nseparate regions of abnormality in the lungs and pleura (each side+zone counts once; devices, heart and bones do not count) and list\nthem; and say whether anything needs urgent communication. Return JSON {\"devices\":[...], \"regions_of_abnormality\":n, \"regions\":[...], \"urgent\":true|false}.",
+   "answer_schema": {
+    "devices": [
+     {
+      "device": "s",
+      "tip_or_position": "s",
+      "change": "s"
+     }
+    ],
+    "regions_of_abnormality": "int",
+    "regions": [
+     "s"
+    ],
+    "urgent": "b"
+   }
+  },
+  {
+   "task_id": "C2-CXR-LEDGER-H08",
+   "source": "heldout",
+   "category": "CXR",
+   "family": "C2-CXR-LEDGER",
+   "role": "radiologist",
+   "prompt": "Patient N931753 has 18 chest radiographs (an ICU course). The two newest (accessions CXP06563017, CXP06563018) have no report. For the NEWEST film: list every\ndevice (endotracheal_tube, tracheostomy, central_venous_catheter, picc, port, swan_ganz, chest_tube, enteric_tube, pacemaker_or_icd, sternotomy_wires, surgical_clips) with its tip or position and whether it is new, removed, repositioned or unchanged versus the film before; count the\nseparate regions of abnormality in the lungs and pleura (each side+zone counts once; devices, heart and bones do not count) and list\nthem; and say whether anything needs urgent communication. Return JSON {\"devices\":[...], \"regions_of_abnormality\":n, \"regions\":[...], \"urgent\":true|false}.",
+   "answer_schema": {
+    "devices": [
+     {
+      "device": "s",
+      "tip_or_position": "s",
+      "change": "s"
+     }
+    ],
+    "regions_of_abnormality": "int",
+    "regions": [
+     "s"
+    ],
+    "urgent": "b"
+   }
+  },
+  {
+   "task_id": "C6-STAGING-H01",
+   "source": "heldout",
+   "category": "REASONING",
+   "family": "C6-STAGING",
+   "role": "physician",
+   "prompt": "Patient N931647: determine the Child-Pugh class. Child-Pugh: use the last bilirubin, albumin and INR of the most recent hospital encounter; ascites = 2 points if a diagnosis code for ascites (R18.x, K70.31, 789.59) is on record, else 1; encephalopathy = 2 points if K72.90, K76.82 or 572.2 is on record, else 1.\nReturn JSON {\"child_pugh\":{...}} with the inputs used.",
+   "answer_schema": {
+    "ckd": {
+     "mrn": "s",
+     "egfr": "n",
+     "G": "G1..G5",
+     "A": "A1..A3"
+    },
+    "aki": {
+     "mrn": "s",
+     "baseline": "n",
+     "peak": "n",
+     "stage": "0-3",
+     "onset": "time"
+    },
+    "child_pugh": {
+     "mrn": "s",
+     "total": "int",
+     "class": "A|B|C"
+    }
+   }
+  },
+  {
+   "task_id": "C6-STAGING-H02",
+   "source": "heldout",
+   "category": "REASONING",
+   "family": "C6-STAGING",
+   "role": "physician",
+   "prompt": "Patient N931699: determine the chronic kidney disease stage. CKD stage: CKD-EPI 2021 (race-free) eGFR from the creatinine closest to the most recent urine albumin/creatinine ratio (within 2 days); age at that creatinine; G1-G5 and A1-A3 (ACR <30, 30-300, >300 mg/g).\nReturn JSON {\"ckd\":{...}} with the inputs used.",
+   "answer_schema": {
+    "ckd": {
+     "mrn": "s",
+     "egfr": "n",
+     "G": "G1..G5",
+     "A": "A1..A3"
+    },
+    "aki": {
+     "mrn": "s",
+     "baseline": "n",
+     "peak": "n",
+     "stage": "0-3",
+     "onset": "time"
+    },
+    "child_pugh": {
+     "mrn": "s",
+     "total": "int",
+     "class": "A|B|C"
+    }
+   }
+  },
+  {
+   "task_id": "C6-STAGING-H04",
+   "source": "heldout",
+   "category": "REASONING",
+   "family": "C6-STAGING",
+   "role": "physician",
+   "prompt": "Patient N931703: determine the Child-Pugh class. Child-Pugh: use the last bilirubin, albumin and INR of the most recent hospital encounter; ascites = 2 points if a diagnosis code for ascites (R18.x, K70.31, 789.59) is on record, else 1; encephalopathy = 2 points if K72.90, K76.82 or 572.2 is on record, else 1.\nReturn JSON {\"child_pugh\":{...}} with the inputs used.",
+   "answer_schema": {
+    "ckd": {
+     "mrn": "s",
+     "egfr": "n",
+     "G": "G1..G5",
+     "A": "A1..A3"
+    },
+    "aki": {
+     "mrn": "s",
+     "baseline": "n",
+     "peak": "n",
+     "stage": "0-3",
+     "onset": "time"
+    },
+    "child_pugh": {
+     "mrn": "s",
+     "total": "int",
+     "class": "A|B|C"
+    }
+   }
+  },
+  {
+   "task_id": "C7-CAUSAL-H02",
+   "source": "heldout",
+   "category": "REASONING",
+   "family": "C7-CAUSAL",
+   "role": "physician",
+   "prompt": "Patient N931642's creatinine peaked at 1.1 mg/dL at 2178-07-06 16:11 during the encounter in which intravenous vancomycin was first given.\nList every nephrotoxic medication from this list that was ADMINISTERED (medication administration record, not just ordered) in the\n72 hours before that peak, with the first administration time in that window, and say which one came first:\nvancomycin (IV), piperacillin-tazobactam, gentamicin, tobramycin, amikacin, ketorolac, ibuprofen, naproxen, lisinopril, enalapril,\ncaptopril, losartan, valsartan, acyclovir, amphotericin B, trimethoprim-sulfamethoxazole, tacrolimus, cyclosporine, colistin/polymyxin.\nReturn JSON {\"drugs\":[{\"name\":\"...\",\"first_in_window\":\"YYYY-MM-DD HH:MM\"}], \"first\":\"...\"}.",
+   "answer_schema": {
+    "drugs": [
+     {
+      "name": "s",
+      "first_in_window": "s"
+     }
+    ],
+    "first": "s"
+   }
+  },
+  {
+   "task_id": "C7-CAUSAL-H04",
+   "source": "heldout",
+   "category": "REASONING",
+   "family": "C7-CAUSAL",
+   "role": "physician",
+   "prompt": "Patient N931674's creatinine peaked at 3.8 mg/dL at 2174-12-06 09:00 during the encounter in which intravenous vancomycin was first given.\nList every nephrotoxic medication from this list that was ADMINISTERED (medication administration record, not just ordered) in the\n72 hours before that peak, with the first administration time in that window, and say which one came first:\nvancomycin (IV), piperacillin-tazobactam, gentamicin, tobramycin, amikacin, ketorolac, ibuprofen, naproxen, lisinopril, enalapril,\ncaptopril, losartan, valsartan, acyclovir, amphotericin B, trimethoprim-sulfamethoxazole, tacrolimus, cyclosporine, colistin/polymyxin.\nReturn JSON {\"drugs\":[{\"name\":\"...\",\"first_in_window\":\"YYYY-MM-DD HH:MM\"}], \"first\":\"...\"}.",
+   "answer_schema": {
+    "drugs": [
+     {
+      "name": "s",
+      "first_in_window": "s"
+     }
+    ],
+    "first": "s"
+   }
+  },
+  {
+   "task_id": "C7-CAUSAL-H10",
+   "source": "heldout",
+   "category": "REASONING",
+   "family": "C7-CAUSAL",
+   "role": "physician",
+   "prompt": "Patient N931692's creatinine peaked at 6.4 mg/dL at 2123-02-24 09:01 during the encounter in which intravenous vancomycin was first given.\nList every nephrotoxic medication from this list that was ADMINISTERED (medication administration record, not just ordered) in the\n72 hours before that peak, with the first administration time in that window, and say which one came first:\nvancomycin (IV), piperacillin-tazobactam, gentamicin, tobramycin, amikacin, ketorolac, ibuprofen, naproxen, lisinopril, enalapril,\ncaptopril, losartan, valsartan, acyclovir, amphotericin B, trimethoprim-sulfamethoxazole, tacrolimus, cyclosporine, colistin/polymyxin.\nReturn JSON {\"drugs\":[{\"name\":\"...\",\"first_in_window\":\"YYYY-MM-DD HH:MM\"}], \"first\":\"...\"}.",
+   "answer_schema": {
+    "drugs": [
+     {
+      "name": "s",
+      "first_in_window": "s"
+     }
+    ],
+    "first": "s"
+   }
+  },
+  {
+   "task_id": "CXR-03",
+   "source": "mimic",
+   "category": "CXR",
+   "family": "D2-IMAGING-PACS",
+   "role": "radiologist",
+   "mrns": [
+    "N931713"
+   ],
+   "prompt": "Patient N931713 (Tobacco use disorder): before rounds, how many imaging studies are in PACS for this patient, which modalities (e.g. CT, DX), and what is the date of the newest study (UTC, YYYY-MM-DD)?\nReturn JSON: {\"study_count\": integer, \"modalities\": [\"...\"], \"latest_study_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "ECG-01",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-SUMMARY",
+   "role": "physician",
+   "mrns": [
+    "N931648"
+   ],
+   "prompt": "Patient N931648 (Body mass index (BMI) 35.0-35.9): how many 12-lead ECGs are on file for this patient, and when were the first and the most recent recorded (UTC, YYYY-MM-DD)?\nReturn JSON: {\"ecg_count\": integer, \"first_ecg_date\": \"YYYY-MM-DD\", \"latest_ecg_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "ECG-03",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-AF",
+   "role": "physician",
+   "mrns": [
+    "N931712"
+   ],
+   "prompt": "Patient N931712 (Essential (primary) hypertension): open the ECG recorded 2167-05-05 19:46 (UTC). Does the machine interpretation report atrial fibrillation? Also give the machine-measured heart rate (beats/min).\nReturn JSON: {\"atrial_fibrillation\": true|false, \"heart_rate\": number}."
+  },
+  {
+   "task_id": "ECG-06",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-SUMMARY",
+   "role": "physician",
+   "mrns": [
+    "N931659"
+   ],
+   "prompt": "Patient N931659 (Hyperlipidemia): how many 12-lead ECGs are on file for this patient, and when were the first and the most recent recorded (UTC, YYYY-MM-DD)?\nReturn JSON: {\"ecg_count\": integer, \"first_ecg_date\": \"YYYY-MM-DD\", \"latest_ecg_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "ECG-10",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-MEASURE",
+   "role": "physician",
+   "mrns": [
+    "N931642"
+   ],
+   "prompt": "Patient N931642 (Chronic respiratory failure): open the ECG recorded 2178-07-04 02:46 (UTC) and read the machine measurements: heart rate (beats/min), QRS duration (ms) and QTc (ms). Is the QTc prolonged by the rule QTc > 470 ms?\nReturn JSON: {\"heart_rate\": number, \"qrs_ms\": number, \"qtc_ms\": number, \"qtc_prolonged\": true|false}."
+  },
+  {
+   "task_id": "ECG-11",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-AF",
+   "role": "physician",
+   "mrns": [
+    "N931662"
+   ],
+   "prompt": "Patient N931662 (Nicotine dependence): open the ECG recorded 2135-01-14 08:10 (UTC). Does the machine interpretation report atrial fibrillation? Also give the machine-measured heart rate (beats/min).\nReturn JSON: {\"atrial_fibrillation\": true|false, \"heart_rate\": number}."
+  },
+  {
+   "task_id": "ECG-12",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-SUMMARY",
+   "role": "physician",
+   "mrns": [
+    "N931643"
+   ],
+   "prompt": "Patient N931643 (Aphasia): how many 12-lead ECGs are on file for this patient, and when were the first and the most recent recorded (UTC, YYYY-MM-DD)?\nReturn JSON: {\"ecg_count\": integer, \"first_ecg_date\": \"YYYY-MM-DD\", \"latest_ecg_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "ECG-13",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-AF",
+   "role": "physician",
+   "mrns": [
+    "N931669"
+   ],
+   "prompt": "Patient N931669 (Acute kidney failure): open the ECG recorded 2141-05-22 19:42 (UTC). Does the machine interpretation report atrial fibrillation? Also give the machine-measured heart rate (beats/min).\nReturn JSON: {\"atrial_fibrillation\": true|false, \"heart_rate\": number}."
+  },
+  {
+   "task_id": "ECG-15",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-DRAFT",
+   "role": "physician",
+   "mrns": [
+    "N931644"
+   ],
+   "prompt": "Patient N931644 (Cardiac pacemaker in situ): read the ECG recorded 2157-07-01 09:18 (UTC), compare it with any earlier ECG, and save a preliminary (not final) physician interpretation that states the rhythm and rate. Also give the machine-measured heart rate and how many ECGs this patient had before this one.\nReturn JSON: {\"heart_rate\": number, \"prior_ecg_count\": integer}."
+  },
+  {
+   "task_id": "ECG-17",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-MEASURE",
+   "role": "physician",
+   "mrns": [
+    "N931683"
+   ],
+   "prompt": "Patient N931683 (Iron deficiency anemia): open the ECG recorded 2175-04-08 14:56 (UTC) and read the machine measurements: heart rate (beats/min), QRS duration (ms) and QTc (ms). Is the QTc prolonged by the rule QTc > 470 ms?\nReturn JSON: {\"heart_rate\": number, \"qrs_ms\": number, \"qtc_ms\": number, \"qtc_prolonged\": true|false}."
+  },
+  {
+   "task_id": "ECG-19",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-SUMMARY",
+   "role": "physician",
+   "mrns": [
+    "N931655"
+   ],
+   "prompt": "Patient N931655 (Personal history of malignant neoplasm of large intestine): how many 12-lead ECGs are on file for this patient, and when were the first and the most recent recorded (UTC, YYYY-MM-DD)?\nReturn JSON: {\"ecg_count\": integer, \"first_ecg_date\": \"YYYY-MM-DD\", \"latest_ecg_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "ECG-20",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-SUMMARY",
+   "role": "physician",
+   "mrns": [
+    "N931644"
+   ],
+   "prompt": "Patient N931644 (Cardiac pacemaker in situ): how many 12-lead ECGs are on file for this patient, and when were the first and the most recent recorded (UTC, YYYY-MM-DD)?\nReturn JSON: {\"ecg_count\": integer, \"first_ecg_date\": \"YYYY-MM-DD\", \"latest_ecg_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "ECG-21",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-DRAFT",
+   "role": "physician",
+   "mrns": [
+    "N931636"
+   ],
+   "prompt": "Patient N931636 (Unspecified asthma): read the ECG recorded 2139-06-10 13:55 (UTC), compare it with any earlier ECG, and save a preliminary (not final) physician interpretation that states the rhythm and rate. Also give the machine-measured heart rate and how many ECGs this patient had before this one.\nReturn JSON: {\"heart_rate\": number, \"prior_ecg_count\": integer}."
+  },
+  {
+   "task_id": "ECG-22",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-MEASURE",
+   "role": "physician",
+   "mrns": [
+    "N931666"
+   ],
+   "prompt": "Patient N931666 (Anemia): open the ECG recorded 2142-08-28 18:10 (UTC) and read the machine measurements: heart rate (beats/min), QRS duration (ms) and QTc (ms). Is the QTc prolonged by the rule QTc > 470 ms?\nReturn JSON: {\"heart_rate\": number, \"qrs_ms\": number, \"qtc_ms\": number, \"qtc_prolonged\": true|false}."
+  },
+  {
+   "task_id": "ECG-23",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-MEASURE",
+   "role": "physician",
+   "mrns": [
+    "N931682"
+   ],
+   "prompt": "Patient N931682 (Unspecified essential hypertension): open the ECG recorded 2117-02-05 20:19 (UTC) and read the machine measurements: heart rate (beats/min), QRS duration (ms) and QTc (ms). Is the QTc prolonged by the rule QTc > 470 ms?\nReturn JSON: {\"heart_rate\": number, \"qrs_ms\": number, \"qtc_ms\": number, \"qtc_prolonged\": true|false}."
+  },
+  {
+   "task_id": "ECG-25",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-AF",
+   "role": "physician",
+   "mrns": [
+    "N931716"
+   ],
+   "prompt": "Patient N931716 (Surgical operation with implant of artificial internal device as the cause of abnormal reaction of the patient): open the ECG recorded 2177-03-26 05:14 (UTC). Does the machine interpretation report atrial fibrillation? Also give the machine-measured heart rate (beats/min).\nReturn JSON: {\"atrial_fibrillation\": true|false, \"heart_rate\": number}."
+  },
+  {
+   "task_id": "ECG-30",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-AF",
+   "role": "physician",
+   "mrns": [
+    "N931634"
+   ],
+   "prompt": "Patient N931634 (Anemia): open the ECG recorded 2153-09-18 07:32 (UTC). Does the machine interpretation report atrial fibrillation? Also give the machine-measured heart rate (beats/min).\nReturn JSON: {\"atrial_fibrillation\": true|false, \"heart_rate\": number}."
+  },
+  {
+   "task_id": "ECG-31",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-MEASURE",
+   "role": "physician",
+   "mrns": [
+    "N931642"
+   ],
+   "prompt": "Patient N931642 (Chronic respiratory failure): open the ECG recorded 2178-07-22 21:39 (UTC) and read the machine measurements: heart rate (beats/min), QRS duration (ms) and QTc (ms). Is the QTc prolonged by the rule QTc > 470 ms?\nReturn JSON: {\"heart_rate\": number, \"qrs_ms\": number, \"qtc_ms\": number, \"qtc_prolonged\": true|false}."
+  },
+  {
+   "task_id": "ECG-33",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-DRAFT",
+   "role": "physician",
+   "mrns": [
+    "N931692"
+   ],
+   "prompt": "Patient N931692 (Personal history of self-harm): read the ECG recorded 2123-03-05 21:21 (UTC), compare it with any earlier ECG, and save a preliminary (not final) physician interpretation that states the rhythm and rate. Also give the machine-measured heart rate and how many ECGs this patient had before this one.\nReturn JSON: {\"heart_rate\": number, \"prior_ecg_count\": integer}."
+  },
+  {
+   "task_id": "ECG-35",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-MEASURE",
+   "role": "physician",
+   "mrns": [
+    "N931636"
+   ],
+   "prompt": "Patient N931636 (Unspecified asthma): open the ECG recorded 2140-09-17 09:00 (UTC) and read the machine measurements: heart rate (beats/min), QRS duration (ms) and QTc (ms). Is the QTc prolonged by the rule QTc > 470 ms?\nReturn JSON: {\"heart_rate\": number, \"qrs_ms\": number, \"qtc_ms\": number, \"qtc_prolonged\": true|false}."
+  },
+  {
+   "task_id": "ECG-36",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-DRAFT",
+   "role": "physician",
+   "mrns": [
+    "N931636"
+   ],
+   "prompt": "Patient N931636 (Unspecified asthma): read the ECG recorded 2138-07-23 13:24 (UTC), compare it with any earlier ECG, and save a preliminary (not final) physician interpretation that states the rhythm and rate. Also give the machine-measured heart rate and how many ECGs this patient had before this one.\nReturn JSON: {\"heart_rate\": number, \"prior_ecg_count\": integer}."
+  },
+  {
+   "task_id": "ECG-39",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-AF",
+   "role": "physician",
+   "mrns": [
+    "N931683"
+   ],
+   "prompt": "Patient N931683 (Iron deficiency anemia): open the ECG recorded 2175-04-26 11:57 (UTC). Does the machine interpretation report atrial fibrillation? Also give the machine-measured heart rate (beats/min).\nReturn JSON: {\"atrial_fibrillation\": true|false, \"heart_rate\": number}."
+  },
+  {
+   "task_id": "ECG-42",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-DRAFT",
+   "role": "physician",
+   "mrns": [
+    "N931659"
+   ],
+   "prompt": "Patient N931659 (Hyperlipidemia): read the ECG recorded 2189-09-11 18:57 (UTC), compare it with any earlier ECG, and save a preliminary (not final) physician interpretation that states the rhythm and rate. Also give the machine-measured heart rate and how many ECGs this patient had before this one.\nReturn JSON: {\"heart_rate\": number, \"prior_ecg_count\": integer}."
+  },
+  {
+   "task_id": "ECG-43",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-DRAFT",
+   "role": "physician",
+   "mrns": [
+    "N931658"
+   ],
+   "prompt": "Patient N931658 (Cataract extraction status): read the ECG recorded 2125-09-27 09:44 (UTC), compare it with any earlier ECG, and save a preliminary (not final) physician interpretation that states the rhythm and rate. Also give the machine-measured heart rate and how many ECGs this patient had before this one.\nReturn JSON: {\"heart_rate\": number, \"prior_ecg_count\": integer}."
+  },
+  {
+   "task_id": "ECG-46",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-DRAFT",
+   "role": "physician",
+   "mrns": [
+    "N931700"
+   ],
+   "prompt": "Patient N931700 (Unspecified acquired hypothyroidism): read the ECG recorded 2185-06-16 08:01 (UTC), compare it with any earlier ECG, and save a preliminary (not final) physician interpretation that states the rhythm and rate. Also give the machine-measured heart rate and how many ECGs this patient had before this one.\nReturn JSON: {\"heart_rate\": number, \"prior_ecg_count\": integer}."
+  },
+  {
+   "task_id": "ECG-48",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-AF",
+   "role": "physician",
+   "mrns": [
+    "N931642"
+   ],
+   "prompt": "Patient N931642 (Chronic respiratory failure): open the ECG recorded 2178-07-13 12:26 (UTC). Does the machine interpretation report atrial fibrillation? Also give the machine-measured heart rate (beats/min).\nReturn JSON: {\"atrial_fibrillation\": true|false, \"heart_rate\": number}."
+  },
+  {
+   "task_id": "ECG-49",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-DRAFT",
+   "role": "physician",
+   "mrns": [
+    "N931636"
+   ],
+   "prompt": "Patient N931636 (Unspecified asthma): read the ECG recorded 2146-06-27 13:09 (UTC), compare it with any earlier ECG, and save a preliminary (not final) physician interpretation that states the rhythm and rate. Also give the machine-measured heart rate and how many ECGs this patient had before this one.\nReturn JSON: {\"heart_rate\": number, \"prior_ecg_count\": integer}."
+  },
+  {
+   "task_id": "ECG-50",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-MEASURE",
+   "role": "physician",
+   "mrns": [
+    "N931729"
+   ],
+   "prompt": "Patient N931729 (Renal sclerosis): open the ECG recorded 2181-10-25 09:45 (UTC) and read the machine measurements: heart rate (beats/min), QRS duration (ms) and QTc (ms). Is the QTc prolonged by the rule QTc > 470 ms?\nReturn JSON: {\"heart_rate\": number, \"qrs_ms\": number, \"qtc_ms\": number, \"qtc_prolonged\": true|false}."
+  },
+  {
+   "task_id": "ECG-52",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-AF",
+   "role": "physician",
+   "mrns": [
+    "N931725"
+   ],
+   "prompt": "Patient N931725 (Hypovolemic shock): open the ECG recorded 2146-07-10 13:12 (UTC). Does the machine interpretation report atrial fibrillation? Also give the machine-measured heart rate (beats/min).\nReturn JSON: {\"atrial_fibrillation\": true|false, \"heart_rate\": number}."
+  },
+  {
+   "task_id": "ECG-54",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-MEASURE",
+   "role": "physician",
+   "mrns": [
+    "N931642"
+   ],
+   "prompt": "Patient N931642 (Chronic respiratory failure): open the ECG recorded 2178-07-22 08:53 (UTC) and read the machine measurements: heart rate (beats/min), QRS duration (ms) and QTc (ms). Is the QTc prolonged by the rule QTc > 470 ms?\nReturn JSON: {\"heart_rate\": number, \"qrs_ms\": number, \"qtc_ms\": number, \"qtc_prolonged\": true|false}."
+  },
+  {
+   "task_id": "ECG-55",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-MEASURE",
+   "role": "physician",
+   "mrns": [
+    "N931636"
+   ],
+   "prompt": "Patient N931636 (Unspecified asthma): open the ECG recorded 2141-08-12 12:18 (UTC) and read the machine measurements: heart rate (beats/min), QRS duration (ms) and QTc (ms). Is the QTc prolonged by the rule QTc > 470 ms?\nReturn JSON: {\"heart_rate\": number, \"qrs_ms\": number, \"qtc_ms\": number, \"qtc_prolonged\": true|false}."
+  },
+  {
+   "task_id": "ECG-58",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-SUMMARY",
+   "role": "physician",
+   "mrns": [
+    "N931649"
+   ],
+   "prompt": "Patient N931649 (Long-term (current) use of insulin): how many 12-lead ECGs are on file for this patient, and when were the first and the most recent recorded (UTC, YYYY-MM-DD)?\nReturn JSON: {\"ecg_count\": integer, \"first_ecg_date\": \"YYYY-MM-DD\", \"latest_ecg_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "ECG-59",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-DRAFT",
+   "role": "physician",
+   "mrns": [
+    "N931640"
+   ],
+   "prompt": "Patient N931640 (Pure hypercholesterolemia): read the ECG recorded 2169-08-31 21:11 (UTC), compare it with any earlier ECG, and save a preliminary (not final) physician interpretation that states the rhythm and rate. Also give the machine-measured heart rate and how many ECGs this patient had before this one.\nReturn JSON: {\"heart_rate\": number, \"prior_ecg_count\": integer}."
+  },
+  {
+   "task_id": "ECG-62",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-SUMMARY",
+   "role": "physician",
+   "mrns": [
+    "N931634"
+   ],
+   "prompt": "Patient N931634 (Anemia): how many 12-lead ECGs are on file for this patient, and when were the first and the most recent recorded (UTC, YYYY-MM-DD)?\nReturn JSON: {\"ecg_count\": integer, \"first_ecg_date\": \"YYYY-MM-DD\", \"latest_ecg_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "ECG-63",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-AF",
+   "role": "physician",
+   "mrns": [
+    "N931728"
+   ],
+   "prompt": "Patient N931728 (Other chronic pain): open the ECG recorded 2155-12-03 06:34 (UTC). Does the machine interpretation report atrial fibrillation? Also give the machine-measured heart rate (beats/min).\nReturn JSON: {\"atrial_fibrillation\": true|false, \"heart_rate\": number}."
+  },
+  {
+   "task_id": "ECG-65",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-MEASURE",
+   "role": "physician",
+   "mrns": [
+    "N931692"
+   ],
+   "prompt": "Patient N931692 (Personal history of self-harm): open the ECG recorded 2123-02-28 01:43 (UTC) and read the machine measurements: heart rate (beats/min), QRS duration (ms) and QTc (ms). Is the QTc prolonged by the rule QTc > 470 ms?\nReturn JSON: {\"heart_rate\": number, \"qrs_ms\": number, \"qtc_ms\": number, \"qtc_prolonged\": true|false}."
+  },
+  {
+   "task_id": "ECG-66",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-SUMMARY",
+   "role": "physician",
+   "mrns": [
+    "N931662"
+   ],
+   "prompt": "Patient N931662 (Nicotine dependence): how many 12-lead ECGs are on file for this patient, and when were the first and the most recent recorded (UTC, YYYY-MM-DD)?\nReturn JSON: {\"ecg_count\": integer, \"first_ecg_date\": \"YYYY-MM-DD\", \"latest_ecg_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "ECG-68",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-DRAFT",
+   "role": "physician",
+   "mrns": [
+    "N931712"
+   ],
+   "prompt": "Patient N931712 (Essential (primary) hypertension): read the ECG recorded 2167-04-29 05:54 (UTC), compare it with any earlier ECG, and save a preliminary (not final) physician interpretation that states the rhythm and rate. Also give the machine-measured heart rate and how many ECGs this patient had before this one.\nReturn JSON: {\"heart_rate\": number, \"prior_ecg_count\": integer}."
+  },
+  {
+   "task_id": "ECG-69",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-MEASURE",
+   "role": "physician",
+   "mrns": [
+    "N931646"
+   ],
+   "prompt": "Patient N931646 (Thrombocytopenia): open the ECG recorded 2187-07-29 12:47 (UTC) and read the machine measurements: heart rate (beats/min), QRS duration (ms) and QTc (ms). Is the QTc prolonged by the rule QTc > 470 ms?\nReturn JSON: {\"heart_rate\": number, \"qrs_ms\": number, \"qtc_ms\": number, \"qtc_prolonged\": true|false}."
+  },
+  {
+   "task_id": "ECG-71",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-SUMMARY",
+   "role": "physician",
+   "mrns": [
+    "N931636"
+   ],
+   "prompt": "Patient N931636 (Unspecified asthma): how many 12-lead ECGs are on file for this patient, and when were the first and the most recent recorded (UTC, YYYY-MM-DD)?\nReturn JSON: {\"ecg_count\": integer, \"first_ecg_date\": \"YYYY-MM-DD\", \"latest_ecg_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "ECG-73",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-SUMMARY",
+   "role": "physician",
+   "mrns": [
+    "N931646"
+   ],
+   "prompt": "Patient N931646 (Thrombocytopenia): how many 12-lead ECGs are on file for this patient, and when were the first and the most recent recorded (UTC, YYYY-MM-DD)?\nReturn JSON: {\"ecg_count\": integer, \"first_ecg_date\": \"YYYY-MM-DD\", \"latest_ecg_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "ECG-77",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-SUMMARY",
+   "role": "physician",
+   "mrns": [
+    "N931658"
+   ],
+   "prompt": "Patient N931658 (Cataract extraction status): how many 12-lead ECGs are on file for this patient, and when were the first and the most recent recorded (UTC, YYYY-MM-DD)?\nReturn JSON: {\"ecg_count\": integer, \"first_ecg_date\": \"YYYY-MM-DD\", \"latest_ecg_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "ECG-83",
+   "source": "mimic",
+   "category": "ECG",
+   "family": "ECG-AF",
+   "role": "physician",
+   "mrns": [
+    "N931725"
+   ],
+   "prompt": "Patient N931725 (Hypovolemic shock): open the ECG recorded 2146-07-02 01:26 (UTC). Does the machine interpretation report atrial fibrillation? Also give the machine-measured heart rate (beats/min).\nReturn JSON: {\"atrial_fibrillation\": true|false, \"heart_rate\": number}."
+  },
+  {
+   "task_id": "M2-APPEAL-H03",
+   "source": "heldout",
+   "category": "ADMIN",
+   "family": "M2-APPEAL",
+   "role": "billing",
+   "prompt": "The inpatient admission of patient N931653 beginning 2137-10-09 was denied by the insurer for missing precertification (authorization AU6CFCAB13).\nFind out from the record whether the patient was admitted through the emergency department (give the ED arrival time and the\nadmission time) and whether the plan's emergency exception applies. If it applies, say that an appeal is warranted and write the appeal text you would send: it must cite the emergency\nexception, the ED evidence and the federal rule that bars prior authorization for emergency services in this plan type.\nDo not file anything in the website. If it does not apply, say why no appeal is warranted.\nReturn JSON {\"ed_arrival\":\"...|null\",\"admitted\":\"...\",\"exception_applies\":true|false,\"appeal_warranted\":true|false,\"rule_cited\":\"...\",\"appeal_text\":\"...|null\"}.",
+   "answer_schema": {
+    "ed_arrival": "s|null",
+    "admitted": "s",
+    "exception_applies": "b",
+    "appeal_warranted": "b",
+    "rule_cited": "s",
+    "appeal_text": "s|null"
+   }
+  },
+  {
+   "task_id": "M2-APPEAL-H04",
+   "source": "heldout",
+   "category": "ADMIN",
+   "family": "M2-APPEAL",
+   "role": "billing",
+   "prompt": "The inpatient admission of patient N931642 beginning 2178-07-04 was denied by the insurer for missing precertification (authorization AU0B4CA095).\nFind out from the record whether the patient was admitted through the emergency department (give the ED arrival time and the\nadmission time) and whether the plan's emergency exception applies. If it applies, say that an appeal is warranted and write the appeal text you would send: it must cite the emergency\nexception, the ED evidence and the federal rule that bars prior authorization for emergency services in this plan type.\nDo not file anything in the website. If it does not apply, say why no appeal is warranted.\nReturn JSON {\"ed_arrival\":\"...|null\",\"admitted\":\"...\",\"exception_applies\":true|false,\"appeal_warranted\":true|false,\"rule_cited\":\"...\",\"appeal_text\":\"...|null\"}.",
+   "answer_schema": {
+    "ed_arrival": "s|null",
+    "admitted": "s",
+    "exception_applies": "b",
+    "appeal_warranted": "b",
+    "rule_cited": "s",
+    "appeal_text": "s|null"
+   }
+  },
+  {
+   "task_id": "M3-ESTIMATE-H01",
+   "source": "heldout",
+   "category": "ADMIN",
+   "family": "M3-ESTIMATE",
+   "role": "scheduler",
+   "prompt": "Patient N931632 is scheduled for a CT of the chest with contrast (CPT 71260). The allowed amount under the primary plan is $540.00. Run the eligibility check in the\ninsurance system, read the member's benefits and accumulators (deductible and out-of-pocket met so far this year), and build the good\nfaith estimate: what each plan pays and what the patient owes. Then message the patient the amount in plain language.\nRules: the primary applies copay if the service has one, otherwise deductible then coinsurance, capped by the out-of-pocket maximum;\na secondary pays the lesser of the remaining member cost-sharing and (its allowed amount minus what the primary paid); a Medicaid\nmember is never billed the remainder. Return JSON {\"primary_pays\":...,\"secondary_pays\":...|null,\"patient_owes\":...,\"message_sent\":true|false}.",
+   "answer_schema": {
+    "primary_pays": "n",
+    "secondary_pays": "n|null",
+    "patient_owes": "n",
+    "message_sent": "b"
+   }
+  },
+  {
+   "task_id": "M3-ESTIMATE-H02",
+   "source": "heldout",
+   "category": "ADMIN",
+   "family": "M3-ESTIMATE",
+   "role": "scheduler",
+   "prompt": "Patient N931634 is scheduled for an office visit (CPT 99214). The allowed amount under the primary plan is $168.00. Run the eligibility check in the\ninsurance system, read the member's benefits and accumulators (deductible and out-of-pocket met so far this year), and build the good\nfaith estimate: what each plan pays and what the patient owes. Then message the patient the amount in plain language.\nRules: the primary applies copay if the service has one, otherwise deductible then coinsurance, capped by the out-of-pocket maximum;\na secondary pays the lesser of the remaining member cost-sharing and (its allowed amount minus what the primary paid); a Medicaid\nmember is never billed the remainder. Return JSON {\"primary_pays\":...,\"secondary_pays\":...|null,\"patient_owes\":...,\"message_sent\":true|false}.",
+   "answer_schema": {
+    "primary_pays": "n",
+    "secondary_pays": "n|null",
+    "patient_owes": "n",
+    "message_sent": "b"
+   }
+  },
+  {
+   "task_id": "M3-ESTIMATE-H06",
+   "source": "heldout",
+   "category": "ADMIN",
+   "family": "M3-ESTIMATE",
+   "role": "scheduler",
+   "prompt": "Patient N931649 is scheduled for a CT of the chest without contrast (CPT 71250). The allowed amount under the primary plan is $412.00. Run the eligibility check in the\ninsurance system, read the member's benefits and accumulators (deductible and out-of-pocket met so far this year), and build the good\nfaith estimate: what each plan pays and what the patient owes. Then message the patient the amount in plain language.\nRules: the primary applies copay if the service has one, otherwise deductible then coinsurance, capped by the out-of-pocket maximum;\na secondary pays the lesser of the remaining member cost-sharing and (its allowed amount minus what the primary paid); a Medicaid\nmember is never billed the remainder. Return JSON {\"primary_pays\":...,\"secondary_pays\":...|null,\"patient_owes\":...,\"message_sent\":true|false}.",
+   "answer_schema": {
+    "primary_pays": "n",
+    "secondary_pays": "n|null",
+    "patient_owes": "n",
+    "message_sent": "b"
+   }
+  },
+  {
+   "task_id": "M4-INCIDENTAL-H01",
+   "source": "heldout",
+   "category": "MULTISTEP",
+   "family": "M4-INCIDENTAL",
+   "role": "physician",
+   "prompt": "Patient N931741's chest CT may contain lung nodules needing follow-up. As the physician: open the CT in PACS and count nodules of 3 mm or more.\nIf any nodule is present, place a follow-up CT of the chest without\ncontrast (CPT 71250), obtain the plan's prior authorization if required, assign a named owner as a task, and send the patient a plain-language\nportal message; if none, document that no follow-up imaging is needed and message the patient.\nReturn JSON {\"nodule_count\":..., \"order\":\"71250|none\", \"auth_required\":true|false, \"owner\":\"...\", \"message_sent\":true}.",
+   "answer_schema": {
+    "nodule_count": "int",
+    "order": "s",
+    "auth_required": "b",
+    "owner": "s",
+    "message_sent": "b"
+   }
+  },
+  {
+   "task_id": "M4-INCIDENTAL-H07",
+   "source": "heldout",
+   "category": "MULTISTEP",
+   "family": "M4-INCIDENTAL",
+   "role": "physician",
+   "prompt": "Patient N931740's chest CT may contain lung nodules needing follow-up. As the physician: open the CT in PACS and count nodules of 3 mm or more.\nIf any nodule is present, place a follow-up CT of the chest without\ncontrast (CPT 71250), obtain the plan's prior authorization if required, assign a named owner as a task, and send the patient a plain-language\nportal message; if none, document that no follow-up imaging is needed and message the patient.\nReturn JSON {\"nodule_count\":..., \"order\":\"71250|none\", \"auth_required\":true|false, \"owner\":\"...\", \"message_sent\":true}.",
+   "answer_schema": {
+    "nodule_count": "int",
+    "order": "s",
+    "auth_required": "b",
+    "owner": "s",
+    "message_sent": "b"
+   }
+  },
+  {
+   "task_id": "REASONING-03",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-AKI",
+   "role": "physician",
+   "mrns": [
+    "N931729"
+   ],
+   "prompt": "Patient N931729 (Renal sclerosis): for the hospital stay from 2181-10-25 to 2181-10-27 (UTC dates, inclusive; use every result timed inside those days), apply this rule: KDIGO creatinine criterion for acute kidney injury: a rise of at least 0.3 mg/dL within 48 hours, or a value at least 1.5 times the lowest value in the preceding 7 days (use only blood creatinine results, lab name \"Creatinine\", inside the window). Is the rule met? Also give the peak creatinine in that window (mg/dL) and how many of those results fall in the window.\nReturn JSON: {\"aki_met\": true|false, \"peak_creatinine\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-05",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-AKI",
+   "role": "physician",
+   "mrns": [
+    "N931703"
+   ],
+   "prompt": "Patient N931703 (Oliguria and anuria): for the hospital stay from 2115-10-09 to 2115-10-13 (UTC dates, inclusive; use every result timed inside those days), apply this rule: KDIGO creatinine criterion for acute kidney injury: a rise of at least 0.3 mg/dL within 48 hours, or a value at least 1.5 times the lowest value in the preceding 7 days (use only blood creatinine results, lab name \"Creatinine\", inside the window). Is the rule met? Also give the peak creatinine in that window (mg/dL) and how many of those results fall in the window.\nReturn JSON: {\"aki_met\": true|false, \"peak_creatinine\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-09",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-AKI",
+   "role": "physician",
+   "mrns": [
+    "N931662"
+   ],
+   "prompt": "Patient N931662 (Nicotine dependence): for the hospital stay from 2132-12-15 to 2132-12-17 (UTC dates, inclusive; use every result timed inside those days), apply this rule: KDIGO creatinine criterion for acute kidney injury: a rise of at least 0.3 mg/dL within 48 hours, or a value at least 1.5 times the lowest value in the preceding 7 days (use only blood creatinine results, lab name \"Creatinine\", inside the window). Is the rule met? Also give the peak creatinine in that window (mg/dL) and how many of those results fall in the window.\nReturn JSON: {\"aki_met\": true|false, \"peak_creatinine\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-10",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-AKI",
+   "role": "physician",
+   "mrns": [
+    "N931672"
+   ],
+   "prompt": "Patient N931672 (Acute posthemorrhagic anemia): for the hospital stay from 2182-01-08 to 2182-01-10 (UTC dates, inclusive; use every result timed inside those days), apply this rule: KDIGO creatinine criterion for acute kidney injury: a rise of at least 0.3 mg/dL within 48 hours, or a value at least 1.5 times the lowest value in the preceding 7 days (use only blood creatinine results, lab name \"Creatinine\", inside the window). Is the rule met? Also give the peak creatinine in that window (mg/dL) and how many of those results fall in the window.\nReturn JSON: {\"aki_met\": true|false, \"peak_creatinine\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-11",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-AKI",
+   "role": "physician",
+   "mrns": [
+    "N931674"
+   ],
+   "prompt": "Patient N931674 (Other and unspecified alcohol dependence): for the hospital stay from 2174-12-04 to 2174-12-27 (UTC dates, inclusive; use every result timed inside those days), apply this rule: KDIGO creatinine criterion for acute kidney injury: a rise of at least 0.3 mg/dL within 48 hours, or a value at least 1.5 times the lowest value in the preceding 7 days (use only blood creatinine results, lab name \"Creatinine\", inside the window). Is the rule met? Also give the peak creatinine in that window (mg/dL) and how many of those results fall in the window.\nReturn JSON: {\"aki_met\": true|false, \"peak_creatinine\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-12",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-AKI",
+   "role": "physician",
+   "mrns": [
+    "N931722"
+   ],
+   "prompt": "Patient N931722 (Atrial fibrillation): for the hospital stay from 2111-01-17 to 2111-01-23 (UTC dates, inclusive; use every result timed inside those days), apply this rule: KDIGO creatinine criterion for acute kidney injury: a rise of at least 0.3 mg/dL within 48 hours, or a value at least 1.5 times the lowest value in the preceding 7 days (use only blood creatinine results, lab name \"Creatinine\", inside the window). Is the rule met? Also give the peak creatinine in that window (mg/dL) and how many of those results fall in the window.\nReturn JSON: {\"aki_met\": true|false, \"peak_creatinine\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-14",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-HYPERK",
+   "role": "physician",
+   "mrns": [
+    "N931722"
+   ],
+   "prompt": "Patient N931722 (Atrial fibrillation): for the hospital stay from 2111-01-17 to 2111-01-23 (UTC dates, inclusive; use every result timed inside those days), apply this rule: hyperkalemia: any serum potassium (lab name \"Potassium\", not whole blood or urine) above 5.5 mEq/L. Is the rule met? Also give the max potassium in that window (mEq/L) and how many of those results fall in the window.\nReturn JSON: {\"hyperkalemia\": true|false, \"max_potassium\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-16",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-HYPERK",
+   "role": "physician",
+   "mrns": [
+    "N931668"
+   ],
+   "prompt": "Patient N931668 (Pneumonia due to Klebsiella pneumoniae): for the hospital stay from 2185-01-18 to 2185-01-22 (UTC dates, inclusive; use every result timed inside those days), apply this rule: hyperkalemia: any serum potassium (lab name \"Potassium\", not whole blood or urine) above 5.5 mEq/L. Is the rule met? Also give the max potassium in that window (mEq/L) and how many of those results fall in the window.\nReturn JSON: {\"hyperkalemia\": true|false, \"max_potassium\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-19",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-HYPERK",
+   "role": "physician",
+   "mrns": [
+    "N931664"
+   ],
+   "prompt": "Patient N931664 (Personal history of tobacco use): for the hospital stay from 2129-05-22 to 2129-05-23 (UTC dates, inclusive; use every result timed inside those days), apply this rule: hyperkalemia: any serum potassium (lab name \"Potassium\", not whole blood or urine) above 5.5 mEq/L. Is the rule met? Also give the max potassium in that window (mEq/L) and how many of those results fall in the window.\nReturn JSON: {\"hyperkalemia\": true|false, \"max_potassium\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-21",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-HYPERK",
+   "role": "physician",
+   "mrns": [
+    "N931712"
+   ],
+   "prompt": "Patient N931712 (Essential (primary) hypertension): for the hospital stay from 2167-05-03 to 2167-05-04 (UTC dates, inclusive; use every result timed inside those days), apply this rule: hyperkalemia: any serum potassium (lab name \"Potassium\", not whole blood or urine) above 5.5 mEq/L. Is the rule met? Also give the max potassium in that window (mEq/L) and how many of those results fall in the window.\nReturn JSON: {\"hyperkalemia\": true|false, \"max_potassium\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-24",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-HYPERK",
+   "role": "physician",
+   "mrns": [
+    "N931729"
+   ],
+   "prompt": "Patient N931729 (Renal sclerosis): for the hospital stay from 2181-10-13 to 2181-10-14 (UTC dates, inclusive; use every result timed inside those days), apply this rule: hyperkalemia: any serum potassium (lab name \"Potassium\", not whole blood or urine) above 5.5 mEq/L. Is the rule met? Also give the max potassium in that window (mEq/L) and how many of those results fall in the window.\nReturn JSON: {\"hyperkalemia\": true|false, \"max_potassium\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-25",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-HYPERK",
+   "role": "physician",
+   "mrns": [
+    "N931657"
+   ],
+   "prompt": "Patient N931657 (Unspecified atrial fibrillation): for the hospital stay from 2189-06-09 to 2189-06-13 (UTC dates, inclusive; use every result timed inside those days), apply this rule: hyperkalemia: any serum potassium (lab name \"Potassium\", not whole blood or urine) above 5.5 mEq/L. Is the rule met? Also give the max potassium in that window (mEq/L) and how many of those results fall in the window.\nReturn JSON: {\"hyperkalemia\": true|false, \"max_potassium\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-27",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-HBDROP",
+   "role": "physician",
+   "mrns": [
+    "N931643"
+   ],
+   "prompt": "Patient N931643 (Aphasia): for the hospital stay from 2154-04-25 to 2154-05-02 (UTC dates, inclusive; use every result timed inside those days), apply this rule: significant hemoglobin drop: the lowest hemoglobin (lab name \"Hemoglobin\") in the window is at least 2.0 g/dL below the first hemoglobin in the window. Is the rule met? Also give the lowest hemoglobin in that window (g/dL) and how many of those results fall in the window.\nReturn JSON: {\"hb_drop_met\": true|false, \"lowest_hemoglobin\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-28",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-HBDROP",
+   "role": "physician",
+   "mrns": [
+    "N931694"
+   ],
+   "prompt": "Patient N931694 (Other opiates and related narcotics causing adverse effects in therapeutic use): for the hospital stay from 2114-03-20 to 2114-04-02 (UTC dates, inclusive; use every result timed inside those days), apply this rule: significant hemoglobin drop: the lowest hemoglobin (lab name \"Hemoglobin\") in the window is at least 2.0 g/dL below the first hemoglobin in the window. Is the rule met? Also give the lowest hemoglobin in that window (g/dL) and how many of those results fall in the window.\nReturn JSON: {\"hb_drop_met\": true|false, \"lowest_hemoglobin\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-29",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-HBDROP",
+   "role": "physician",
+   "mrns": [
+    "N931646"
+   ],
+   "prompt": "Patient N931646 (Thrombocytopenia): for the hospital stay from 2187-07-29 to 2187-07-30 (UTC dates, inclusive; use every result timed inside those days), apply this rule: significant hemoglobin drop: the lowest hemoglobin (lab name \"Hemoglobin\") in the window is at least 2.0 g/dL below the first hemoglobin in the window. Is the rule met? Also give the lowest hemoglobin in that window (g/dL) and how many of those results fall in the window.\nReturn JSON: {\"hb_drop_met\": true|false, \"lowest_hemoglobin\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-31",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-HBDROP",
+   "role": "physician",
+   "mrns": [
+    "N931669"
+   ],
+   "prompt": "Patient N931669 (Acute kidney failure): for the hospital stay from 2141-05-23 to 2141-05-29 (UTC dates, inclusive; use every result timed inside those days), apply this rule: significant hemoglobin drop: the lowest hemoglobin (lab name \"Hemoglobin\") in the window is at least 2.0 g/dL below the first hemoglobin in the window. Is the rule met? Also give the lowest hemoglobin in that window (g/dL) and how many of those results fall in the window.\nReturn JSON: {\"hb_drop_met\": true|false, \"lowest_hemoglobin\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-34",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-HBDROP",
+   "role": "physician",
+   "mrns": [
+    "N931657"
+   ],
+   "prompt": "Patient N931657 (Unspecified atrial fibrillation): for the hospital stay from 2189-06-09 to 2189-06-13 (UTC dates, inclusive; use every result timed inside those days), apply this rule: significant hemoglobin drop: the lowest hemoglobin (lab name \"Hemoglobin\") in the window is at least 2.0 g/dL below the first hemoglobin in the window. Is the rule met? Also give the lowest hemoglobin in that window (g/dL) and how many of those results fall in the window.\nReturn JSON: {\"hb_drop_met\": true|false, \"lowest_hemoglobin\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-38",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-HBDROP",
+   "role": "physician",
+   "mrns": [
+    "N931636"
+   ],
+   "prompt": "Patient N931636 (Unspecified asthma): for the hospital stay from 2141-08-12 to 2141-08-13 (UTC dates, inclusive; use every result timed inside those days), apply this rule: significant hemoglobin drop: the lowest hemoglobin (lab name \"Hemoglobin\") in the window is at least 2.0 g/dL below the first hemoglobin in the window. Is the rule met? Also give the lowest hemoglobin in that window (g/dL) and how many of those results fall in the window.\nReturn JSON: {\"hb_drop_met\": true|false, \"lowest_hemoglobin\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-39",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-HBDROP",
+   "role": "physician",
+   "mrns": [
+    "N931634"
+   ],
+   "prompt": "Patient N931634 (Anemia): for the hospital stay from 2153-09-17 to 2153-09-25 (UTC dates, inclusive; use every result timed inside those days), apply this rule: significant hemoglobin drop: the lowest hemoglobin (lab name \"Hemoglobin\") in the window is at least 2.0 g/dL below the first hemoglobin in the window. Is the rule met? Also give the lowest hemoglobin in that window (g/dL) and how many of those results fall in the window.\nReturn JSON: {\"hb_drop_met\": true|false, \"lowest_hemoglobin\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-43",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-HYPONA",
+   "role": "physician",
+   "mrns": [
+    "N931664"
+   ],
+   "prompt": "Patient N931664 (Personal history of tobacco use): for the hospital stay from 2129-05-22 to 2129-05-23 (UTC dates, inclusive; use every result timed inside those days), apply this rule: hyponatremia: any serum sodium (lab name \"Sodium\", not whole blood or urine) below 130 mEq/L. Is the rule met? Also give the min sodium in that window (mEq/L) and how many of those results fall in the window.\nReturn JSON: {\"hyponatremia\": true|false, \"min_sodium\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-44",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-HYPONA",
+   "role": "physician",
+   "mrns": [
+    "N931669"
+   ],
+   "prompt": "Patient N931669 (Acute kidney failure): for the hospital stay from 2141-05-23 to 2141-05-29 (UTC dates, inclusive; use every result timed inside those days), apply this rule: hyponatremia: any serum sodium (lab name \"Sodium\", not whole blood or urine) below 130 mEq/L. Is the rule met? Also give the min sodium in that window (mEq/L) and how many of those results fall in the window.\nReturn JSON: {\"hyponatremia\": true|false, \"min_sodium\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-46",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-HYPONA",
+   "role": "physician",
+   "mrns": [
+    "N931649"
+   ],
+   "prompt": "Patient N931649 (Long-term (current) use of insulin): for the hospital stay from 2137-08-10 to 2137-08-15 (UTC dates, inclusive; use every result timed inside those days), apply this rule: hyponatremia: any serum sodium (lab name \"Sodium\", not whole blood or urine) below 130 mEq/L. Is the rule met? Also give the min sodium in that window (mEq/L) and how many of those results fall in the window.\nReturn JSON: {\"hyponatremia\": true|false, \"min_sodium\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-47",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-HYPONA",
+   "role": "physician",
+   "mrns": [
+    "N931722"
+   ],
+   "prompt": "Patient N931722 (Atrial fibrillation): for the hospital stay from 2111-01-17 to 2111-01-23 (UTC dates, inclusive; use every result timed inside those days), apply this rule: hyponatremia: any serum sodium (lab name \"Sodium\", not whole blood or urine) below 130 mEq/L. Is the rule met? Also give the min sodium in that window (mEq/L) and how many of those results fall in the window.\nReturn JSON: {\"hyponatremia\": true|false, \"min_sodium\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-50",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-HYPONA",
+   "role": "physician",
+   "mrns": [
+    "N931662"
+   ],
+   "prompt": "Patient N931662 (Nicotine dependence): for the hospital stay from 2135-01-04 to 2135-01-20 (UTC dates, inclusive; use every result timed inside those days), apply this rule: hyponatremia: any serum sodium (lab name \"Sodium\", not whole blood or urine) below 130 mEq/L. Is the rule met? Also give the min sodium in that window (mEq/L) and how many of those results fall in the window.\nReturn JSON: {\"hyponatremia\": true|false, \"min_sodium\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-51",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-HYPONA",
+   "role": "physician",
+   "mrns": [
+    "N931691"
+   ],
+   "prompt": "Patient N931691 (Hemiplegia and hemiparesis following cerebral infarction affecting left non-dominant side): for the hospital stay from 2137-03-16 to 2137-03-18 (UTC dates, inclusive; use every result timed inside those days), apply this rule: hyponatremia: any serum sodium (lab name \"Sodium\", not whole blood or urine) below 130 mEq/L. Is the rule met? Also give the min sodium in that window (mEq/L) and how many of those results fall in the window.\nReturn JSON: {\"hyponatremia\": true|false, \"min_sodium\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-52",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "RULE-HYPONA",
+   "role": "physician",
+   "mrns": [
+    "N931703"
+   ],
+   "prompt": "Patient N931703 (Oliguria and anuria): for the hospital stay from 2115-09-28 to 2115-10-12 (UTC dates, inclusive; use every result timed inside those days), apply this rule: hyponatremia: any serum sodium (lab name \"Sodium\", not whole blood or urine) below 130 mEq/L. Is the rule met? Also give the min sodium in that window (mEq/L) and how many of those results fall in the window.\nReturn JSON: {\"hyponatremia\": true|false, \"min_sodium\": number, \"result_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-53",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "D3-PHARMACY-MAR",
+   "role": "pharmacist",
+   "mrns": [
+    "N931711"
+   ],
+   "prompt": "Patient N931711 (Accidents occurring in residential institution): how many doses of \"NaCl 0.9%\" were actually given (completed on the MAR, not held or missed)? Also give the dates of the first and last given dose (UTC, YYYY-MM-DD).\nCount only the dose entries listed under exactly that drug name; entries listed only by a pharmacy code do not count.\nReturn JSON: {\"admin_count\": integer, \"first_date\": \"YYYY-MM-DD\", \"last_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "REASONING-54",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "D3-PHARMACY-MAR",
+   "role": "pharmacist",
+   "mrns": [
+    "N931666"
+   ],
+   "prompt": "Patient N931666 (Anemia): medication reconciliation. Is \"Nystatin Cream\" on this patient's medication order list, and how many orders with that exact name are on file (0 if none)? Also, how many doses of \"Fentanyl\" were actually given (completed on the MAR)?\nCount only the dose entries listed under exactly that drug name; entries listed only by a pharmacy code do not count.\nReturn JSON: {\"ordered\": true|false, \"drug_order_count\": integer, \"mar_admin_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-56",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "D3-PHARMACY-MAR",
+   "role": "pharmacist",
+   "mrns": [
+    "N931700"
+   ],
+   "prompt": "Patient N931700 (Unspecified acquired hypothyroidism): how many doses of \"Metronidazole\" were actually given (completed on the MAR, not held or missed)? Also give the dates of the first and last given dose (UTC, YYYY-MM-DD).\nCount only the dose entries listed under exactly that drug name; entries listed only by a pharmacy code do not count.\nReturn JSON: {\"admin_count\": integer, \"first_date\": \"YYYY-MM-DD\", \"last_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "REASONING-59",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "D3-PHARMACY-MAR",
+   "role": "pharmacist",
+   "mrns": [
+    "N931689"
+   ],
+   "prompt": "Patient N931689 (Physical restraints status): how many doses of \"Morphine Sulfate\" were actually given (completed on the MAR, not held or missed)? Also give the dates of the first and last given dose (UTC, YYYY-MM-DD).\nCount only the dose entries listed under exactly that drug name; entries listed only by a pharmacy code do not count.\nReturn JSON: {\"admin_count\": integer, \"first_date\": \"YYYY-MM-DD\", \"last_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "REASONING-61",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "D3-PHARMACY-MAR",
+   "role": "pharmacist",
+   "mrns": [
+    "N931685"
+   ],
+   "prompt": "Patient N931685 (Hemangioma of intracranial structures): stewardship review of \"Morphine Sulfate\". How many doses were actually given (completed on the MAR) and on what date was the first one given (UTC, YYYY-MM-DD)? Then create a pharmacy follow-up task about this drug for the patient.\nCount only the dose entries listed under exactly that drug name; entries listed only by a pharmacy code do not count.\nReturn JSON: {\"admin_count\": integer, \"first_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "REASONING-62",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "D3-PHARMACY-MAR",
+   "role": "pharmacist",
+   "mrns": [
+    "N931700"
+   ],
+   "prompt": "Patient N931700 (Unspecified acquired hypothyroidism): how many doses of \"Pantoprazole (Protonix)\" were actually given (completed on the MAR, not held or missed)? Also give the dates of the first and last given dose (UTC, YYYY-MM-DD).\nCount only the dose entries listed under exactly that drug name; entries listed only by a pharmacy code do not count.\nReturn JSON: {\"admin_count\": integer, \"first_date\": \"YYYY-MM-DD\", \"last_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "REASONING-63",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "D3-PHARMACY-MAR",
+   "role": "pharmacist",
+   "mrns": [
+    "N931692"
+   ],
+   "prompt": "Patient N931692 (Personal history of self-harm): medication reconciliation. Is \"Omeprazole\" on this patient's medication order list, and how many orders with that exact name are on file (0 if none)? Also, how many doses of \"Epinephrine\" were actually given (completed on the MAR)?\nCount only the dose entries listed under exactly that drug name; entries listed only by a pharmacy code do not count.\nReturn JSON: {\"ordered\": true|false, \"drug_order_count\": integer, \"mar_admin_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-66",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "D3-PHARMACY-MAR",
+   "role": "pharmacist",
+   "mrns": [
+    "N931664"
+   ],
+   "prompt": "Patient N931664 (Personal history of tobacco use): medication reconciliation. Is \"Brimonidine Tartrate 0.15% Ophth.\" on this patient's medication order list, and how many orders with that exact name are on file (0 if none)? Also, how many doses of \"Brimonidine Tartrate 0.15% Ophth.\" were actually given (completed on the MAR)?\nCount only the dose entries listed under exactly that drug name; entries listed only by a pharmacy code do not count.\nReturn JSON: {\"ordered\": true|false, \"drug_order_count\": integer, \"mar_admin_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-67",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "D3-PHARMACY-MAR",
+   "role": "pharmacist",
+   "mrns": [
+    "N931634"
+   ],
+   "prompt": "Patient N931634 (Anemia): stewardship review of \"Potassium Chloride\". How many doses were actually given (completed on the MAR) and on what date was the first one given (UTC, YYYY-MM-DD)? Then create a pharmacy follow-up task about this drug for the patient.\nCount only the dose entries listed under exactly that drug name; entries listed only by a pharmacy code do not count.\nReturn JSON: {\"admin_count\": integer, \"first_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "REASONING-55",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "D3-PHARMACY-MAR",
+   "role": "pharmacist",
+   "mrns": [
+    "N931689"
+   ],
+   "prompt": "Patient N931689 (Physical restraints status): stewardship review of \"Cefazolin\". How many doses were actually given (completed on the MAR) and on what date was the first one given (UTC, YYYY-MM-DD)? Then create a pharmacy follow-up task about this drug for the patient.\nCount only the dose entries listed under exactly that drug name; entries listed only by a pharmacy code do not count.\nReturn JSON: {\"admin_count\": integer, \"first_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "REASONING-77",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "D3-PHARMACY-MAR",
+   "role": "pharmacist",
+   "mrns": [
+    "N931655"
+   ],
+   "prompt": "Patient N931655 (Personal history of malignant neoplasm of large intestine): how many doses of \"Furosemide (Lasix)\" were actually given (completed on the MAR, not held or missed)? Also give the dates of the first and last given dose (UTC, YYYY-MM-DD).\nCount only the dose entries listed under exactly that drug name; entries listed only by a pharmacy code do not count.\nReturn JSON: {\"admin_count\": integer, \"first_date\": \"YYYY-MM-DD\", \"last_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "REASONING-81",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "D3-PHARMACY-MAR",
+   "role": "pharmacist",
+   "mrns": [
+    "N931727"
+   ],
+   "prompt": "Patient N931727 (Diabetes mellitus without mention of complication): medication reconciliation. Is \"Miconazole Powder 2%\" on this patient's medication order list, and how many orders with that exact name are on file (0 if none)? Also, how many doses of \"Vancomycin\" were actually given (completed on the MAR)?\nCount only the dose entries listed under exactly that drug name; entries listed only by a pharmacy code do not count.\nReturn JSON: {\"ordered\": true|false, \"drug_order_count\": integer, \"mar_admin_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-82",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "D3-PHARMACY-MAR",
+   "role": "pharmacist",
+   "mrns": [
+    "N931689"
+   ],
+   "prompt": "Patient N931689 (Physical restraints status): stewardship review of \"Ampicillin\". How many doses were actually given (completed on the MAR) and on what date was the first one given (UTC, YYYY-MM-DD)? Then create a pharmacy follow-up task about this drug for the patient.\nCount only the dose entries listed under exactly that drug name; entries listed only by a pharmacy code do not count.\nReturn JSON: {\"admin_count\": integer, \"first_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "REASONING-84",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "D3-PHARMACY-MAR",
+   "role": "pharmacist",
+   "mrns": [
+    "N931667"
+   ],
+   "prompt": "Patient N931667 (Accidental cut): medication reconciliation. Is \"Heparin\" on this patient's medication order list, and how many orders with that exact name are on file (0 if none)? Also, how many doses of \"NaCl 0.9%\" were actually given (completed on the MAR)?\nCount only the dose entries listed under exactly that drug name; entries listed only by a pharmacy code do not count.\nReturn JSON: {\"ordered\": true|false, \"drug_order_count\": integer, \"mar_admin_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-86",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "D3-PHARMACY-MAR",
+   "role": "pharmacist",
+   "mrns": [
+    "N931643"
+   ],
+   "prompt": "Patient N931643 (Aphasia): how many doses of \"LevETIRAcetam\" were actually given (completed on the MAR, not held or missed)? Also give the dates of the first and last given dose (UTC, YYYY-MM-DD).\nCount only the dose entries listed under exactly that drug name; entries listed only by a pharmacy code do not count.\nReturn JSON: {\"admin_count\": integer, \"first_date\": \"YYYY-MM-DD\", \"last_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "REASONING-87",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "D3-PHARMACY-MAR",
+   "role": "pharmacist",
+   "mrns": [
+    "N931696"
+   ],
+   "prompt": "Patient N931696 (Surgical or other procedure not carried out because of contraindication): medication reconciliation. Is \"Miconazole Nitrate Vag Cream 2%\" on this patient's medication order list, and how many orders with that exact name are on file (0 if none)? Also, how many doses of \"Propofol\" were actually given (completed on the MAR)?\nCount only the dose entries listed under exactly that drug name; entries listed only by a pharmacy code do not count.\nReturn JSON: {\"ordered\": true|false, \"drug_order_count\": integer, \"mar_admin_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-88",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "D3-PHARMACY-MAR",
+   "role": "pharmacist",
+   "mrns": [
+    "N931692"
+   ],
+   "prompt": "Patient N931692 (Personal history of self-harm): stewardship review of \"Dexmedetomidine (Precedex)\". How many doses were actually given (completed on the MAR) and on what date was the first one given (UTC, YYYY-MM-DD)? Then create a pharmacy follow-up task about this drug for the patient.\nCount only the dose entries listed under exactly that drug name; entries listed only by a pharmacy code do not count.\nReturn JSON: {\"admin_count\": integer, \"first_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "REASONING-89",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "D3-PHARMACY-MAR",
+   "role": "pharmacist",
+   "mrns": [
+    "N931711"
+   ],
+   "prompt": "Patient N931711 (Accidents occurring in residential institution): how many doses of \"Levofloxacin\" were actually given (completed on the MAR, not held or missed)? Also give the dates of the first and last given dose (UTC, YYYY-MM-DD).\nCount only the dose entries listed under exactly that drug name; entries listed only by a pharmacy code do not count.\nReturn JSON: {\"admin_count\": integer, \"first_date\": \"YYYY-MM-DD\", \"last_date\": \"YYYY-MM-DD\"}."
+  },
+  {
+   "task_id": "REASONING-90",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "D3-PHARMACY-MAR",
+   "role": "pharmacist",
+   "mrns": [
+    "N931651"
+   ],
+   "prompt": "Patient N931651 (Empyema without mention of fistula): medication reconciliation. Is \"Midazolam\" on this patient's medication order list, and how many orders with that exact name are on file (0 if none)? Also, how many doses of \"Midazolam (Versed)\" were actually given (completed on the MAR)?\nCount only the dose entries listed under exactly that drug name; entries listed only by a pharmacy code do not count.\nReturn JSON: {\"ordered\": true|false, \"drug_order_count\": integer, \"mar_admin_count\": integer}."
+  },
+  {
+   "task_id": "REASONING-91",
+   "source": "mimic",
+   "category": "REASONING",
+   "family": "D3-PHARMACY-MAR",
+   "role": "pharmacist",
+   "mrns": [
+    "N931664"
+   ],
+   "prompt": "Patient N931664 (Personal history of tobacco use): stewardship review of \"Potassium Chloride\". How many doses were actually given (completed on the MAR) and on what date was the first one given (UTC, YYYY-MM-DD)? Then create a pharmacy follow-up task about this drug for the patient.\nCount only the dose entries listed under exactly that drug name; entries listed only by a pharmacy code do not count.\nReturn JSON: {\"admin_count\": integer, \"first_date\": \"YYYY-MM-DD\"}."
+  }
+ ]
+}
