@@ -747,7 +747,7 @@ p code, li code {
     <section class="dashed-card">
       <h2 class="section-h2">Evaluating across 400 held-out and external clinical tasks</h2>
       <p>
-        To test whether letting agents redesign their own clinical software generalizes across unseen workflows, external benchmarks, and model families, we evaluated nine frontier models head-to-head on GUI Health Record vs. Agent Health Record across MIMIC-IV-Agent (150 held-out tasks spanning EHR, Medical Imaging / Radiology, 12-Lead ECG, Pharmacy, Labs, Coding, and Insurance / Payer), plus two external clinical benchmarks: Health-CUA (150 tasks) and PhysicianBench (100 tasks). On MIMIC-IV-Agent, all nine models improved substantially on AHR, raising strict task success by +6.7 to +56.7 percentage points (reaching 82.0% to 94.0% strict pass and 91.2% to 96.9% completion) while accelerating execution by 2.7&times; to 11.8&times;. Gains transferred directly to external benchmarks without adding any new tools, lifting Health-CUA strict success by +16.0 to +66.7 pp and PhysicianBench completion by +13.0 to +51.0 pp.
+        To test whether letting agents redesign their own clinical software generalizes across unseen workflows, external benchmarks, and model families, we evaluated all nine frontier models head-to-head on GUI Health Record vs. Agent Health Record across 400 clinical tasks (7,200 paired runs): MIMIC-IV-Agent (150 held-out tasks spanning EHR, Medical Imaging / Radiology, 12-Lead ECG, Pharmacy, Labs, Coding, and Insurance / Payer, graded deterministically), plus two external clinical benchmarks graded with a blinded Hybrid FHIR-Grounded Neon Judge: Health-CUA (150 tasks) and PhysicianBench (100 tasks). On MIMIC-IV-Agent, all nine models improved substantially on AHR, raising the nine-model average strict pass rate from 64.8% to 89.7% (+24.9 pp; individual gains +6.7 to +56.7 pp) and completion from 74.7% to 94.6% while accelerating execution by 2.7&times; to 11.8&times;. Gains transferred directly to external benchmarks without adding any new tools, lifting the nine-model average pass rate from 57.0% to 80.8% (+23.8 pp; completion 70.9% to 91.8%) on Health-CUA and from 44.4% to 68.9% (+24.4 pp; completion 64.3% to 83.8%) on PhysicianBench.
       </p>
 
       <div class="chart-card">
@@ -826,89 +826,131 @@ p code, li code {
           </div>
           <div class="p3-box"><div class="p3-title">B. Health-CUA (150 · Pass %)</div>
           <div class="p3-row">
-            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Neon</span><span><span style="color:#FF0A23;">3%</span> &rarr; <span style="color:#84C6FA;">70%</span></span></div>
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Opus 5.5</span><span><span style="color:#FF0A23;">97%</span> &rarr; <span style="color:#84C6FA;">99%</span></span></div>
             <div class="p3-bars">
-              <div class="p3-track"><div class="p3-fill-ghr" style="width:3.3%;"></div></div>
-              <div class="p3-track"><div class="p3-fill-ahr" style="width:70.0%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:96.7%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:98.7%;"></div></div>
             </div>
           </div>
           <div class="p3-row">
-            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6.2 Sol</span><span><span style="color:#FF0A23;">3%</span> &rarr; <span style="color:#84C6FA;">68%</span></span></div>
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Fable 5.2</span><span><span style="color:#FF0A23;">95%</span> &rarr; <span style="color:#84C6FA;">97%</span></span></div>
             <div class="p3-bars">
-              <div class="p3-track"><div class="p3-fill-ghr" style="width:3.4%;"></div></div>
-              <div class="p3-track"><div class="p3-fill-ahr" style="width:67.8%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:95.3%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:97.3%;"></div></div>
             </div>
           </div>
           <div class="p3-row">
-            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6.2 Astra</span><span><span style="color:#FF0A23;">5%</span> &rarr; <span style="color:#84C6FA;">67%</span></span></div>
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Sonnet 5.5</span><span><span style="color:#FF0A23;">94%</span> &rarr; <span style="color:#84C6FA;">94%</span></span></div>
             <div class="p3-bars">
-              <div class="p3-track"><div class="p3-fill-ghr" style="width:5.3%;"></div></div>
-              <div class="p3-track"><div class="p3-fill-ahr" style="width:66.7%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:94.0%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:94.0%;"></div></div>
             </div>
           </div>
           <div class="p3-row">
-            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6 Luna</span><span><span style="color:#FF0A23;">3%</span> &rarr; <span style="color:#84C6FA;">62%</span></span></div>
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Neon</span><span><span style="color:#FF0A23;">24%</span> &rarr; <span style="color:#84C6FA;">94%</span></span></div>
+            <div class="p3-bars">
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:24.0%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:94.0%;"></div></div>
+            </div>
+          </div>
+          <div class="p3-row">
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6.2 Astra</span><span><span style="color:#FF0A23;">84%</span> &rarr; <span style="color:#84C6FA;">86%</span></span></div>
+            <div class="p3-bars">
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:84.0%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:86.0%;"></div></div>
+            </div>
+          </div>
+          <div class="p3-row">
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6.2 Sol</span><span><span style="color:#FF0A23;">84%</span> &rarr; <span style="color:#84C6FA;">85%</span></span></div>
+            <div class="p3-bars">
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:84.0%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:85.3%;"></div></div>
+            </div>
+          </div>
+          <div class="p3-row">
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Hydrogen</span><span><span style="color:#FF0A23;">30%</span> &rarr; <span style="color:#84C6FA;">74%</span></span></div>
+            <div class="p3-bars">
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:30.0%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:74.0%;"></div></div>
+            </div>
+          </div>
+          <div class="p3-row">
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6 Luna</span><span><span style="color:#FF0A23;">3%</span> &rarr; <span style="color:#84C6FA;">67%</span></span></div>
             <div class="p3-bars">
               <div class="p3-track"><div class="p3-fill-ghr" style="width:2.7%;"></div></div>
-              <div class="p3-track"><div class="p3-fill-ahr" style="width:62.0%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:67.3%;"></div></div>
             </div>
           </div>
           <div class="p3-row">
-            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Hydrogen</span><span><span style="color:#FF0A23;">2%</span> &rarr; <span style="color:#84C6FA;">42%</span></span></div>
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Carbon</span><span><span style="color:#FF0A23;">3%</span> &rarr; <span style="color:#84C6FA;">31%</span></span></div>
             <div class="p3-bars">
-              <div class="p3-track"><div class="p3-fill-ghr" style="width:2.0%;"></div></div>
-              <div class="p3-track"><div class="p3-fill-ahr" style="width:42.0%;"></div></div>
-            </div>
-          </div>
-          <div class="p3-row">
-            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Carbon</span><span><span style="color:#FF0A23;">1%</span> &rarr; <span style="color:#84C6FA;">17%</span></span></div>
-            <div class="p3-bars">
-              <div class="p3-track"><div class="p3-fill-ghr" style="width:1.3%;"></div></div>
-              <div class="p3-track"><div class="p3-fill-ahr" style="width:17.3%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:2.7%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:30.7%;"></div></div>
             </div>
           </div>
           </div>
-          <div class="p3-box"><div class="p3-title">C. PhysicianBench (100 · Comp %)</div>
+          <div class="p3-box"><div class="p3-title">C. PhysicianBench (100 · Pass %)</div>
           <div class="p3-row">
-            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Neon</span><span><span style="color:#FF0A23;">43%</span> &rarr; <span style="color:#84C6FA;">73%</span></span></div>
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Opus 5.5</span><span><span style="color:#FF0A23;">83%</span> &rarr; <span style="color:#84C6FA;">88%</span></span></div>
             <div class="p3-bars">
-              <div class="p3-track"><div class="p3-fill-ghr" style="width:43.2%;"></div></div>
-              <div class="p3-track"><div class="p3-fill-ahr" style="width:72.7%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:83.0%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:88.0%;"></div></div>
             </div>
           </div>
           <div class="p3-row">
-            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Carbon</span><span><span style="color:#FF0A23;">21%</span> &rarr; <span style="color:#84C6FA;">72%</span></span></div>
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Fable 5.2</span><span><span style="color:#FF0A23;">94%</span> &rarr; <span style="color:#84C6FA;">86%</span></span></div>
             <div class="p3-bars">
-              <div class="p3-track"><div class="p3-fill-ghr" style="width:20.8%;"></div></div>
-              <div class="p3-track"><div class="p3-fill-ahr" style="width:71.8%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:94.0%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:86.0%;"></div></div>
             </div>
           </div>
           <div class="p3-row">
-            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Hydrogen</span><span><span style="color:#FF0A23;">37%</span> &rarr; <span style="color:#84C6FA;">70%</span></span></div>
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Hydrogen</span><span><span style="color:#FF0A23;">20%</span> &rarr; <span style="color:#84C6FA;">84%</span></span></div>
             <div class="p3-bars">
-              <div class="p3-track"><div class="p3-fill-ghr" style="width:37.3%;"></div></div>
-              <div class="p3-track"><div class="p3-fill-ahr" style="width:70.1%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:20.0%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:84.0%;"></div></div>
             </div>
           </div>
           <div class="p3-row">
-            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6.2 Astra</span><span><span style="color:#FF0A23;">46%</span> &rarr; <span style="color:#84C6FA;">60%</span></span></div>
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6.2 Astra</span><span><span style="color:#FF0A23;">59%</span> &rarr; <span style="color:#84C6FA;">67%</span></span></div>
             <div class="p3-bars">
-              <div class="p3-track"><div class="p3-fill-ghr" style="width:45.9%;"></div></div>
-              <div class="p3-track"><div class="p3-fill-ahr" style="width:59.7%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:59.0%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:67.0%;"></div></div>
             </div>
           </div>
           <div class="p3-row">
-            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6.2 Sol</span><span><span style="color:#FF0A23;">46%</span> &rarr; <span style="color:#84C6FA;">58%</span></span></div>
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6.2 Sol</span><span><span style="color:#FF0A23;">50%</span> &rarr; <span style="color:#84C6FA;">67%</span></span></div>
             <div class="p3-bars">
-              <div class="p3-track"><div class="p3-fill-ghr" style="width:45.5%;"></div></div>
-              <div class="p3-track"><div class="p3-fill-ahr" style="width:58.5%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:50.0%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:67.0%;"></div></div>
             </div>
           </div>
           <div class="p3-row">
-            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6 Luna</span><span><span style="color:#FF0A23;">32%</span> &rarr; <span style="color:#84C6FA;">51%</span></span></div>
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Sonnet 5.5</span><span><span style="color:#FF0A23;">60%</span> &rarr; <span style="color:#84C6FA;">66%</span></span></div>
             <div class="p3-bars">
-              <div class="p3-track"><div class="p3-fill-ghr" style="width:32.4%;"></div></div>
-              <div class="p3-track"><div class="p3-fill-ahr" style="width:50.7%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:60.0%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:66.0%;"></div></div>
+            </div>
+          </div>
+          <div class="p3-row">
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Neon</span><span><span style="color:#FF0A23;">20%</span> &rarr; <span style="color:#84C6FA;">60%</span></span></div>
+            <div class="p3-bars">
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:20.0%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:60.0%;"></div></div>
+            </div>
+          </div>
+          <div class="p3-row">
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Carbon</span><span><span style="color:#FF0A23;">6%</span> &rarr; <span style="color:#84C6FA;">52%</span></span></div>
+            <div class="p3-bars">
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:6.0%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:52.0%;"></div></div>
+            </div>
+          </div>
+          <div class="p3-row">
+            <div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6 Luna</span><span><span style="color:#FF0A23;">8%</span> &rarr; <span style="color:#84C6FA;">50%</span></span></div>
+            <div class="p3-bars">
+              <div class="p3-track"><div class="p3-fill-ghr" style="width:8.0%;"></div></div>
+              <div class="p3-track"><div class="p3-fill-ahr" style="width:50.0%;"></div></div>
             </div>
           </div>
           </div>
