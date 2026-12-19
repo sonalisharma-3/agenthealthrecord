@@ -457,21 +457,6 @@ a { color: #3b76e5; }
             <a href="https://gui-health-record.web.app" target="_blank" rel="noopener" class="hero-btn primary" style="white-space:nowrap;">Launch Live Demo &rarr;</a>
           </div>
         </div>
-
-        <div class="thumb-strip">
-          <button class="thumb-card active" id="thumb-0" onclick="selectArtifact(0)">
-            <img src="EHR.png" alt="EHR" />
-            <div><div class="tc-name">Electronic Health Record</div></div>
-          </button>
-          <button class="thumb-card" id="thumb-1" onclick="selectArtifact(1)">
-            <img src="Radiology.png" alt="PACS" />
-            <div><div class="tc-name">PACS Radiology Viewer</div></div>
-          </button>
-          <button class="thumb-card" id="thumb-2" onclick="selectArtifact(2)">
-            <img src="WSI Pathology.png" alt="WSI Pathology" />
-            <div><div class="tc-name">WSI Pathology Viewer</div></div>
-          </button>
-        </div>
       </div>
     </section>
     <section class="dashed-card">
@@ -580,7 +565,6 @@ a { color: #3b76e5; }
       curArtifact = idx;
       const a = ARTIFACTS[idx];
       document.querySelectorAll('.app-tab').forEach((el, i) => el.classList.toggle('active', i === idx));
-      document.querySelectorAll('.thumb-card').forEach((el, i) => el.classList.toggle('active', i === idx));
       document.getElementById('stage-route').textContent = a.route;
       const img = document.getElementById('stage-img');
       img.src = a.src;
