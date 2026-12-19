@@ -370,52 +370,33 @@ p code, li code {
     
 
   
-    /* Cinematic MacBook Terminal Splash Intro */
-    #intro-splash {
-      position: fixed; inset: 0; z-index: 9999;
-      background: radial-gradient(circle at 50% 42%, #171c2c 0%, #090b10 100%);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      transition: opacity 0.65s ease, visibility 0.65s ease;
+    /* Smooth In-Place Hero Morph Intro (Zero Fullscreen Blocker) */
+    body.intro-active .authors,
+    body.intro-active .affils,
+    body.intro-active .hero-actions-wrap {
+      opacity: 0;
+      transform: translateY(6px);
     }
-    #intro-splash.done { opacity: 0; visibility: hidden; pointer-events: none; }
-    .splash-mac {
-      width: min(740px, 88vw);
-      transform: scale(0.92);
-      transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    body.intro-active .top-nav,
+    body.intro-active .intro-above-vid,
+    body.intro-active .video-section,
+    body.intro-active main {
+      opacity: 0;
+      transform: translateY(10px);
     }
-    .splash-mac.zoom-in { transform: scale(1.14); }
-    .splash-mac.zoom-through { transform: scale(3.4); opacity: 0; transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.55s ease; }
-    .sm-lid {
-      background: #14161c; border-radius: 20px 20px 6px 6px; padding: 14px 14px 12px;
-      box-shadow: 0 36px 90px rgba(0,0,0,0.65), inset 0 0 0 1.5px #2e3342;
+    .authors, .affils, .hero-actions-wrap {
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .sm-screen {
-      background: #0b0e14; border-radius: 8px; aspect-ratio: 16 / 10;
-      padding: 18px 22px; display: flex; flex-direction: column;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-      color: #e2e8f0; overflow: hidden;
+    .top-nav, .intro-above-vid, .video-section, main {
+      transition: opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.1s, transform 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
     }
-    .sm-topbar { display: flex; align-items: center; gap: 7px; margin-bottom: 22px; }
-    .sm-dot { width: 10px; height: 10px; border-radius: 50%; }
-    .sm-dot.r { background: #ff5f56; } .sm-dot.y { background: #ffbd2e; } .sm-dot.g { background: #27c93f; }
-    .sm-title { margin-left: 8px; font-size: 0.74rem; color: #64748b; }
-    .sm-line { font-size: clamp(0.95rem, 2vw, 1.32rem); line-height: 1.65; }
-    .sm-prompt { color: #85B5FF; font-weight: 700; margin-right: 8px; }
-    .sm-cursor { display: inline-block; width: 9px; height: 1.1em; background: #85B5FF; vertical-align: -2px; animation: blink 0.8s infinite; }
-    @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
-    .sm-sub { margin-top: 14px; font-size: 0.88rem; color: #4ade80; opacity: 0; transition: opacity 0.35s ease; }
-    .sm-sub.show { opacity: 1; }
-    .sm-base {
-      height: 14px; width: 112%; margin-left: -6%;
-      background: linear-gradient(180deg, #94a3b8 0%, #64748b 65%, #334155 100%);
-      border-radius: 2px 2px 14px 14px;
+    .hero-term-window {
+      transition: transform 0.68s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.68s ease;
     }
-    .sm-skip {
-      position: absolute; bottom: 26px; right: 28px;
-      background: rgba(255,255,255,0.08); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.16);
-      padding: 7px 16px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    body.intro-active .hero-term-window {
+      transform: translateY(5vh) scale(1.035);
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.11);
     }
-    .sm-skip:hover { background: rgba(255,255,255,0.16); color: #fff; }
 
   
     .fig-panel {
@@ -473,36 +454,6 @@ p code, li code {
 </head>
 <body>
 
-  <div id="intro-splash">
-    <div class="splash-mac" id="splash-mac">
-      <div class="sm-lid">
-        <div class="sm-screen">
-          <div class="sm-topbar">
-            <span class="sm-dot r"></span><span class="sm-dot y"></span><span class="sm-dot g"></span>
-            <span class="sm-title">clinical-workstation - zsh</span>
-          </div>
-          <div style="margin-bottom:14px;text-align:center;">
-            <svg class="cute-bot" width="52" height="52" viewBox="0 0 48 48" fill="none">
-              <line x1="24" y1="5" x2="24" y2="12" stroke="#85B5FF" stroke-width="2.6" stroke-linecap="round"/>
-              <circle cx="24" cy="4.5" r="3" fill="#85B5FF"/>
-              <rect x="8" y="12" width="32" height="24" rx="8" fill="#172038" stroke="#85B5FF" stroke-width="2.4"/>
-              <circle class="bot-eye" cx="18" cy="23" r="2.8" fill="#85B5FF"/>
-              <circle class="bot-eye" cx="30" cy="23" r="2.8" fill="#85B5FF"/>
-              <path d="M19 30c2 2 8 2 10 0" stroke="#85B5FF" stroke-width="2.2" stroke-linecap="round"/>
-              <rect x="4" y="20" width="4" height="8" rx="2" fill="#85B5FF"/>
-              <rect x="40" y="20" width="4" height="8" rx="2" fill="#85B5FF"/>
-            </svg>
-          </div>
-          <div class="sm-line"><span class="sm-prompt">&gt;</span><span id="sm-typed"></span><span class="sm-cursor"></span></div>
-          
-        </div>
-      </div>
-      <div class="sm-base"></div>
-    </div>
-    <button class="sm-skip" onclick="finishSplash()">Skip &rarr;</button>
-  </div>
-
-  
 <header class="top-nav" id="overview">
   <div class="top-nav-inner">
     <nav class="nav-pills">
@@ -537,14 +488,15 @@ p code, li code {
         </div>
         <h1 class="hero-title"><span class="hero-prompt">&gt;</span>Letting Agents Redesign EHR &amp; Clinical Software<span class="hero-cursor"></span></h1>
         <div class="authors">
-          Sonali Sharma<sup>1</sup> &middot; Jake Silberg<sup>1</sup> &middot; Ahmed Alaa<sup>2,3</sup> &middot; Curtis Langlotz<sup>1</sup> &middot; James Zou<sup>1</sup>
+          Sonali Sharma<sup>1</sup> &middot; Jake Silberg<sup>1</sup> &middot; Ahmed Alaa<sup>2,3</sup> &middot; Leo A. Celi<sup>4</sup> &middot; Curtis P. Langlotz<sup>1</sup> &middot; James Zou<sup>1</sup>
         </div>
         <div class="affils">
           <sup>1</sup>Stanford University &nbsp;&nbsp;|&nbsp;&nbsp;
           <sup>2</sup>University of California, Berkeley &nbsp;&nbsp;|&nbsp;&nbsp;
-          <sup>3</sup>University of California, San Francisco
+          <sup>3</sup>University of California, San Francisco &nbsp;&nbsp;|&nbsp;&nbsp;
+          <sup>4</sup>Massachusetts Institute of Technology
         </div>
-        <div style="margin-top:22px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+        <div class="hero-actions-wrap" style="margin-top:22px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
           <span class="hero-btn" style="cursor:default;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg> arXiv Paper</span>
           <a href="https://github.com/sonalisharma-3/agent-health-record-complete" target="_blank" rel="noopener" class="hero-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> Code, Traces &amp; Figures</a>
           <a href="https://healthcarearena.web.app" target="_blank" rel="noopener" class="hero-btn primary"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> View Healthcare Arena</a>
@@ -1219,37 +1171,30 @@ p code, li code {
         hc.classList.add('run-blink');
       }
     }
-    function finishSplash() {
-      const sp = document.getElementById('intro-splash');
-      if (sp && !sp.classList.contains('done')) {
-        sp.classList.add('done');
-        startHeroCursorBlink();
-      }
-    }
     (function() {
-      const sp = document.getElementById('intro-splash');
-      const mac = document.getElementById('splash-mac');
-      const typed = document.getElementById('sm-typed');
-      
+      const heroTitle = document.querySelector('.hero-title');
       const navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
       const isReload = navEntry ? navEntry.type === 'reload' : false;
       const fromOverviewLink = window.location.hash === '#overview';
-      if (!sp || (fromOverviewLink && !isReload)) {
-        if (sp) sp.style.display = 'none';
+      if (!heroTitle || (fromOverviewLink && !isReload)) {
         startHeroCursorBlink();
         return;
       }
-      const phrase = "Letting Agents Redesign Clinical Software";
-      setTimeout(() => mac.classList.add('zoom-in'), 120);
+      document.body.classList.add('intro-active');
+      const fullText = "Letting Agents Redesign EHR & Clinical Software";
+      heroTitle.innerHTML = '<span class="hero-prompt">&gt;</span><span id="hero-typed"></span><span class="hero-cursor"></span>';
+      const typed = document.getElementById('hero-typed');
       let i = 0;
       const iv = setInterval(() => {
-        typed.textContent = phrase.slice(0, ++i);
-        if (i >= phrase.length) {
+        typed.textContent = fullText.slice(0, ++i);
+        if (i >= fullText.length) {
           clearInterval(iv);
-                    setTimeout(() => mac.classList.add('zoom-through'), 450);
-          setTimeout(finishSplash, 950);
+          setTimeout(() => {
+            document.body.classList.remove('intro-active');
+            startHeroCursorBlink();
+          }, 180);
         }
-      }, 36);
+      }, 20);
     })();
   </script>
 
