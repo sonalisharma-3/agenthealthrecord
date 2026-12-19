@@ -919,109 +919,83 @@ p code, li code {
       </script>
     </section>
 
-    <!-- Cross-Model Tool Attribution (Brief + Donut Charts + Baseline Control) -->
+    <!-- Cross-Model Tool Attribution (Brief + Horizontal Bar Chart) -->
     <section class="dashed-card">
       <h2 class="section-h2">Do agents only call their own tools?</h2>
       <p>
-        No—every designer model relies heavily on tools built by other models, and all five models that did not participate in tool discovery adopt the 78-tool catalog zero-shot. Across the four designers on MIMIC-IV-Agent (7,577 total MCP calls across all 9 models), an average of <strong>79.3%</strong> of calls invoke tools authored by another model (GPT-6.2 Astra 98.3%, Gemini 4 Neon 90.5%, Claude Fable 5.2 89.9%, Claude Opus 5.5 38.7%).
+        No—every designer model relies heavily on tools authored by other models (<strong>79.3%</strong> cross-model calls on average across the four designers on MIMIC-IV-Agent; 7,577 total MCP calls across all 9 models), and all five models that did not participate in tool discovery adopt the 78-tool catalog zero-shot. Because raw cross-model shares depend on how many tools each designer contributed, we compare each designer's own-tool call rate against both its <strong>share of the 78-tool catalog</strong> and the <strong>same-task non-designer baseline</strong> (how often the five models that built no tools call that designer's tools on the exact same tasks). Against catalog share, Opus (+1.0 pp) and Fable (+1.1 pp) sit right at baseline while Neon (&minus;17.4 pp) and Astra (&minus;2.1 pp) fall below it; against task-matched non-designers, all four designers call their own tools slightly <em>less</em> than non-designer peers (&minus;1.5 pp to &minus;7.6 pp), showing no evidence of meaningful self-preference.
       </p>
-      <p>
-        Because raw cross-model shares depend on how many tools each designer contributed, we benchmark each designer's own-tool call rate against two baselines: (1) its <strong>share of the 78-tool catalog</strong> and (2) the <strong>task-matched non-designer baseline</strong>—how often the five models that authored no tools call that designer's tools on the exact same tasks. Against catalog share, Claude Opus 5.5 (+1.0 pp) and Claude Fable 5.2 (+1.1 pp) sit right at baseline while Gemini 4 Neon (&minus;17.4 pp) and GPT-6.2 Astra (&minus;2.1 pp) fall below it; against task-matched non-designer usage, all four designers call their own tools slightly <em>less</em> than non-designer peers (&minus;1.5 pp to &minus;7.6 pp), showing no evidence of meaningful self-preference.
-      </p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:16px;">
-        <div class="p3-box" style="display:flex;align-items:center;gap:20px;padding:18px 20px;">
-          <svg width="118" height="118" viewBox="0 0 42 42" style="flex-shrink:0;">
-            <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#eef2f8" stroke-width="6"></circle>
-            <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#84C6FA" stroke-width="6" stroke-dasharray="79.3 20.7" stroke-dashoffset="25"></circle>
-            <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#FF0A23" stroke-width="6" stroke-dasharray="20.7 79.3" stroke-dashoffset="45.7"></circle>
-            <text x="21" y="20.5" text-anchor="middle" font-size="7.2" font-weight="800" fill="#1d1d1f">79.3%</text>
-            <text x="21" y="26.2" text-anchor="middle" font-size="3.6" font-weight="700" fill="#64748b">other models</text>
-          </svg>
-          <div>
-            <div style="font-weight:800;font-size:0.94rem;color:#1d1d1f;margin-bottom:8px;">Designer Cross-Model Usage</div>
-            <div style="font-size:0.82rem;color:#334155;line-height:1.65;">
-              <div><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#84C6FA;margin-right:6px;"></span><strong>79.3%</strong> Tools built by other models</div>
-              <div><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#FF0A23;margin-right:6px;"></span><strong>20.7%</strong> Self-authored tools</div>
-            </div>
-          </div>
-        </div>
-        <div class="p3-box" style="display:flex;align-items:center;gap:20px;padding:18px 20px;">
-          <svg width="118" height="118" viewBox="0 0 42 42" style="flex-shrink:0;">
-            <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#eef2f8" stroke-width="6"></circle>
-            <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#2563EB" stroke-width="6" stroke-dasharray="60.7 39.3" stroke-dashoffset="25"></circle>
-            <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#84C6FA" stroke-width="6" stroke-dasharray="16.1 83.9" stroke-dashoffset="64.3"></circle>
-            <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#C084FC" stroke-width="6" stroke-dasharray="13.9 86.1" stroke-dashoffset="48.2"></circle>
-            <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#FB7185" stroke-width="6" stroke-dasharray="9.3 90.7" stroke-dashoffset="34.3"></circle>
-            <text x="21" y="20.5" text-anchor="middle" font-size="6.4" font-weight="800" fill="#1d1d1f">7,577</text>
-            <text x="21" y="26.2" text-anchor="middle" font-size="3.5" font-weight="700" fill="#64748b">MCP calls</text>
-          </svg>
-          <div>
-            <div style="font-weight:800;font-size:0.94rem;color:#1d1d1f;margin-bottom:8px;">Calls by Tool Author (All 9 Models)</div>
-            <div style="font-size:0.81rem;color:#334155;line-height:1.55;">
-              <div><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#2563EB;margin-right:6px;"></span><strong>60.7%</strong> Claude Opus 5.5 (47 tools)</div>
-              <div><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#84C6FA;margin-right:6px;"></span><strong>16.1%</strong> Claude Fable 5.2 (7 tools)</div>
-              <div><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#C084FC;margin-right:6px;"></span><strong>13.9%</strong> Gemini 4 Neon (21 tools)</div>
-              <div><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#FB7185;margin-right:6px;"></span><strong>9.3%</strong> GPT-6.2 Astra (3 tools)</div>
-            </div>
-          </div>
-        </div>
-      </div>
 
-      <div class="p3-box" style="margin-top:16px;padding:16px 20px;">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-          <div style="font-weight:800;font-size:0.92rem;color:#1d1d1f;">Self-Call Rate vs. Catalog &amp; Task-Matched Baselines (MIMIC-IV-Agent)</div>
-          <div style="font-size:0.75rem;color:#64748b;">2 cross-model combined tools attributed to primary owner (sensitivity excluding them: &minus;7.6 pp to +2.8 pp vs. non-designers)</div>
+      <div class="p3-box" style="margin-top:16px;padding:18px 20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div style="font-weight:800;font-size:0.94rem;color:#1d1d1f;">Own-Tool Call Rate vs. Catalog &amp; Task-Matched Baselines (MIMIC-IV-Agent · 7,577 MCP Calls)</div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:0.78rem;color:#334155;font-weight:600;">
+            <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#FF0A23;margin-right:5px;vertical-align:-1px;"></span>Designer Own-Tool Calls</span>
+            <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#84C6FA;margin-right:5px;vertical-align:-1px;"></span>Same-Task Non-Designers (5 models)</span>
+            <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#CBD5E1;margin-right:5px;vertical-align:-1px;"></span>Catalog Share (of 78 tools)</span>
+          </div>
         </div>
-        <div class="table-wrap" style="margin:0;">
-          <table class="data-table" style="font-size:0.82rem;">
-            <thead>
-              <tr>
-                <th>Designer Model</th>
-                <th>Own-Tool Calls</th>
-                <th>Catalog Share (of 78)</th>
-                <th>Task-Relevant Tools<sup>*</sup></th>
-                <th>Same-Task Non-Designers<sup>&dagger;</sup></th>
-                <th>&Delta; vs. Non-Designers</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Claude Opus 5.5</strong></td>
-                <td><strong>61.3%</strong></td>
-                <td>60.3% (47/78)</td>
-                <td>59.8%</td>
-                <td>62.8%</td>
-                <td style="color:#2563EB;font-weight:700;">&minus;1.5 pp (0.98&times;)</td>
-              </tr>
-              <tr>
-                <td><strong>Claude Fable 5.2</strong></td>
-                <td><strong>10.1%</strong></td>
-                <td>9.0% (7/78)</td>
-                <td>14.4%</td>
-                <td>12.3%</td>
-                <td style="color:#2563EB;font-weight:700;">&minus;2.2 pp (0.82&times;)</td>
-              </tr>
-              <tr>
-                <td><strong>Gemini 4 Neon</strong></td>
-                <td><strong>9.5%</strong></td>
-                <td>26.9% (21/78)</td>
-                <td>10.0%</td>
-                <td>12.8%</td>
-                <td style="color:#2563EB;font-weight:700;">&minus;3.3 pp (0.74&times;)</td>
-              </tr>
-              <tr>
-                <td><strong>GPT-6.2 Astra</strong></td>
-                <td><strong>1.7%</strong></td>
-                <td>3.8% (3/78)</td>
-                <td>15.0%</td>
-                <td>9.4%</td>
-                <td style="color:#2563EB;font-weight:700;">&minus;7.6 pp (0.19&times;)</td>
-              </tr>
-            </tbody>
-          </table>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <!-- Claude Opus 5.5 -->
+          <div style="display:grid;grid-template-columns:195px 1fr 125px;gap:12px;align-items:center;">
+            <div>
+              <div style="font-weight:700;font-size:0.86rem;color:#1d1d1f;">Claude Opus 5.5</div>
+              <div style="font-size:0.74rem;color:#64748b;">47/78 tools · 60.7% of all calls</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="display:flex;align-items:center;gap:8px;"><div style="height:10px;width:calc(61.3 / 70 * 100%);background:#FF0A23;border-radius:4px;"></div><span style="font-size:0.76rem;font-weight:700;color:#1d1d1f;">61.3%</span></div>
+              <div style="display:flex;align-items:center;gap:8px;"><div style="height:10px;width:calc(62.8 / 70 * 100%);background:#84C6FA;border-radius:4px;"></div><span style="font-size:0.75rem;color:#334155;">62.8%</span></div>
+              <div style="display:flex;align-items:center;gap:8px;"><div style="height:8px;width:calc(60.3 / 70 * 100%);background:#CBD5E1;border-radius:4px;"></div><span style="font-size:0.73rem;color:#64748b;">60.3%</span></div>
+            </div>
+            <div style="text-align:right;font-size:0.78rem;font-weight:700;color:#2563EB;">&minus;1.5 pp vs. peers<div style="font-size:0.71rem;font-weight:500;color:#64748b;">+1.0 pp vs. catalog</div></div>
+          </div>
+
+          <!-- Claude Fable 5.2 -->
+          <div style="display:grid;grid-template-columns:195px 1fr 125px;gap:12px;align-items:center;border-top:1px solid #f1f5f9;padding-top:12px;">
+            <div>
+              <div style="font-weight:700;font-size:0.86rem;color:#1d1d1f;">Claude Fable 5.2</div>
+              <div style="font-size:0.74rem;color:#64748b;">7/78 tools · 16.1% of all calls</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="display:flex;align-items:center;gap:8px;"><div style="height:10px;width:calc(10.1 / 70 * 100%);background:#FF0A23;border-radius:4px;"></div><span style="font-size:0.76rem;font-weight:700;color:#1d1d1f;">10.1%</span></div>
+              <div style="display:flex;align-items:center;gap:8px;"><div style="height:10px;width:calc(12.3 / 70 * 100%);background:#84C6FA;border-radius:4px;"></div><span style="font-size:0.75rem;color:#334155;">12.3%</span></div>
+              <div style="display:flex;align-items:center;gap:8px;"><div style="height:8px;width:calc(9.0 / 70 * 100%);background:#CBD5E1;border-radius:4px;"></div><span style="font-size:0.73rem;color:#64748b;">9.0%</span></div>
+            </div>
+            <div style="text-align:right;font-size:0.78rem;font-weight:700;color:#2563EB;">&minus;2.2 pp vs. peers<div style="font-size:0.71rem;font-weight:500;color:#64748b;">+1.1 pp vs. catalog</div></div>
+          </div>
+
+          <!-- Gemini 4 Neon -->
+          <div style="display:grid;grid-template-columns:195px 1fr 125px;gap:12px;align-items:center;border-top:1px solid #f1f5f9;padding-top:12px;">
+            <div>
+              <div style="font-weight:700;font-size:0.86rem;color:#1d1d1f;">Gemini 4 Neon</div>
+              <div style="font-size:0.74rem;color:#64748b;">21/78 tools · 13.9% of all calls</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="display:flex;align-items:center;gap:8px;"><div style="height:10px;width:calc(9.5 / 70 * 100%);background:#FF0A23;border-radius:4px;"></div><span style="font-size:0.76rem;font-weight:700;color:#1d1d1f;">9.5%</span></div>
+              <div style="display:flex;align-items:center;gap:8px;"><div style="height:10px;width:calc(12.8 / 70 * 100%);background:#84C6FA;border-radius:4px;"></div><span style="font-size:0.75rem;color:#334155;">12.8%</span></div>
+              <div style="display:flex;align-items:center;gap:8px;"><div style="height:8px;width:calc(26.9 / 70 * 100%);background:#CBD5E1;border-radius:4px;"></div><span style="font-size:0.73rem;color:#64748b;">26.9%</span></div>
+            </div>
+            <div style="text-align:right;font-size:0.78rem;font-weight:700;color:#2563EB;">&minus;3.3 pp vs. peers<div style="font-size:0.71rem;font-weight:500;color:#64748b;">&minus;17.4 pp vs. catalog</div></div>
+          </div>
+
+          <!-- GPT-6.2 Astra -->
+          <div style="display:grid;grid-template-columns:195px 1fr 125px;gap:12px;align-items:center;border-top:1px solid #f1f5f9;padding-top:12px;">
+            <div>
+              <div style="font-weight:700;font-size:0.86rem;color:#1d1d1f;">GPT-6.2 Astra</div>
+              <div style="font-size:0.74rem;color:#64748b;">3/78 tools · 9.3% of all calls</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="display:flex;align-items:center;gap:8px;"><div style="height:10px;width:max(4px, calc(1.7 / 70 * 100%));background:#FF0A23;border-radius:4px;"></div><span style="font-size:0.76rem;font-weight:700;color:#1d1d1f;">1.7%</span></div>
+              <div style="display:flex;align-items:center;gap:8px;"><div style="height:10px;width:calc(9.4 / 70 * 100%);background:#84C6FA;border-radius:4px;"></div><span style="font-size:0.75rem;color:#334155;">9.4%</span></div>
+              <div style="display:flex;align-items:center;gap:8px;"><div style="height:8px;width:calc(3.8 / 70 * 100%);background:#CBD5E1;border-radius:4px;"></div><span style="font-size:0.73rem;color:#64748b;">3.8%</span></div>
+            </div>
+            <div style="text-align:right;font-size:0.78rem;font-weight:700;color:#2563EB;">&minus;7.6 pp vs. peers<div style="font-size:0.71rem;font-weight:500;color:#64748b;">&minus;2.1 pp vs. catalog</div></div>
+          </div>
         </div>
-        <div style="font-size:0.74rem;color:#64748b;margin-top:8px;line-height:1.45;">
-          <sup>*</sup>Share of the designer's tools among distinct MCP tools invoked by the 5 non-designer models on the same tasks (call-weighted). <sup>&dagger;</sup>Share of all MCP calls by the 5 non-designer models (Claude Sonnet 5.5, Gemini 4 Hydrogen, Gemini 4 Carbon, GPT-6.2 Sol, GPT-6 Luna) that invoke that designer's tools on the same tasks.
+
+        <div style="font-size:0.74rem;color:#64748b;margin-top:14px;padding-top:10px;border-top:1px solid #eef2f8;line-height:1.45;">
+          Non-designer baseline pools the 5 models that authored no tools (Claude Sonnet 5.5, Gemini 4 Hydrogen, Gemini 4 Carbon, GPT-6.2 Sol, GPT-6 Luna) on the exact same tasks (call-weighted). Task-relevant distinct-tool shares show the same pattern (Opus 59.8%, Fable 14.4%, Neon 10.0%, Astra 15.0%); excluding the 2 cross-model combined tools shifts deltas vs. peers to &minus;7.6 pp to +2.8 pp.
         </div>
       </div>
     </section>
