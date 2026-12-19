@@ -265,31 +265,21 @@ a { color: #3b76e5; }
     }
     .loupe-lens.show { opacity: 1; }
 
-    /* Interactive Pulsing Hotspots */
+    /* Interactive Friction Pins (Clean & Static, No Pulse) */
     .hotspot-layer { position: absolute; inset: 0; z-index: 15; pointer-events: none; transition: opacity 0.2s ease; }
     .hotspot-layer.hidden { opacity: 0; pointer-events: none; }
-    @keyframes pinPulse {
-      0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.55); }
-      70% { box-shadow: 0 0 0 14px rgba(37, 99, 235, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
-    }
-    @keyframes pinPulseRed {
-      0% { box-shadow: 0 0 0 0 rgba(255, 10, 35, 0.55); }
-      70% { box-shadow: 0 0 0 14px rgba(255, 10, 35, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(255, 10, 35, 0); }
-    }
     .hotspot-pin {
       position: absolute; transform: translate(-50%, -50%);
       width: 28px; height: 28px; border-radius: 50%;
       background: #2563eb; color: #ffffff; border: 2.5px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.28);
       font-size: 0.76rem; font-weight: 800; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
       pointer-events: auto; z-index: 18;
-      animation: pinPulse 2.2s infinite;
-      transition: transform 0.16s ease, background 0.16s ease;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .hotspot-pin.friction { background: #FF0A23; animation: pinPulseRed 2.2s infinite; }
-    .hotspot-pin:hover, .hotspot-pin.active { transform: translate(-50%, -50%) scale(1.18); z-index: 22; }
+    .hotspot-pin.friction { background: #FF0A23; }
+    .hotspot-pin:hover, .hotspot-pin.active { transform: translate(-50%, -50%) scale(1.16); box-shadow: 0 6px 18px rgba(15, 23, 42, 0.36); z-index: 22; }
 
     .hotspot-card {
       position: absolute; bottom: 16px; left: 16px; right: 16px; max-width: 520px;
@@ -422,23 +412,18 @@ a { color: #3b76e5; }
       <p>
         Built on FHIR R4, HL7 v2, DICOMweb, HIPAA X12, and IHE interoperability, GHR enables humans and AI agents to perform role-specific clinical and administrative workflows across ten interconnected hospital applications over a single shared stateful database.
       </p>
-      <div class="meta-strip">
-        <span class="meta-chip"><strong>10+</strong> Interconnected Apps</span>
-        <span class="meta-chip"><strong>Standards:</strong> FHIR R4 &middot; HL7 v2 &middot; DICOMweb &middot; X12</span>
-        <span class="meta-chip"><strong>Clinician Realism:</strong> 5.0/5.0 Interface &amp; Data &middot; 4.8/5.0 Usability Friction</span>
-      </div>
 
       <div class="artifact-stage">
         <div class="stage-toolbar">
           <div class="app-dock">
-            <button class="app-tab active" id="tab-0" onclick="selectArtifact(0)">&#129658; Electronic Health Record</button>
-            <button class="app-tab" id="tab-1" onclick="selectArtifact(1)">&#129659; PACS Radiology Viewer</button>
-            <button class="app-tab" id="tab-2" onclick="selectArtifact(2)">&#128300; WSI Pathology Viewer</button>
+            <button class="app-tab active" id="tab-0" onclick="selectArtifact(0)">Electronic Health Record</button>
+            <button class="app-tab" id="tab-1" onclick="selectArtifact(1)">PACS Radiology Viewer</button>
+            <button class="app-tab" id="tab-2" onclick="selectArtifact(2)">WSI Pathology Viewer</button>
           </div>
           <div class="stage-actions">
-            <button class="tool-toggle active" id="btn-pins" onclick="togglePins()">&#128205; Friction Pins</button>
-            <button class="tool-toggle" id="btn-loupe" onclick="toggleLoupe()">&#128269; Magnifier Lens</button>
-            <button class="tool-toggle" onclick="openInspector(curArtifact)">&#x26F6; Fullscreen</button>
+            <button class="tool-toggle active" id="btn-pins" onclick="togglePins()">Friction Pins</button>
+            <button class="tool-toggle" id="btn-loupe" onclick="toggleLoupe()">Magnifier Lens</button>
+            <button class="tool-toggle" onclick="openInspector(curArtifact)">Fullscreen</button>
           </div>
         </div>
 
@@ -446,9 +431,9 @@ a { color: #3b76e5; }
           <div class="float-stage-bar">
             <div style="display:inline-flex;align-items:center;gap:10px;">
               <span class="term-dots"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span></span>
-              <span class="artifact-route" id="stage-route">~/gui-health-record/ehr/chart</span>
+              <span class="artifact-route" id="stage-route">Electronic Health Record</span>
             </div>
-            <span id="stage-hint" style="font-size:0.72rem;color:#64748b;">Click any pulsing pin to inspect GUI friction &amp; AHR fix</span>
+            <span id="stage-hint" style="font-size:0.72rem;color:#64748b;">Click any numbered pin to inspect GUI friction &amp; AHR fix</span>
           </div>
           <div class="stage-viewport" id="stage-viewport">
             <img id="stage-img" src="EHR.png" alt="Electronic Health Record" />
@@ -476,15 +461,15 @@ a { color: #3b76e5; }
         <div class="thumb-strip">
           <button class="thumb-card active" id="thumb-0" onclick="selectArtifact(0)">
             <img src="EHR.png" alt="EHR" />
-            <div><div class="tc-name">Electronic Health Record</div><div class="tc-route">/ehr/chart</div></div>
+            <div><div class="tc-name">Electronic Health Record</div></div>
           </button>
           <button class="thumb-card" id="thumb-1" onclick="selectArtifact(1)">
             <img src="Radiology.png" alt="PACS" />
-            <div><div class="tc-name">PACS Radiology Viewer</div><div class="tc-route">/pacs/viewer</div></div>
+            <div><div class="tc-name">PACS Radiology Viewer</div></div>
           </button>
           <button class="thumb-card" id="thumb-2" onclick="selectArtifact(2)">
             <img src="WSI Pathology.png" alt="WSI Pathology" />
-            <div><div class="tc-name">WSI Pathology Viewer</div><div class="tc-route">/pathology/wsi</div></div>
+            <div><div class="tc-name">WSI Pathology Viewer</div></div>
           </button>
         </div>
       </div>
@@ -539,7 +524,7 @@ a { color: #3b76e5; }
   <script>
     const ARTIFACTS = [
       {
-        route: "~/gui-health-record/ehr/chart",
+        route: "Electronic Health Record",
         src: "EHR.png",
         title: "Electronic Health Record (EHR)",
         desc: "Stateful longitudinal patient chart populated with de-identified MIMIC-IV labs, MAR administrations, problems, notes, and SMART-on-FHIR role permissions.",
@@ -555,7 +540,7 @@ a { color: #3b76e5; }
         ]
       },
       {
-        route: "~/gui-health-record/pacs/viewer",
+        route: "PACS Radiology Viewer",
         src: "Radiology.png",
         title: "PACS Radiology Viewer",
         desc: "Diagnostic DICOM viewer supporting 2D chest radiographs (MIMIC-CXR, CheXpert Plus) and 3D thoracic CT/CTPA volumes (LIDC-IDRI, INSPECT) with measurements and structured reporting.",
@@ -571,7 +556,7 @@ a { color: #3b76e5; }
         ]
       },
       {
-        route: "~/gui-health-record/pathology/wsi",
+        route: "WSI Digital Pathology Viewer",
         src: "WSI Pathology.png",
         title: "WSI Digital Pathology Viewer",
         desc: "Whole-slide H&E pyramid tile viewer for high-resolution tissue inspection, calibrated geometric annotations, and pathology report sign-out.",
@@ -650,8 +635,8 @@ a { color: #3b76e5; }
       vp.classList.toggle('loupe-on', loupeActive);
       document.getElementById('loupe-lens').classList.remove('show');
       document.getElementById('stage-hint').textContent = loupeActive
-        ? 'Move cursor over the interface to magnify (2.2x) — click Lens again to exit'
-        : 'Click any pulsing pin to inspect GUI friction & AHR fix';
+        ? 'Move cursor over the interface to magnify (2.2x) — click Magnifier Lens again to exit'
+        : 'Click any numbered pin to inspect GUI friction & AHR fix';
       if (loupeActive) closeHotspotCard();
       renderPins();
     }
