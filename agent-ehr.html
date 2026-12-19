@@ -204,7 +204,28 @@ p code, li code {
     .pt-tile-top { display: flex; justify-content: space-between; align-items: center; }
     .fam-dot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
     .fbtn .fam-dot { margin-right: 5px; }
-    .pt-legend { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; font-size: 0.78rem; color: #475467; margin: 0 0 18px; background: #f8fafd; border: 1px solid #e2e8f0; border-radius: 11px; padding: 10px 14px; }
+    .pt-legend {
+      display: flex; flex-direction: column; gap: 12px;
+      font-size: 0.92rem; color: #334155;
+      margin: 0 0 22px; background: #f8fafd; border: 1px solid #dce4f2;
+      border-radius: 14px; padding: 16px 20px;
+    }
+    .pt-legend-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px;
+    }
+    .pt-legend-label {
+      font-size: 0.80rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.06em; color: #1d1d1f; min-width: 92px;
+    }
+    .pt-legend-item {
+      display: inline-flex; align-items: center; gap: 8px; font-weight: 500;
+    }
+    .pt-legend .tbadge {
+      font-size: 0.76rem; padding: 3px 9px; border-radius: 6px;
+    }
+    .pt-legend .kbadge {
+      font-size: 0.76rem; padding: 3px 11px;
+    }
     .pt-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 0.84rem; color: #475467; margin: -6px 0 6px; }
     .fr-sum { font-size: 0.88rem; color: #475467; margin-bottom: 8px; }
     .fr-list { max-height: 340px; overflow-y: auto; padding-right: 6px; }
@@ -296,14 +317,18 @@ p code, li code {
         <input class="pt-search" id="pt-search" type="text" placeholder="Search tools or frictions..." oninput="renderGrid()" />
       </div>
       <div class="pt-legend">
-        <span><b>Tool type:</b></span>
-        <span class="tbadge tb-READ">READ</span> retrieves data
-        <span class="tbadge tb-CALC">CALC</span> computes, compares or reconciles
-        <span class="tbadge tb-VISUAL">VISUAL</span> returns an image
-        <span class="tbadge tb-WRITE">WRITE</span> writes through an audited route
-        <span style="margin-left:10px;"><b>Friction:</b></span>
-        <span class="kbadge kb-experienced">EXPERIENCED</span> hit in the live GUI
-        <span class="kbadge kb-predicted">PREDICTED</span> foreseen from the code
+        <div class="pt-legend-row">
+          <span class="pt-legend-label">Tool type</span>
+          <span class="pt-legend-item"><span class="tbadge tb-READ">READ</span> retrieves data</span>
+          <span class="pt-legend-item"><span class="tbadge tb-CALC">CALC</span> computes, compares or reconciles</span>
+          <span class="pt-legend-item"><span class="tbadge tb-VISUAL">VISUAL</span> returns an image</span>
+          <span class="pt-legend-item"><span class="tbadge tb-WRITE">WRITE</span> writes through an audited route</span>
+        </div>
+        <div class="pt-legend-row" style="padding-top:10px; border-top:1px solid #e6ebf5;">
+          <span class="pt-legend-label">Friction</span>
+          <span class="pt-legend-item"><span class="kbadge kb-experienced">EXPERIENCED</span> hit in the live GUI</span>
+          <span class="pt-legend-item"><span class="kbadge kb-predicted">PREDICTED</span> foreseen from the code</span>
+        </div>
       </div>
       <div class="pt-drawer" id="pt-drawer">
         <button class="modal-close" onclick="closeDrawer()" title="Close">&times;</button>
