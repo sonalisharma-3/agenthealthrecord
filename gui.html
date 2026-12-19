@@ -183,79 +183,155 @@ a { color: #3b76e5; }
     }
     .meta-chip strong { color: #2563eb; }
 
-    /* Floating Inspectable Artifacts Stage */
+    /* Floating Interactive Workbench Stage (Large + Interactive) */
     .artifact-stage {
       background-color: #fafcff;
-      background-image: radial-gradient(#d8e2f0 1px, transparent 1px);
-      background-size: 20px 20px;
+      background-image: radial-gradient(#d8e2f0 1.1px, transparent 1.1px);
+      background-size: 22px 22px;
       border: 1px solid #dfe6f3;
-      border-radius: 20px;
-      padding: 26px 24px 28px;
+      border-radius: 22px;
+      padding: 22px 24px 26px;
       margin-top: 18px;
+      perspective: 1400px;
     }
-    .artifact-stage-head {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    .stage-toolbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
       margin-bottom: 18px;
+    }
+    .app-dock {
+      display: inline-flex; gap: 5px; flex-wrap: wrap;
+      background: #ffffff; padding: 5px; border-radius: 12px;
+      border: 1px solid #d7dfed; box-shadow: 0 4px 14px rgba(15,23,42,0.05);
+    }
+    .app-tab {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 15px; border-radius: 8px; border: 1px solid transparent;
+      background: transparent; font-size: 0.84rem; font-weight: 700; color: #334155;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .app-tab:hover { background: #f4f7fc; color: #1d1d1f; }
+    .app-tab.active {
+      background: #1d1d1f; color: #ffffff;
+      box-shadow: 0 3px 10px rgba(15,23,42,0.16);
+    }
+    .stage-actions { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tool-toggle {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 13px; border-radius: 9px; border: 1px solid #d5deec;
+      background: #ffffff; color: #1d1d1f; font-size: 0.80rem; font-weight: 700;
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .tool-toggle:hover { border-color: #85B5FF; background: #f0f7ff; }
+    .tool-toggle.active { background: #2563eb; color: #ffffff; border-color: #2563eb; box-shadow: 0 4px 14px rgba(37,99,235,0.28); }
+
+    /* Giant Floating Interactive Window */
+    .float-stage-win {
+      background: #ffffff;
+      border: 1px solid #cfd9ea;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(15, 23, 42, 0.14), 0 4px 14px rgba(15, 23, 42, 0.06);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+      transform-style: preserve-3d;
+    }
+    .float-stage-bar {
+      background: #f6f8fb; border-bottom: 1px solid #e2e8f0;
+      padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
       font-size: 0.76rem; color: #64748b;
     }
-    .shot-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
-    }
-    @media (max-width: 900px) { .shot-grid { grid-template-columns: 1fr; } }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
-    }
-    .artifact-card {
-      background: #ffffff;
-      border: 1px solid #d7dfed;
-      border-radius: 14px;
-      overflow: hidden;
-      cursor: pointer;
-      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
-      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease, border-color 0.2s ease;
-      animation: floatSlow 6s ease-in-out infinite;
-      display: flex; flex-direction: column;
-    }
-    .artifact-card:nth-child(2) { animation-delay: -2s; }
-    .artifact-card:nth-child(3) { animation-delay: -4s; }
-    .artifact-card:hover {
-      animation-play-state: paused;
-      transform: translateY(-8px) scale(1.018);
-      border-color: #85B5FF;
-      box-shadow: 0 26px 56px rgba(37, 99, 235, 0.16), 0 4px 12px rgba(15, 23, 42, 0.06);
-    }
-    .artifact-bar {
-      background: #f6f8fb; border-bottom: 1px solid #e2e8f0;
-      padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-      font-size: 0.71rem; color: #64748b;
-    }
     .artifact-route {
-      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 5px;
-      padding: 1px 7px; color: #334155; font-weight: 600;
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px;
+      padding: 2px 10px; color: #334155; font-weight: 700;
     }
-    .artifact-img-wrap { position: relative; overflow: hidden; background: #0f172a; aspect-ratio: 16 / 10; }
-    .artifact-img-wrap img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    .stage-viewport {
+      position: relative; width: 100%; background: #0f172a;
+      overflow: hidden; user-select: none;
     }
-    .artifact-card:hover .artifact-img-wrap img { transform: scale(1.04); }
-    .inspect-pill {
-      position: absolute; bottom: 10px; right: 10px;
-      background: rgba(15, 23, 42, 0.84); backdrop-filter: blur(8px);
-      color: #ffffff; border: 1px solid rgba(255,255,255,0.18);
-      padding: 4px 10px; border-radius: 999px;
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.01em;
-      display: inline-flex; align-items: center; gap: 4px;
-      transition: background 0.16s ease, transform 0.16s ease;
+    .stage-viewport.loupe-on { cursor: none; }
+    .stage-viewport img {
+      width: 100%; height: auto; display: block;
+      transition: opacity 0.22s ease;
     }
-    .artifact-card:hover .inspect-pill { background: #2563eb; transform: translateY(-1px); }
-    .artifact-foot { padding: 13px 14px 15px; text-align: left; }
-    .artifact-title { font-size: 0.94rem; font-weight: 800; color: var(--ink); margin: 0 0 4px; }
-    .artifact-sub { font-size: 0.80rem; color: var(--muted); margin: 0; line-height: 1.45; }
+
+    /* Interactive Magnifier Loupe */
+    .loupe-lens {
+      position: absolute; width: 210px; height: 210px; border-radius: 50%;
+      border: 3px solid #6ea4ff;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(255,255,255,0.55);
+      pointer-events: none; opacity: 0; transition: opacity 0.14s ease;
+      background-repeat: no-repeat; z-index: 25;
+      transform: translate(-50%, -50%);
+    }
+    .loupe-lens.show { opacity: 1; }
+
+    /* Interactive Pulsing Hotspots */
+    .hotspot-layer { position: absolute; inset: 0; z-index: 15; pointer-events: none; transition: opacity 0.2s ease; }
+    .hotspot-layer.hidden { opacity: 0; pointer-events: none; }
+    @keyframes pinPulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(37, 99, 235, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    }
+    @keyframes pinPulseRed {
+      0% { box-shadow: 0 0 0 0 rgba(255, 10, 35, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(255, 10, 35, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 10, 35, 0); }
+    }
+    .hotspot-pin {
+      position: absolute; transform: translate(-50%, -50%);
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #2563eb; color: #ffffff; border: 2.5px solid #ffffff;
+      font-size: 0.76rem; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: auto; z-index: 18;
+      animation: pinPulse 2.2s infinite;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .hotspot-pin.friction { background: #FF0A23; animation: pinPulseRed 2.2s infinite; }
+    .hotspot-pin:hover, .hotspot-pin.active { transform: translate(-50%, -50%) scale(1.18); z-index: 22; }
+
+    .hotspot-card {
+      position: absolute; bottom: 16px; left: 16px; right: 16px; max-width: 520px;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(14px);
+      border: 1px solid #cbd5e1; border-radius: 14px; padding: 14px 16px;
+      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.24);
+      z-index: 24; pointer-events: auto;
+      opacity: 0; transform: translateY(8px); visibility: hidden;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hotspot-card.open { opacity: 1; transform: translateY(0); visibility: visible; }
+    .hc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+    .hc-badge {
+      font-size: 0.69rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 2px 8px; border-radius: 999px;
+      background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+    }
+    .hc-badge.friction { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+    .hc-title { font-size: 0.92rem; font-weight: 800; color: #1d1d1f; margin: 0 0 4px; }
+    .hc-body { font-size: 0.82rem; color: #475569; margin: 0; line-height: 1.48; }
+    .hc-close { border: none; background: #f1f5f9; border-radius: 999px; width: 24px; height: 24px; cursor: pointer; font-weight: 700; color: #475569; }
+
+    .stage-caption-bar {
+      padding: 16px 20px; background: #ffffff; border-top: 1px solid #e6ebf5;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+
+    /* Bottom Floating Thumbnail Strip */
+    .thumb-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px;
+    }
+    @media (max-width: 780px) { .thumb-strip { grid-template-columns: 1fr; } }
+    .thumb-card {
+      background: #ffffff; border: 1.5px solid #dce4f2; border-radius: 13px;
+      padding: 8px; display: flex; align-items: center; gap: 11px; cursor: pointer;
+      transition: all 0.18s ease; text-align: left;
+    }
+    .thumb-card:hover { transform: translateY(-2px); border-color: #85B5FF; box-shadow: 0 10px 24px rgba(15,23,42,0.08); }
+    .thumb-card.active { border-color: #2563eb; background: #f4f8ff; box-shadow: 0 8px 22px rgba(37,99,235,0.14); }
+    .thumb-card img { width: 84px; height: 54px; object-fit: cover; border-radius: 7px; border: 1px solid #e2e8f0; flex-shrink: 0; }
+    .thumb-card .tc-name { font-size: 0.83rem; font-weight: 800; color: #1d1d1f; line-height: 1.25; }
+    .thumb-card .tc-route { font-family: ui-monospace, monospace; font-size: 0.71rem; color: #64748b; margin-top: 2px; }
 
     /* Floating Lightbox Inspector Modal */
     .inspector-backdrop {
@@ -353,55 +429,63 @@ a { color: #3b76e5; }
       </div>
 
       <div class="artifact-stage">
-        <div class="artifact-stage-head">
-          <span>~/artifacts &mdash; click any floating window to inspect at full resolution &amp; zoom</span>
-          <span>3 core clinical workbenches</span>
+        <div class="stage-toolbar">
+          <div class="app-dock">
+            <button class="app-tab active" id="tab-0" onclick="selectArtifact(0)">&#129658; Electronic Health Record</button>
+            <button class="app-tab" id="tab-1" onclick="selectArtifact(1)">&#129659; PACS Radiology Viewer</button>
+            <button class="app-tab" id="tab-2" onclick="selectArtifact(2)">&#128300; WSI Pathology Viewer</button>
+          </div>
+          <div class="stage-actions">
+            <button class="tool-toggle active" id="btn-pins" onclick="togglePins()">&#128205; Friction Pins</button>
+            <button class="tool-toggle" id="btn-loupe" onclick="toggleLoupe()">&#128269; Magnifier Lens</button>
+            <button class="tool-toggle" onclick="openInspector(curArtifact)">&#x26F6; Fullscreen</button>
+          </div>
         </div>
-        <div class="shot-grid">
-          <div class="artifact-card" onclick="openInspector(0)">
-            <div class="artifact-bar">
-              <span class="term-dots"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span></span>
-              <span class="artifact-route">/ehr/chart</span>
-            </div>
-            <div class="artifact-img-wrap">
-              <img src="EHR.png" alt="Electronic Health Record (EHR) Interface" />
-              <span class="inspect-pill">&#128269; Inspect</span>
-            </div>
-            <div class="artifact-foot">
-              <div class="artifact-title">Electronic Health Record (EHR)</div>
-              <p class="artifact-sub">Longitudinal MIMIC-IV charts, paginated labs, MAR administrations, notes, orders &amp; inbox.</p>
-            </div>
-          </div>
 
-          <div class="artifact-card" onclick="openInspector(1)">
-            <div class="artifact-bar">
+        <div class="float-stage-win" id="float-win">
+          <div class="float-stage-bar">
+            <div style="display:inline-flex;align-items:center;gap:10px;">
               <span class="term-dots"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span></span>
-              <span class="artifact-route">/pacs/viewer</span>
+              <span class="artifact-route" id="stage-route">~/gui-health-record/ehr/chart</span>
             </div>
-            <div class="artifact-img-wrap">
-              <img src="Radiology.png" alt="PACS Radiology Viewer" />
-              <span class="inspect-pill">&#128269; Inspect</span>
-            </div>
-            <div class="artifact-foot">
-              <div class="artifact-title">PACS Radiology Viewer</div>
-              <p class="artifact-sub">2D chest X-rays &amp; 3D thoracic CT/CTPA volumes, calibrated rulers, hanging protocols &amp; reporting.</p>
+            <span id="stage-hint" style="font-size:0.72rem;color:#64748b;">Click any pulsing pin to inspect GUI friction &amp; AHR fix</span>
+          </div>
+          <div class="stage-viewport" id="stage-viewport">
+            <img id="stage-img" src="EHR.png" alt="Electronic Health Record" />
+            <div class="hotspot-layer" id="hotspot-layer"></div>
+            <div class="loupe-lens" id="loupe-lens"></div>
+            <div class="hotspot-card" id="hotspot-card">
+              <div class="hc-top">
+                <span class="hc-badge" id="hc-badge">GUI FRICTION</span>
+                <button class="hc-close" onclick="closeHotspotCard()" title="Close">&times;</button>
+              </div>
+              <div class="hc-title" id="hc-title"></div>
+              <p class="hc-body" id="hc-body"></p>
             </div>
           </div>
+          <div class="stage-caption-bar">
+            <div style="max-width:740px;">
+              <div id="stage-title" style="font-weight:800;font-size:1.05rem;color:#1d1d1f;">Electronic Health Record (EHR)</div>
+              <div id="stage-desc" style="font-size:0.86rem;color:#475569;margin-top:2px;"></div>
+              <div class="inspector-tags" id="stage-tags"></div>
+            </div>
+            <a href="https://gui-health-record.web.app" target="_blank" rel="noopener" class="hero-btn primary" style="white-space:nowrap;">Launch Live Demo &rarr;</a>
+          </div>
+        </div>
 
-          <div class="artifact-card" onclick="openInspector(2)">
-            <div class="artifact-bar">
-              <span class="term-dots"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span></span>
-              <span class="artifact-route">/pathology/wsi</span>
-            </div>
-            <div class="artifact-img-wrap">
-              <img src="WSI Pathology.png" alt="WSI Digital Pathology Viewer" />
-              <span class="inspect-pill">&#128269; Inspect</span>
-            </div>
-            <div class="artifact-foot">
-              <div class="artifact-title">WSI Digital Pathology Viewer</div>
-              <p class="artifact-sub">Gigapixel H&amp;E pyramid tile viewer, region measurements, saved annotations &amp; sign-out.</p>
-            </div>
-          </div>
+        <div class="thumb-strip">
+          <button class="thumb-card active" id="thumb-0" onclick="selectArtifact(0)">
+            <img src="EHR.png" alt="EHR" />
+            <div><div class="tc-name">Electronic Health Record</div><div class="tc-route">/ehr/chart</div></div>
+          </button>
+          <button class="thumb-card" id="thumb-1" onclick="selectArtifact(1)">
+            <img src="Radiology.png" alt="PACS" />
+            <div><div class="tc-name">PACS Radiology Viewer</div><div class="tc-route">/pacs/viewer</div></div>
+          </button>
+          <button class="thumb-card" id="thumb-2" onclick="selectArtifact(2)">
+            <img src="WSI Pathology.png" alt="WSI Pathology" />
+            <div><div class="tc-name">WSI Pathology Viewer</div><div class="tc-route">/pathology/wsi</div></div>
+          </button>
         </div>
       </div>
     </section>
@@ -463,6 +547,11 @@ a { color: #3b76e5; }
           { text: "FHIR R4 + SMART on FHIR", cls: "" },
           { text: "Friction: 50-row lab & MAR pagination", cls: "friction" },
           { text: "Friction: Multi-tab context switching", cls: "friction" }
+        ],
+        pins: [
+          { x: 14, y: 34, kind: "friction", badge: "Experienced Friction", title: "Multi-tab chart fragmentation", body: "Key longitudinal labs, MAR administrations, problems, and prior encounters are split across separate tabs with no cross-tab search. In AHR, patient_snapshot and timeline_compile unify the chart in one call." },
+          { x: 52, y: 54, kind: "friction", badge: "Experienced Friction", title: "50-row pagination & unsearchable tables", body: "High-volume lab histories (1,356+ rows) and MAR lists load 50 rows at a time via 'Load more', forcing dozens of browser clicks. AHR's labs_query and meds_reconcile search the full history directly." },
+          { x: 82, y: 22, kind: "info", badge: "Protective Guardrail", title: "Role-based SMART-on-FHIR & AuditEvent", body: "Every order, note draft, and chart mutation inherits role-based permissions and writes an immutable FHIR AuditEvent — preserved identically in both GHR and AHR." }
         ]
       },
       {
@@ -474,6 +563,11 @@ a { color: #3b76e5; }
           { text: "DICOMweb 2D & 3D Volumes", cls: "" },
           { text: "Friction: 10-study worklist cap", cls: "friction" },
           { text: "Friction: Single-prior comparison view", cls: "friction" }
+        ],
+        pins: [
+          { x: 16, y: 42, kind: "friction", badge: "Experienced Friction", title: "Worklist caps & hidden prior studies", body: "Default unread worklists hide already-finalized prior studies and cap visible rows, causing agents to miss historical radiographs. AHR's imaging_studies and pacs_worklist_triage surface complete imaging history." },
+          { x: 52, y: 48, kind: "info", badge: "Diagnostic Imaging", title: "2D CXR & 3D CT/CTPA DICOMweb canvas", body: "Supports interactive window/level, slice scrolling, calibrated geometry measurements, and multi-study review. AHR's imaging_compare_strip and pacs_measure_geometry expose calibrated views directly." },
+          { x: 84, y: 45, kind: "friction", badge: "Predicted Friction", title: "Single-report preview & draft autosave", body: "Comparing serial radiology impressions requires clicking one report at a time and holding findings in working memory. AHR's pacs_compare_serial diffs serial reports automatically." }
         ]
       },
       {
@@ -485,10 +579,111 @@ a { color: #3b76e5; }
           { text: "Gigapixel Pyramid Tiles", cls: "" },
           { text: "Friction: Silent annotation saves", cls: "friction" },
           { text: "Friction: Decoupled from EHR clinical context", cls: "friction" }
+        ],
+        pins: [
+          { x: 24, y: 36, kind: "info", badge: "Whole-Slide Pyramid", title: "Multi-resolution H&E gigapixel tiles", body: "Navigates high-magnification pathology slides with calibrated micrometer-per-pixel geometry. AHR's pathology_tissue_map and pathology_render_region return targeted high-res regions." },
+          { x: 58, y: 52, kind: "friction", badge: "Experienced Friction", title: "Manual ruler & silent annotation persistence", body: "Drawing calibrated measurements and confirming persisted shapes requires fragile canvas clicks without explicit save confirmation. AHR's pathology_measure and pathology_save_annotation verify every write." },
+          { x: 82, y: 30, kind: "friction", badge: "Predicted Friction", title: "Decoupled slide metadata & clinical history", body: "Slide viewers sit isolated from patient EHR problems and prior biopsies. AHR links pathology_inventory directly to the patient's unified clinical timeline." }
         ]
       }
     ];
     let curArtifact = 0;
+    let pinsVisible = true;
+    let loupeActive = false;
+
+    function selectArtifact(idx) {
+      curArtifact = idx;
+      const a = ARTIFACTS[idx];
+      document.querySelectorAll('.app-tab').forEach((el, i) => el.classList.toggle('active', i === idx));
+      document.querySelectorAll('.thumb-card').forEach((el, i) => el.classList.toggle('active', i === idx));
+      document.getElementById('stage-route').textContent = a.route;
+      const img = document.getElementById('stage-img');
+      img.src = a.src;
+      img.alt = a.title;
+      document.getElementById('stage-title').textContent = a.title;
+      document.getElementById('stage-desc').textContent = a.desc;
+      document.getElementById('stage-tags').innerHTML = a.tags.map(t => `<span class="itag ${t.cls}">${t.text}</span>`).join('');
+      closeHotspotCard();
+      renderPins();
+    }
+
+    function renderPins() {
+      const layer = document.getElementById('hotspot-layer');
+      const a = ARTIFACTS[curArtifact];
+      layer.innerHTML = a.pins.map((p, i) => `
+        <button class="hotspot-pin ${p.kind === 'friction' ? 'friction' : ''}"
+                style="left:${p.x}%; top:${p.y}%;"
+                onclick="openHotspotCard(${i}, this)"
+                title="${p.title}">${i + 1}</button>
+      `).join('');
+      layer.classList.toggle('hidden', !pinsVisible || loupeActive);
+    }
+
+    function openHotspotCard(pinIdx, btnEl) {
+      const p = ARTIFACTS[curArtifact].pins[pinIdx];
+      document.querySelectorAll('.hotspot-pin').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const badge = document.getElementById('hc-badge');
+      badge.textContent = p.badge;
+      badge.className = 'hc-badge ' + (p.kind === 'friction' ? 'friction' : '');
+      document.getElementById('hc-title').textContent = p.title;
+      document.getElementById('hc-body').textContent = p.body;
+      document.getElementById('hotspot-card').classList.add('open');
+    }
+
+    function closeHotspotCard() {
+      document.getElementById('hotspot-card').classList.remove('open');
+      document.querySelectorAll('.hotspot-pin').forEach(b => b.classList.remove('active'));
+    }
+
+    function togglePins() {
+      pinsVisible = !pinsVisible;
+      document.getElementById('btn-pins').classList.toggle('active', pinsVisible);
+      if (!pinsVisible) closeHotspotCard();
+      renderPins();
+    }
+
+    function toggleLoupe() {
+      loupeActive = !loupeActive;
+      document.getElementById('btn-loupe').classList.toggle('active', loupeActive);
+      const vp = document.getElementById('stage-viewport');
+      vp.classList.toggle('loupe-on', loupeActive);
+      document.getElementById('loupe-lens').classList.remove('show');
+      document.getElementById('stage-hint').textContent = loupeActive
+        ? 'Move cursor over the interface to magnify (2.2x) — click Lens again to exit'
+        : 'Click any pulsing pin to inspect GUI friction & AHR fix';
+      if (loupeActive) closeHotspotCard();
+      renderPins();
+    }
+
+    // Subtle 3D floating tilt + live 2.2x magnifier lens
+    const floatWin = document.getElementById('float-win');
+    const stageVp = document.getElementById('stage-viewport');
+    const stageImg = document.getElementById('stage-img');
+    const lens = document.getElementById('loupe-lens');
+
+    stageVp.addEventListener('mousemove', (e) => {
+      const rect = stageVp.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rx = ((y / rect.height) - 0.5) * -2.2;
+      const ry = ((x / rect.width) - 0.5) * 2.2;
+      floatWin.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+
+      if (loupeActive) {
+        const zoom = 2.2;
+        lens.style.left = x + 'px';
+        lens.style.top = y + 'px';
+        lens.style.backgroundImage = `url("${stageImg.src}")`;
+        lens.style.backgroundSize = `${rect.width * zoom}px ${rect.height * zoom}px`;
+        lens.style.backgroundPosition = `${-(x * zoom - 105)}px ${-(y * zoom - 105)}px`;
+        lens.classList.add('show');
+      }
+    });
+    stageVp.addEventListener('mouseleave', () => {
+      floatWin.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      lens.classList.remove('show');
+    });
 
     function renderInspector() {
       const a = ARTIFACTS[curArtifact];
@@ -517,6 +712,7 @@ a { color: #3b76e5; }
     }
     function stepInspector(delta) {
       curArtifact = (curArtifact + delta + ARTIFACTS.length) % ARTIFACTS.length;
+      selectArtifact(curArtifact);
       renderInspector();
     }
     function toggleZoom() {
@@ -531,6 +727,7 @@ a { color: #3b76e5; }
       if (e.key === 'ArrowRight') stepInspector(1);
       if (e.key === 'ArrowLeft') stepInspector(-1);
     });
+    selectArtifact(0);
   </script>
 
   <!-- Default Statcounter code for Agent Health Record
