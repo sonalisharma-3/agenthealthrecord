@@ -832,47 +832,91 @@ p code, li code {
       <div class="chart-card">
         <div class="chart-top">
           <div style="font-weight:800;font-size:1.02rem;color:#1d1d1f;">Execution Time, Token Usage &amp; API Cost (Means): GHR vs. AHR</div>
+          <div class="video-tabs" style="margin:0;">
+            <button class="vtab active" onclick="renderEffBench('MIMIC-IV-Agent', this)">MIMIC-IV-Agent (150)</button>
+            <button class="vtab" onclick="renderEffBench('Health-CUA', this)">Health-CUA (150)</button>
+            <button class="vtab" onclick="renderEffBench('PhysicianBench', this)">PhysicianBench (100)</button>
+          </div>
           <div class="chart-legend">
             <span><i class="dot" style="background:#FF0A23;"></i>GUI Health Record</span>
             <span><i class="dot" style="background:#84C6FA;"></i>Agent Health Record</span>
           </div>
         </div>
-        <div class="panel3-grid">
-          <div class="p3-box">
-            <div class="p3-title">A. Mean Time / Task (MIMIC-IV-Agent)</div>
-            <div class="p3-row"><div class="p3-mname"><span>Claude Opus 5.5</span><span><span style="color:#FF0A23;">385s</span> &rarr; <span style="color:#2563eb;">35s</span> <span class="p3-meta-sub">(10.9&times;)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:60.2%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:5.5%;"></div></div></div></div>
-            <div class="p3-row"><div class="p3-mname"><span>Gemini 4 Neon</span><span><span style="color:#FF0A23;">464s</span> &rarr; <span style="color:#2563eb;">116s</span> <span class="p3-meta-sub">(4.0&times;)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:72.5%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:18.1%;"></div></div></div></div>
-            <div class="p3-row"><div class="p3-mname"><span>Claude Fable 5.2</span><span><span style="color:#FF0A23;">388s</span> &rarr; <span style="color:#2563eb;">35s</span> <span class="p3-meta-sub">(11.1&times;)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:60.6%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:5.5%;"></div></div></div></div>
-            <div class="p3-row"><div class="p3-mname"><span>Gemini 4 Hydrogen</span><span><span style="color:#FF0A23;">331s</span> &rarr; <span style="color:#2563eb;">84s</span> <span class="p3-meta-sub">(3.9&times;)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:51.7%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:13.1%;"></div></div></div></div>
-            <div class="p3-row"><div class="p3-mname"><span>GPT-6.2 Astra</span><span><span style="color:#FF0A23;">165s</span> &rarr; <span style="color:#2563eb;">38s</span> <span class="p3-meta-sub">(4.3&times;)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:25.8%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:5.9%;"></div></div></div></div>
-            <div class="p3-row"><div class="p3-mname"><span>Gemini 4 Carbon</span><span><span style="color:#FF0A23;">640s</span> &rarr; <span style="color:#2563eb;">239s</span> <span class="p3-meta-sub">(2.7&times;)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:100.0%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:37.3%;"></div></div></div></div>
-            <div class="p3-row"><div class="p3-mname"><span>GPT-6.2 Sol</span><span><span style="color:#FF0A23;">110s</span> &rarr; <span style="color:#2563eb;">41s</span> <span class="p3-meta-sub">(2.7&times;)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:17.2%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:6.4%;"></div></div></div></div>
-            <div class="p3-row"><div class="p3-mname"><span>Claude Sonnet 5.5</span><span><span style="color:#FF0A23;">250s</span> &rarr; <span style="color:#2563eb;">21s</span> <span class="p3-meta-sub">(11.8&times;)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:39.1%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:3.3%;"></div></div></div></div>
-            <div class="p3-row"><div class="p3-mname"><span>GPT-6 Luna</span><span><span style="color:#FF0A23;">170s</span> &rarr; <span style="color:#2563eb;">57s</span> <span class="p3-meta-sub">(3.0&times;)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:26.6%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:8.9%;"></div></div></div></div>
-            <div class="p3-row p3-mean-row"><div class="p3-mname"><span><strong>Mean (9 models)</strong></span><span><span style="color:#FF0A23;">323s</span> &rarr; <span style="color:#2563eb;">74s</span> <span class="p3-meta-sub">(4.4&times;)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:50.5%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:11.6%;"></div></div></div></div>
-          </div>
-
-          <div class="p3-box">
-            <div class="p3-title">B. Mean Tokens / Task (PhysicianBench)</div>
-            <div class="p3-row"><div class="p3-mname"><span>Claude Opus 5.5</span><span><span style="color:#FF0A23;">5.95M</span> &rarr; <span style="color:#2563eb;">2.95M</span> <span class="p3-meta-sub">(2.0&times;)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:100.0%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:49.6%;"></div></div></div></div>
-            <div class="p3-row"><div class="p3-mname"><span>Gemini 4 Neon</span><span><span style="color:#FF0A23;">5.14M</span> &rarr; <span style="color:#2563eb;">2.46M</span> <span class="p3-meta-sub">(2.1&times;)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:86.4%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:41.4%;"></div></div></div></div>
-            <div class="p3-row"><div class="p3-mname"><span>Claude Fable 5.2</span><span><span style="color:#FF0A23;">3.56M</span> &rarr; <span style="color:#2563eb;">3.24M</span> <span class="p3-meta-sub">(1.1&times;)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:59.8%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:54.5%;"></div></div></div></div>
-            <div class="p3-row"><div class="p3-mname"><span>Claude Sonnet 5.5</span><span><span style="color:#FF0A23;">2.23M</span> &rarr; <span style="color:#2563eb;">0.61M</span> <span class="p3-meta-sub">(3.7&times;)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:37.5%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:10.3%;"></div></div></div></div>
-            <div class="p3-row"><div class="p3-mname"><span>GPT-6.2 Sol</span><span><span style="color:#FF0A23;">1.21M</span> &rarr; <span style="color:#2563eb;">0.55M</span> <span class="p3-meta-sub">(2.2&times;)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:20.3%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:9.2%;"></div></div></div></div>
-            <div class="p3-row"><div class="p3-mname"><span>GPT-6.2 Astra</span><span><span style="color:#FF0A23;">0.56M</span> &rarr; <span style="color:#2563eb;">0.21M</span> <span class="p3-meta-sub">(2.7&times;)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:9.4%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:3.5%;"></div></div></div></div>
-          </div>
-
-          <div class="p3-box">
-            <div class="p3-title">C. Mean API Cost / Task (USD)</div>
-            <div class="p3-row"><div class="p3-mname"><span>Claude Fable 5.2 (MIMIC)</span><span><span style="color:#FF0A23;">$1.14</span> &rarr; <span style="color:#2563eb;">$0.27</span> <span class="p3-meta-sub">(4.3&times;)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:61.6%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:14.4%;"></div></div></div></div>
-            <div class="p3-row"><div class="p3-mname"><span>Claude Opus 5.5 (MIMIC)</span><span><span style="color:#FF0A23;">$0.77</span> &rarr; <span style="color:#2563eb;">$0.13</span> <span class="p3-meta-sub">(5.7&times;)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:41.5%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:7.2%;"></div></div></div></div>
-            <div class="p3-row"><div class="p3-mname"><span>Claude Sonnet 5.5 (MIMIC)</span><span><span style="color:#FF0A23;">$0.35</span> &rarr; <span style="color:#2563eb;">$0.05</span> <span class="p3-meta-sub">(6.7&times;)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:19.1%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:2.8%;"></div></div></div></div>
-            <div class="p3-row p3-mean-row"><div class="p3-mname"><span><strong>MIMIC-IV-Agent Mean</strong></span><span><span style="color:#FF0A23;">$0.75</span> &rarr; <span style="color:#2563eb;">$0.15</span> <span class="p3-meta-sub">(5.0&times;)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:40.7%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:8.2%;"></div></div></div></div>
-            <div class="p3-row"><div class="p3-mname"><span><strong>Health-CUA Mean</strong></span><span><span style="color:#FF0A23;">$1.43</span> &rarr; <span style="color:#2563eb;">$1.23</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:77.2%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:66.6%;"></div></div></div></div>
-            <div class="p3-row"><div class="p3-mname"><span><strong>PhysicianBench Mean</strong></span><span><span style="color:#FF0A23;">$1.85</span> &rarr; <span style="color:#2563eb;">$1.58</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:100.0%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:85.2%;"></div></div></div></div>
-          </div>
-        </div>
+        <div class="panel3-grid" id="eff-grid"></div>
       </div>
+      <script>
+        const EFF_DATA = {
+          "MIMIC-IV-Agent": {
+            timeMax: 650, tokMax: 3.1, costMax: 1.25,
+            models: [
+              {m:"Claude Opus 5.5",   tg:385.0, ta:35.2,  kg:2.99, ka:null, cg:0.767, ca:0.134},
+              {m:"Claude Fable 5.2",  tg:388.3, ta:34.8,  kg:null, ka:0.12, cg:1.141, ca:0.267},
+              {m:"Claude Sonnet 5.5", tg:250.5, ta:21.3,  kg:0.89, ka:null, cg:0.353, ca:0.053},
+              {m:"Gemini 4 Neon",     tg:463.8, ta:116.5, kg:0.48, ka:null, cg:null,  ca:null},
+              {m:"Gemini 4 Hydrogen", tg:331.2, ta:84.2,  kg:0.71, ka:null, cg:null,  ca:null},
+              {m:"Gemini 4 Carbon",   tg:639.9, ta:239.0, kg:0.41, ka:null, cg:null,  ca:null},
+              {m:"GPT-6.2 Astra",     tg:165.0, ta:38.3,  kg:null, ka:null, cg:null,  ca:null},
+              {m:"GPT-6.2 Sol",       tg:110.0, ta:40.9,  kg:null, ka:null, cg:null,  ca:null},
+              {m:"GPT-6 Luna",        tg:169.8, ta:56.5,  kg:null, ka:null, cg:null,  ca:null}
+            ]
+          },
+          "Health-CUA": {
+            timeMax: 610, tokMax: 4.0, costMax: 2.35,
+            models: [
+              {m:"Claude Opus 5.5",   tg:150.0, ta:151.6, kg:2.73, ka:2.54, cg:1.448, ca:1.298},
+              {m:"Claude Fable 5.2",  tg:137.6, ta:146.1, kg:2.21, ka:3.02, cg:2.195, ca:2.106},
+              {m:"Claude Sonnet 5.5", tg:114.1, ta:76.6,  kg:2.42, ka:0.86, cg:0.644, ca:0.296},
+              {m:"Gemini 4 Neon",     tg:474.5, ta:220.4, kg:3.79, ka:1.94, cg:null,  ca:null},
+              {m:"Gemini 4 Hydrogen", tg:223.3, ta:140.4, kg:1.95, ka:2.61, cg:null,  ca:null},
+              {m:"Gemini 4 Carbon",   tg:595.4, ta:439.1, kg:2.31, ka:null, cg:null,  ca:null},
+              {m:"GPT-6.2 Astra",     tg:111.3, ta:47.4,  kg:0.59, ka:0.14, cg:null,  ca:null},
+              {m:"GPT-6.2 Sol",       tg:91.7,  ta:49.1,  kg:1.00, ka:0.69, cg:null,  ca:null},
+              {m:"GPT-6 Luna",        tg:22.8,  ta:112.8, kg:0.14, ka:0.16, cg:null,  ca:null}
+            ]
+          },
+          "PhysicianBench": {
+            timeMax: 730, tokMax: 6.1, costMax: 2.9,
+            models: [
+              {m:"Claude Opus 5.5",   tg:360.5, ta:201.9, kg:5.95, ka:2.95, cg:2.319, ca:1.681},
+              {m:"Claude Fable 5.2",  tg:269.5, ta:190.1, kg:3.56, ka:3.24, cg:2.717, ca:2.735},
+              {m:"Claude Sonnet 5.5", tg:142.3, ta:63.0,  kg:2.23, ka:0.61, cg:0.508, ca:0.312},
+              {m:"Gemini 4 Neon",     tg:314.1, ta:383.7, kg:5.14, ka:2.46, cg:null,  ca:null},
+              {m:"Gemini 4 Hydrogen", tg:262.4, ta:260.1, kg:1.84, ka:3.53, cg:null,  ca:null},
+              {m:"Gemini 4 Carbon",   tg:714.2, ta:533.4, kg:2.59, ka:3.94, cg:null,  ca:null},
+              {m:"GPT-6.2 Astra",     tg:153.8, ta:131.2, kg:0.56, ka:0.21, cg:null,  ca:null},
+              {m:"GPT-6.2 Sol",       tg:148.3, ta:138.5, kg:1.21, ka:0.55, cg:null,  ca:null},
+              {m:"GPT-6 Luna",        tg:25.4,  ta:171.8, kg:0.15, ka:0.16, cg:null,  ca:null}
+            ]
+          }
+        };
+        function renderEffBench(bName, btn) {
+          if (btn) {
+            btn.parentElement.querySelectorAll('.vtab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+          }
+          const d = EFF_DATA[bName];
+          const mkRow = (name, gv, av, maxv, fmt, isMean) => {
+            const gTxt = gv == null ? '—' : fmt(gv);
+            const aTxt = av == null ? '—' : fmt(av);
+            const gw = gv == null ? 0 : Math.min(100, (gv / maxv) * 100);
+            const aw = av == null ? 0 : Math.min(100, (av / maxv) * 100);
+            const ratio = (gv && av && gv > av) ? ` <span class="p3-meta-sub">(${(gv/av).toFixed(1)}&times;)</span>` : '';
+            return `<div class="p3-row${isMean ? ' p3-mean-row' : ''}"><div class="p3-mname"><span>${isMean ? '<strong>'+name+'</strong>' : name}</span><span><span style="color:#FF0A23;">${gTxt}</span> &rarr; <span style="color:#2563eb;">${aTxt}</span>${ratio}</span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:${gw.toFixed(1)}%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:${aw.toFixed(1)}%;"></div></div></div></div>`;
+          };
+          const avg = arr => { const v = arr.filter(x => x != null); return v.length ? v.reduce((a,b)=>a+b,0)/v.length : null; };
+          const tRows = d.models.map(x => mkRow(x.m, x.tg, x.ta, d.timeMax, v => Math.round(v)+'s', false)).join('')
+            + mkRow('Mean (9 models)', avg(d.models.map(x=>x.tg)), avg(d.models.map(x=>x.ta)), d.timeMax, v => Math.round(v)+'s', true);
+          const kRows = d.models.map(x => mkRow(x.m, x.kg, x.ka, d.tokMax, v => v.toFixed(2)+'M', false)).join('')
+            + mkRow('Mean (logged)', avg(d.models.map(x=>x.kg)), avg(d.models.map(x=>x.ka)), d.tokMax, v => v.toFixed(2)+'M', true);
+          const cRows = d.models.map(x => mkRow(x.m, x.cg, x.ca, d.costMax, v => '$'+v.toFixed(2), false)).join('')
+            + mkRow('Mean (logged)', avg(d.models.map(x=>x.cg)), avg(d.models.map(x=>x.ca)), d.costMax, v => '$'+v.toFixed(2), true);
+          document.getElementById('eff-grid').innerHTML =
+            `<div class="p3-box"><div class="p3-title">A. Mean Time / Task (${bName})</div>${tRows}</div>` +
+            `<div class="p3-box"><div class="p3-title">B. Mean Tokens / Task (${bName})</div>${kRows}</div>` +
+            `<div class="p3-box"><div class="p3-title">C. Mean API Cost / Task (${bName})</div>${cRows}</div>`;
+        }
+        renderEffBench('MIMIC-IV-Agent', null);
+      </script>
     </section>
 
     <!-- Cross-Model Tool Attribution (Brief + Donut Charts) -->
