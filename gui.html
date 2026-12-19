@@ -267,6 +267,8 @@ a { color: #3b76e5; }
 
     /* Interactive Friction Pins (Clean & Static, No Pulse) */
     .hotspot-layer { position: absolute; inset: 0; z-index: 15; pointer-events: none; transition: opacity 0.2s ease; }
+    .tool-toggle.pins-btn { color: #6ea4ff; border-color: #b8d3ff; font-weight: 700; }
+    .tool-toggle.pins-btn.active { background: #6ea4ff; border-color: #6ea4ff; color: #ffffff; }
     .hotspot-layer.hidden { opacity: 0; pointer-events: none; }
     .hotspot-pin {
       position: absolute; transform: translate(-50%, -50%);
@@ -421,7 +423,7 @@ a { color: #3b76e5; }
             <button class="app-tab" id="tab-2" onclick="selectArtifact(2)">WSI Pathology Viewer</button>
           </div>
           <div class="stage-actions">
-            <button class="tool-toggle active" id="btn-pins" onclick="togglePins()" style="background:#6ea4ff;border-color:#6ea4ff;color:#ffffff;font-weight:700;">Points of Friction</button>
+            <button class="tool-toggle pins-btn active" id="btn-pins" onclick="togglePins()">Points of Friction</button>
             <button class="tool-toggle" id="btn-loupe" onclick="toggleLoupe()" title="Magnifier Lens" aria-label="Magnifier Lens" style="padding:7px 10px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
             <button class="tool-toggle" onclick="openInspector(curArtifact)" title="Fullscreen" aria-label="Fullscreen" style="padding:7px 10px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
           </div>
