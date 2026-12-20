@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Letting Agents Redesign EHR &amp; Clinical Software</title>
+  <style>
+    
+:root {
+  --ink: #1d1d1f;
+  --periwinkle: #ABD1FF;
+  --periwinkle-dark: #84C6FA;
+  --periwinkle-soft: #eef6ff;
+  --purple-light: #E7D0F2;
+  --lavender: #E7D0F2;
+  --lavender-bg: #faf5fd;
+  --blush: #FFDEDE;
+  --text: #1f2433;
+  --muted: #6e6e73;
+  --border: #e6eaf2;
+  --card-bg: #ffffff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: #ffffff;
+  line-height: 1.65;
+}
+a { color: #3b76e5; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+p code, li code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  font-size: 0.85em;
+  background: #f4f7fc;
+  border: 1px solid #dce4f2;
+  color: #1e3a8a;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+.top-nav {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #dfe5f0;
+}
+.top-nav-inner {
+  max-width: 1180px; margin: 0 auto; padding: 10px 24px;
+  display: flex; align-items: center; justify-content: flex-end; gap: 14px; flex-wrap: wrap;
+}
+.nav-term-brand {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  font-size: 0.78rem; color: #475467; text-decoration: none;
+}
+.nav-term-path {
+  background: #f6f8fb; border: 1px solid #e2e8f0; border-radius: 6px;
+  padding: 3px 9px; color: #334155; font-weight: 600;
+}
+.nav-status-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #22c55e; display: inline-block;
+  box-shadow: 0 0 0 3px rgba(34,197,94,0.15);
+}
+.nav-pills {
+  display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap;
+  background: #f4f6fa; padding: 4px; border-radius: 10px; border: 1px solid #e2e7f1;
+}
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border-radius: 7px;
+  font-size: 0.84rem; font-weight: 600; text-decoration: none;
+  color: #334155; background: transparent; border: 1px solid transparent;
+  transition: all 0.16s ease;
+}
+.nav-pill:hover { background: #ffffff; border-color: #d5deec; color: #1d1d1f; }
+.nav-pill.active {
+  background: #1d1d1f; color: #ffffff; border-color: #1d1d1f;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+}
+.nav-pill.active::before {
+  content: ">";
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  color: #85B5FF; font-weight: 800; margin-right: 1px;
+}
+.hero-wrap {
+  background-color: #ffffff;
+  background-image: radial-gradient(#dce4f0 1.1px, transparent 1.1px);
+  background-size: 22px 22px;
+  padding: 40px 24px 32px;
+  border-bottom: 1px dashed #dfe5f0;
+}
+.hero-term-window {
+  max-width: 1060px; margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #d7dfed;
+  border-radius: 16px;
+  box-shadow: 0 16px 44px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(15, 23, 42, 0.03);
+  overflow: hidden;
+}
+.hero-term-bar {
+  background: #f6f8fb;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 9px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  font-size: 0.75rem; color: #64748b;
+}
+.hero-term-meta {
+  display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: #475467;
+}
+.hero-term-tag {
+  background: #ffffff; border: 1px solid #dce4f2; border-radius: 5px;
+  padding: 2px 8px; font-size: 0.71rem; color: #3b66c4; font-weight: 700;
+}
+.hero-inner { max-width: 960px; margin: 0 auto; text-align: center; padding: 38px 28px 36px; }
+.hero-title {
+  font-size: clamp(2.05rem, 4.3vw, 3.3rem);
+  font-weight: 850; letter-spacing: -0.03em; line-height: 1.14;
+  color: #6ea4ff; text-shadow: none; margin: 0 0 22px;
+}
+.hero-prompt {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  color: #85B5FF; font-weight: 700; margin-right: 10px;
+}
+@keyframes heroBlink {
+  0%, 42% { opacity: 1; }
+  48%, 88% { opacity: 0; }
+  94%, 100% { opacity: 1; }
+}
+.hero-cursor {
+  display: inline-block; width: 11px; height: 0.86em;
+  background: #85B5FF; vertical-align: -3px; margin-left: 6px;
+  border-radius: 2px; opacity: 1;
+}
+.hero-cursor.run-blink {
+  animation: heroBlink 0.75s ease-in-out 2 forwards;
+}
+.authors {
+  font-size: 1.02rem; font-weight: 600; color: var(--ink); margin-bottom: 8px;
+}
+.authors sup { color: #5c97ff; font-weight: 700; }
+.affils {
+  font-size: 0.88rem; color: var(--muted); line-height: 1.55; margin-bottom: 0;
+}
+.hero-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 18px; border-radius: 9px;
+  font-size: 0.85rem; font-weight: 600; text-decoration: none;
+  color: #1d1d1f; background: #f8fafd; border: 1px solid #d5deec;
+  box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  transition: all 0.15s ease;
+}
+.hero-btn:hover { background: #ffffff; border-color: #85B5FF; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(133,181,255,0.18); }
+.hero-btn.primary { background: #1d1d1f; color: #ffffff; border-color: #1d1d1f; box-shadow: 0 4px 12px rgba(0,0,0,0.10); }
+.hero-btn.primary:hover { background: #2c2c30; border-color: #2c2c30; }
+.container { max-width: 1140px; margin: 0 auto; padding: 36px 32px 72px; }
+.dashed-card {
+  background: transparent; border: none; border-radius: 0;
+  padding: 28px 0 36px; margin-bottom: 12px; border-bottom: 1px dashed #d8e0ee;
+}
+.section-h2 {
+  font-size: 1.62rem; font-weight: 800; color: var(--ink); margin: 0 0 14px; letter-spacing: -0.02em;
+}
+.section-h2::before {
+  content: "> ";
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  color: #6ea4ff;
+  font-weight: 700;
+}
+.section-h3 {
+  font-size: 1.18rem; font-weight: 800; color: var(--ink); margin: 26px 0 10px; letter-spacing: -0.015em;
+}
+.section-h3.cursor-h::before {
+  content: "> ";
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  color: #6ea4ff;
+  font-weight: 700;
+}
+.p3-meta-sub { font-size: 0.71rem; font-weight: 600; color: #64748b; margin-left: 6px; }
+.p3-mean-row { margin-top: 12px; padding-top: 10px; border-top: 1.5px dashed #cbd5e1; }
+.pill-badge {
+  display: inline-block; padding: 3px 11px; border-radius: 999px;
+  font-size: 0.76rem; font-weight: 700; background: var(--periwinkle-soft); color: var(--periwinkle-dark);
+}
+
+    .video-section { max-width: 1180px; margin: 22px auto 20px; padding: 0 24px; background: #ffffff; }
+    .video-banner {
+      max-width: 100%; margin: 0 auto; background: #ffffff;
+      border: 1px solid #d7dfed; border-radius: 16px; padding: 0;
+      box-shadow: 0 14px 38px rgba(15, 23, 42, 0.05); overflow: hidden;
+    }
+    .video-banner-bar {
+      background: #f6f8fb; border-bottom: 1px solid #e2e8f0;
+      padding: 9px 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 0.75rem; color: #475467; font-weight: 600;
+    }
+    .video-banner-body { padding: 20px 22px 22px; }
+    .video-tabs {
+      display: inline-flex; gap: 4px; flex-wrap: wrap; justify-content: center;
+      background: #f4f6fa; padding: 4px; border-radius: 10px; border: 1px solid #e2e7f1; margin: 0 auto 20px;
+    }
+    @media (max-width: 780px) { .video-tabs { grid-template-columns: 1fr; } }
+    .vtab {
+      padding: 8px 16px; border-radius: 7px; border: 1px solid transparent;
+      background: transparent; font-weight: 600; font-size: 0.84rem; cursor: pointer; color: #334155;
+      transition: all 0.16s ease;
+    }
+    .vtab:hover { background: #ffffff; border-color: #d5deec; color: #1d1d1f; }
+    .vtab.active { background: #1d1d1f; color: #ffffff; box-shadow: 0 1px 5px rgba(0,0,0,0.12); }
+    .task-meta-bar {
+      background: #f8fafd; border: 1px solid #dce4f2; border-left: 3px solid #85B5FF; border-radius: 10px;
+      padding: 13px 16px; margin-bottom: 18px; font-size: 0.91rem;
+    }
+    .task-meta-bar .tm-task { font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+    .task-meta-bar .tm-model { font-size: 0.83rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; }
+    .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    @media (max-width: 880px) { .video-grid { grid-template-columns: 1fr; } }
+    .race-col { display: flex; flex-direction: column; gap: 12px; }
+    .race-header { display: flex; justify-content: space-between; align-items: flex-end; }
+    .race-label { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .race-clock { font-size: 1.85rem; font-weight: 850; font-variant-numeric: tabular-nums; line-height: 1.1; color: var(--ink); }
+    .race-clock.ahr { color: var(--periwinkle-dark); }
+    .race-status { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .race-status.done { color: #059669; }
+    .vid-frame {
+      position: relative; overflow: hidden;
+      background: #ffffff;
+      aspect-ratio: 16 / 10; width: 100%;
+      border: 1px solid #d7dfed; border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+    }
+    .vid-frame video { width: 100%; height: 100%; display: block; object-fit: contain; background: #ffffff; }
+    .done-pill {
+      position: absolute; top: 12px; right: 12px; background: #059669; color: #fff;
+      padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      opacity: 0; transform: translateY(-4px); transition: all 0.25s ease; pointer-events: none;
+    }
+    .done-pill.show { opacity: 1; transform: translateY(0); }
+    .callout-box {
+      border-radius: 12px; padding: 12px 14px; font-size: 0.84rem; line-height: 1.45;
+      height: 84px; overflow: hidden; transition: all 0.2s ease;
+    }
+    .callout-ghr { background: rgba(255,222,222,0.35); border: 1px solid #FFDEDE; color: #7f1d1d; }
+    .callout-ahr { background: rgba(171,209,255,0.22); border: 1px solid #ABD1FF; color: #1e3a8a; }
+    .callout-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 3px; }
+    .term-window {
+      background: #ffffff; color: #1e2433; border-radius: 11px; overflow: hidden;
+      border: 1px solid #d7dfed; box-shadow: 0 6px 18px rgba(15,23,42,0.04);
+    }
+    .term-bar {
+      background: #f6f8fb; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 0.74rem; font-weight: 700; color: #475467;
+    }
+    .term-dots { display: flex; gap: 6px; align-items: center; }
+    .tdot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .tdot.r { background: #ff5f56; } .tdot.y { background: #ffbd2e; } .tdot.g { background: #27c93f; }
+    .term-body {
+      height: 225px; overflow-y: auto; padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 0.80rem; line-height: 1.65;
+      scroll-behavior: smooth; background: #ffffff;
+    }
+    .t-row {
+      display: flex; gap: 10px; padding: 5px 8px; border-radius: 8px;
+      opacity: 0.35; transition: opacity 0.25s ease, background 0.25s ease;
+    }
+    .t-row.seen { opacity: 0.88; }
+    .t-row.current { opacity: 1; background: rgba(171,209,255,0.22); }
+    .t-ts { color: #64748b; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .t-tag { font-weight: 800; flex-shrink: 0; width: 78px; }
+    .tag-OBSERVE { color: #84C6FA; }
+    .tag-ACTION { color: #4f46e5; }
+    .tag-FRICTION { color: #b45309; }
+    .tag-TOOL { color: #0284c7; }
+    .tag-RESULT { color: #059669; }
+    .tag-COMPLETE { color: #047857; }
+    .t-msg { color: #1e2433; word-break: break-word; }
+    .t-code { background: #eaf2ff; color: #1d4ed8; padding: 2px 6px; border-radius: 5px; font-weight: 600; }
+    .timeline-bar {
+      margin-top: 20px; padding-top: 16px; border-top: 1px solid #eceef8;
+    }
+    .tl-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .tl-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .vbtn {
+      padding: 6px 14px; border-radius: 8px; border: 1px solid #d5deec;
+      background: #fff; font-weight: 700; font-size: 0.83rem; cursor: pointer; color: var(--ink);
+    }
+    .vbtn:hover { border-color: #85B5FF; background: #f8fbff; }
+    .vbtn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .vbtn.spd.active { background: #1b2240; color: #fff; border-color: #1b2240; }
+    .tl-scrubber { width: 100%; accent-color: var(--periwinkle); cursor: pointer; }
+    .tl-summary {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid #f0f2f8;
+    }
+    .tls-lbl { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .tls-val { font-size: 1.2rem; font-weight: 800; color: var(--ink); }
+    .tls-val.spd { color: var(--periwinkle-dark); }
+    .contrib-list { padding-left: 20px; margin: 14px 0 0; }
+    .contrib-list li { margin-bottom: 10px; }
+    .m-icon { width: 16px; height: 16px; vertical-align: -3px; margin-right: 6px; display: inline-block; flex-shrink: 0; }
+.data-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.87rem; font-variant-numeric: tabular-nums; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; }
+    .data-table th, .data-table td { padding: 9px 12px; border-bottom: 1px solid #eaeef6; text-align: left; }
+    .data-table tbody tr:hover { background: #f9fbff; }
+    .data-table th { color: #475467; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.05em; background: #f6f8fb; border-bottom: 1px solid #dfe5f0; }
+    .gain { color: var(--periwinkle-dark); font-weight: 700; }
+    .loop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 18px 0; }
+    .loop-step {
+      background: #fafaff; border: 1px solid #e4e6f7; border-radius: 14px; padding: 16px 18px;
+    }
+    .step-num {
+      display: inline-flex; width: 26px; height: 26px; border-radius: 999px;
+      background: var(--periwinkle); color: #fff; font-weight: 800; font-size: 0.82rem;
+      align-items: center; justify-content: center; margin-right: 8px;
+    }
+    .loop-step h4 { margin: 0 0 6px; font-size: 0.96rem; color: var(--ink); display: flex; align-items: center; }
+    .loop-step p { margin: 0; font-size: 0.87rem; color: var(--muted); }
+    .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.86rem; }
+    .bar-label { width: 145px; font-weight: 600; flex-shrink: 0; }
+    .bar-track { flex: 1; height: 22px; background: #eef0f7; border-radius: 999px; overflow: hidden; display: flex; }
+    .bar-mcp { background: #84C6FA; color: #fff; font-size: 0.74rem; font-weight: 700; display: flex; align-items: center; padding-left: 10px; }
+    .bar-gui { background: #FF0A23; color: #fff; font-size: 0.74rem; font-weight: 700; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; }
+    .refs ol { padding-left: 20px; font-size: 0.86rem; color: var(--muted); }
+    .refs li { margin-bottom: 6px; }
+    .table-scroll { overflow-x: auto; }
+  
+    .apple-strip { max-width: 1220px; margin: 18px auto 12px; padding: 0 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 820px) { .apple-strip { grid-template-columns: 1fr; } }
+    .apple-card {
+      border-radius: 24px; padding: 28px 28px 26px; text-decoration: none; color: #1d1d1f;
+      transition: transform 0.18s ease, box-shadow 0.18s ease; display: block;
+    }
+    .apple-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(0,0,0,0.08); }
+    .apple-card.c-blush { background: #FFDEDE; }
+    .apple-card.c-blue  { background: #ABD1FF; }
+    .apple-card.c-lav   { background: #E7D0F2; }
+    .ac-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; margin-bottom: 6px; }
+    .ac-title { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px; }
+    .ac-desc { font-size: 0.9rem; line-height: 1.45; margin: 0; opacity: 0.85; }
+
+  
+    .vid-pill-float {
+      position: absolute; top: 12px; left: 12px; z-index: 5;
+      background: rgba(255,255,255,0.93); backdrop-filter: blur(10px);
+      border: 1px solid #d7dfed; border-radius: 8px;
+      padding: 5px 12px; display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.79rem; font-weight: 700; color: #1d1d1f;
+      box-shadow: 0 3px 10px rgba(15,23,42,0.07);
+    }
+    .vid-pill-float .vp-clk { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-variant-numeric: tabular-nums; color: #3b82f6; font-weight: 800; }
+    .term-footer {
+      border-top: 1px solid #dfe5f0; background: #f7f9fc;
+      padding: 14px 24px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 0.76rem; color: #64748b;
+    }
+    .term-footer-inner {
+      max-width: 1140px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+
+  
+    .chart-card { background:#ffffff; border:1px solid #e6ebf5; border-radius:16px; padding:22px 24px; margin:20px 0 24px; }
+    .chart-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px; }
+    .chart-legend { display:flex; gap:16px; font-size:0.84rem; font-weight:700; color:#475467; }
+    .chart-legend .dot { display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+    .panel3-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+    @media (max-width: 960px) { .panel3-grid { grid-template-columns:1fr; } }
+    .p3-box { background:#fafbff; border:1px solid #ebeff8; border-radius:14px; padding:16px; }
+    .p3-title { font-size:0.9rem; font-weight:800; color:#1d1d1f; margin-bottom:12px; }
+    .p3-row { margin-bottom:9px; }
+    .p3-mname { font-size:0.78rem; font-weight:700; color:#1d1d1f; margin-bottom:3px; display:flex; justify-content:space-between; }
+    .p3-bars { display:flex; flex-direction:column; gap:3px; }
+    .p3-track { height:10px; background:#edf0f7; border-radius:999px; overflow:hidden; }
+    .p3-fill-ghr { height:100%; background:#FF0A23; border-radius:999px; }
+    .p3-fill-ahr { height:100%; background:#84C6FA; border-radius:999px; }
+
+  
+    
+
+  
+    /* Smooth In-Place Hero Morph Intro (Zero Fullscreen Blocker) */
+    body.intro-active .authors,
+    body.intro-active .affils,
+    body.intro-active .hero-actions-wrap {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    body.intro-active .top-nav,
+    body.intro-active .intro-above-vid,
+    body.intro-active .video-section,
+    body.intro-active main {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .authors, .affils, .hero-actions-wrap {
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .top-nav, .intro-above-vid, .video-section, main {
+      transition: opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.1s, transform 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+    }
+    .hero-term-window {
+      transition: transform 0.68s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.68s ease;
+    }
+    body.intro-active .hero-term-window {
+      transform: translateY(5vh) scale(1.035);
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.11);
+    }
+
+  
+    .fig-panel {
+      background: #ffffff; border: 1.5px dashed #d5dcef; border-radius: 20px;
+      padding: 22px 24px; margin: 22px 0;
+    }
+    .fig-head { font-size: 0.96rem; margin-bottom: 16px; color: #475467; }
+    .fig-head strong { color: #1d1d1f; font-weight: 800; }
+    .fig-head .fh-accent { color: #4f6ef7; font-weight: 800; }
+    .ghr-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 820px) { .ghr-shots { grid-template-columns: 1fr; } }
+    .ghr-win { border: 1px solid #dfe4f2; border-radius: 12px; overflow: hidden; background: #fff; }
+    .ghr-win-bar { background: #f6f8fc; padding: 6px 10px; font-size: 0.76rem; font-weight: 800; color: #334155; border-bottom: 1px solid #e6ebf5; display: flex; align-items: center; gap: 6px; }
+    .ghr-win img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
+    .also-strip { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 14px; font-size: 0.78rem; color: #64748b; }
+    .also-pill { padding: 3px 11px; border-radius: 999px; border: 1px solid #dbe4f8; background: #f5f8ff; color: #3b5bdb; font-weight: 600; }
+    .loop-cycle {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; position: relative;
+    }
+    @media (max-width: 820px) { .loop-cycle { grid-template-columns: 1fr; } }
+    .lc-card {
+      border-radius: 14px; padding: 14px 16px; border: 1.5px solid transparent;
+    }
+    .lc-1 { background: #fff1f2; border-color: #fecdd3; }
+    .lc-2 { background: #fffbeb; border-color: #fde68a; }
+    .lc-3 { background: #f0fdf4; border-color: #bbf7d0; }
+    .lc-4 { background: #ecfeff; border-color: #a5f3fc; }
+    .lc-5 { background: #eff6ff; border-color: #bfdbfe; }
+    .lc-6 { background: #f5f3ff; border-color: #ddd6fe; }
+    .lc-num { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: #1d1d1f; color: #fff; font-size: 0.74rem; font-weight: 800; align-items: center; justify-content: center; margin-right: 7px; }
+    .lc-card h4 { margin: 0 0 5px; font-size: 0.88rem; color: #1d1d1f; display: flex; align-items: center; }
+    .lc-card p { margin: 0; font-size: 0.80rem; color: #475467; line-height: 1.45; }
+    .dual-arch { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; }
+    @media (max-width: 880px) { .dual-arch { grid-template-columns: 1fr; } }
+    .da-stack { display: flex; flex-direction: column; gap: 10px; }
+    .da-top { background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; }
+    .da-mid { text-align: center; font-size: 0.76rem; font-weight: 700; color: #64748b; letter-spacing: 0.03em; }
+    .da-bot { background: #f0f8ff; border: 1.5px solid #bae6fd; border-radius: 14px; padding: 14px 16px; }
+    .da-suites { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    @media (max-width: 680px) { .da-suites { grid-template-columns: repeat(2, 1fr); } }
+    .da-suite { background: #fff; border: 1px solid #dbeafe; border-radius: 10px; padding: 8px 10px; font-size: 0.72rem; }
+    .da-suite strong { display: block; color: #1e40af; margin-bottom: 4px; font-size: 0.76rem; }
+    .da-eval { background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+    .da-vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin-top: 14px; }
+    .da-box { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 12px 8px; font-size: 0.78rem; font-weight: 800; color: #1d1d1f; }
+    .da-box.ahr { border-color: #85B5FF; background: #f2f9ff; color: #1e40af; }
+
+  
+    @keyframes botBob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    @keyframes eyeBlink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.12); } }
+    .cute-bot { display: inline-block; vertical-align: middle; animation: botBob 2.4s ease-in-out infinite; }
+    .cute-bot .bot-eye { transform-origin: center; animation: eyeBlink 3.6s infinite; }
+
+  </style>
+<style>[hidden]{display:none!important}
+:root{--offset:136px}
+.top-nav{position:relative}
+.chapters,.ends{display:flex}
+.chapters{position:sticky;top:0;z-index:50;background:white;border-bottom:1px solid #dfe5f0;justify-content:center;align-items:center;gap:clamp(18px,3.5vw,62px);padding:0 18px}
+.chapters a,.ends a,.expand{font-weight:600;font-size:14px;text-decoration:none;color:#526077}
+.chapters a{padding:18px 0 15px;border-bottom:3px solid transparent}
+.chapters small{color:#598ddc;font:12px monospace;margin-right:8px}
+.chapters a:hover,.chapters [aria-current]{color:var(--ink);border-color:#85b5ff}
+article{width:92%;max-width:1440px;margin:auto;padding:36px 0 56px}
+.paper{min-width:0}
+.paper [id],.paper section{scroll-margin-top:var(--offset)}
+.video-section,.intro-above-vid{padding:0!important;margin:0 auto!important;max-width:none!important}
+.expand{display:block;text-align:right;margin:6px 16px 0;font-size:13px}
+#replay{padding-top:10px!important}
+.paper p,.paper ol,.paper h2,.ends{max-width:none;margin:0 auto 22px!important;line-height:1.78;font-size:clamp(17px,1.28vw,19px)!important;text-wrap:pretty}
+.paper h2{font-size:clamp(24px,2.1vw,32px)!important;line-height:1.25;text-wrap:balance}
+.paper li{margin-bottom:12px}
+.paper .dashed-card{margin:0;padding:26px 0 36px}
+.paper .dashed-card+.dashed-card{padding-top:44px}
+.paper .dashed-card:last-of-type{border:none}
+#validation{margin-top:38px;border-top:1px dashed #d8e0ee}
+#validation>div,#adoption,#ownership{max-width:none;margin-inline:auto}
+#adoption,#ownership{width:100%;min-width:0}
+#ownership{margin-top:26px}
+#frictions{padding-top:12px}
+#references li{overflow-wrap:anywhere}
+#references li:target{background:#edf5ff}
+.ends{justify-content:space-between;border-top:1px dashed #d5deed;padding-top:20px;gap:18px}
+.ends a,.expand{color:#356bbd}
+.ends a:hover,.expand:hover{text-decoration:underline}
+@media(max-width:1050px){
+article{padding:24px 0 40px}
+.chapters{flex-wrap:wrap;gap:0 20px}
+.chapters a{font-size:13px;padding:10px 0 7px}
+}
+@media(max-width:760px){
+.chapters{gap:0 13px;padding:4px 6px}
+.chapters a{font-size:12px;padding:5px 4px}
+.chapters small{font-size:10px;margin-right:4px}
+.top-nav-inner,.nav-pills{justify-content:center}
+.top-nav-inner{padding:10px 4px}
+.nav-pill{font-size:clamp(10px,2.8vw,13px);padding:6px}
+.paper p,.paper ol{font-size:16px!important}
+#perf-eff-grid{grid-template-columns:minmax(0,1fr)!important}
+#validation>div,.p3-box,.chart-card{overflow-x:auto}
+#validation>div>div{min-width:490px}
+#replay{margin-inline:-3vw!important}
+}
+</style>
+<style>
+  .gb-loop {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1f2328;
+    margin: 22px 0 26px;
+  }
+  .gb-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr) 34px minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .gb-mid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr) 34px minmax(0, 1fr);
+    height: 38px;
+    align-items: center;
+  }
+  .gb-arr {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #7c8594;
+  }
+  .gb-card {
+    background: #ffffff;
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 16px;
+    padding: 15px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .gb-blue, .gb-peach, .gb-lav, .gb-green { background: #ffffff; }
+  .gb-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .gb-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .gb-title {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #111827;
+    line-height: 1.25;
+  }
+  .gb-desc {
+    margin: 0 !important;
+    font-size: 12.8px !important;
+    line-height: 1.44 !important;
+    color: #374151;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+  /* Separated task rectangle in Square 1 */
+  .gb-tasks-rect {
+    background: #ffffff;
+    border: 1.4px solid #c9d9f6;
+    border-radius: 11px;
+    padding: 7px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .gb-task-item {
+    background: #f6f9ff;
+    border: 1px solid #dce7fb;
+    border-radius: 7px;
+    padding: 5px 8px;
+    font-size: 11.4px;
+    line-height: 1.32;
+    color: #1f2937;
+  }
+  .gb-task-item strong { color: #1d4ed8; }
+  /* Realistic computer monitor frame */
+  .gb-monitor-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    flex: 1;
+  }
+  .gb-monitor {
+    width: 100%;
+    background: #1e2433;
+    border: 3px solid #262e3f;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+  }
+  .gb-monitor-lbl {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    background: rgba(17, 24, 39, 0.84);
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1.5px 5px;
+    border-radius: 4px;
+    z-index: 2;
+  }
+  .gb-monitor-lbl.ehr { background: rgba(37, 99, 235, 0.88); }
+  .gb-monitor img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    display: block;
+  }
+  .gb-stand-neck {
+    width: 16px;
+    height: 6px;
+    background: #94a3b8;
+  }
+  .gb-stand-base {
+    width: 36px;
+    height: 3.5px;
+    border-radius: 2px;
+    background: #94a3b8;
+  }
+  .gb-unmod-overlay {
+    position: absolute;
+    left: 50%;
+    bottom: 5px;
+    transform: translateX(-50%);
+    background: #16a34a;
+    color: #ffffff;
+    font-size: 9.8px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    z-index: 3;
+  }
+  .gb-vis {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 2px;
+  }
+  .gb-screens-2 {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    min-width: 0;
+  }
+  .gb-term {
+    flex: 1;
+    background: #1c2230;
+    border-radius: 9px;
+    overflow: hidden;
+    color: #e2e8f0;
+    font-family: "Courier New", Courier, monospace;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .gb-term-top {
+    background: #273043;
+    padding: 3.5px 7px;
+    font-size: 9.8px;
+    color: #94a3b8;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .gb-dots { display: inline-flex; gap: 3px; }
+  .gb-dot { width: 5px; height: 5px; border-radius: 50%; }
+  .gb-term-body {
+    padding: 7px 8px;
+    font-size: 10.2px;
+    line-height: 1.42;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .gb-bubbles {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .gb-bubble {
+    position: relative;
+    background: #ffffff;
+    border: 1.25px solid #d5dce8;
+    border-radius: 11px;
+    padding: 8px 10px;
+    font-size: 11.8px;
+    line-height: 1.38;
+    color: #1f2937;
+  }
+  .gb-bubble::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 12px;
+    width: 9px;
+    height: 9px;
+    background: #ffffff;
+    border-left: 1.25px solid #d5dce8;
+    border-bottom: 1.25px solid #d5dce8;
+    transform: rotate(45deg);
+  }
+  .gb-bubble.exp { border-color: #f3c6a5; }
+  .gb-bubble.exp::before { border-color: #f3c6a5; }
+  .gb-bubble.pred { border-color: #d6c3f4; }
+  .gb-bubble.pred::before { border-color: #d6c3f4; }
+  .gb-blbl {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .gb-blbl.exp  { color: #b45309; }
+  .gb-blbl.pred { color: #6d28d9; }
+  .gb-map-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .gb-map-row {
+    background: #ffffff;
+    border: 1.25px solid #d6daf5;
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 11.6px;
+    line-height: 1.38;
+    color: #1f2937;
+  }
+  .gb-mono {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #1d4ed8;
+  }
+  /* Step 4: 4 builders with tools around real EHR & PACS monitors */
+  .gb-s4-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .gb-s4-arena {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+  }
+  .gb-s4-bots {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+  }
+  .gb-human {
+    background: #ffffff;
+    border: 1.25px solid #b7e2c4;
+    border-radius: 10px;
+    padding: 8px 7px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 3px;
+    flex-shrink: 0;
+    width: 82px;
+  }
+  .gb-human-t { font-size: 11px; font-weight: 700; color: #166534; }
+  .gb-human-s { font-size: 10.5px; color: #374151; font-weight: 700; }
+  .gb-actors {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  @media (max-width: 980px) {
+    .gb-row { grid-template-columns: 1fr; gap: 14px; }
+    .gb-arr, .gb-mid { display: none; }
+  }
+  /* Subtle muted superscript citations */
+  a.cite {
+    font-size: 0.68em;
+    vertical-align: super;
+    line-height: 0;
+    color: #94a3b8;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 1px;
+  }
+  a.cite:hover { color: #2563eb; text-decoration: underline; }
+  .cite-sep {
+    font-size: 0.64em;
+    vertical-align: super;
+    line-height: 0;
+    color: #cbd5e1;
+  }
+  /* Single horizontal linear tab bar */
+  .chapters {
+    gap: clamp(14px, 2.2vw, 34px) !important;
+    flex-wrap: wrap;
+  }
+  .chap-sep {
+    width: 1px;
+    height: 18px;
+    background: #d8e1ee;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .chapters a.chap-page {
+    color: #2563eb;
+    font-weight: 700;
+  }
+  .chapters a.chap-page:hover {
+    color: #1d4ed8;
+    border-color: #2563eb;
+  }
+  /* 4-column straight horizontal row for benchmark charts */
+  #perf-eff-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  #perf-eff-grid .p3-box {
+    padding: 13px 12px !important;
+  }
+  #perf-eff-grid .p3-title {
+    font-size: 0.84rem !important;
+    margin-bottom: 10px !important;
+  }
+  #perf-eff-grid .p3-mname {
+    font-size: 0.72rem !important;
+    gap: 4px;
+  }
+  #perf-eff-grid .p3-meta-sub {
+    font-size: 0.66rem !important;
+    margin-left: 2px !important;
+  }
+  @media (max-width: 1180px) {
+    #perf-eff-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  }
+  @media (max-width: 680px) {
+    #perf-eff-grid { grid-template-columns: 1fr !important; }
+  }
+  body, button, input, select, textarea, table, th, td, h1, h2, h3, h4, p, a, li, div, span { font-family: Arial, Helvetica, sans-serif !important; }
+  /* Clean editorial pull-quote to break up wall of text */
+  .pull-quote {
+    margin: 28px 0 30px;
+    padding: 22px 28px;
+    border-left: 5px solid #6ea4ff;
+    background: #f7faff;
+    border-radius: 0 16px 16px 0;
+    font-size: clamp(1.42rem, 2.25vw, 1.85rem);
+    font-weight: 800;
+    line-height: 1.34;
+    letter-spacing: -0.022em;
+    color: #111827;
+  }
+</style>
+
+<style>
+
+    .artifact-stage {
+      background-color: #fafcff;
+      background-image: radial-gradient(#d8e2f0 1.1px, transparent 1.1px);
+      background-size: 22px 22px;
+      border: 1px solid #dfe6f3;
+      border-radius: 22px;
+      padding: 22px 24px 26px;
+      margin-top: 20px;
+      perspective: 1400px;
+    }
+    .stage-toolbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .app-dock {
+      display: inline-flex; gap: 5px; flex-wrap: wrap;
+      background: #ffffff; padding: 5px; border-radius: 12px;
+      border: 1px solid #d7dfed; box-shadow: 0 4px 14px rgba(15,23,42,0.05);
+    }
+    .app-tab {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 15px; border-radius: 8px; border: 1px solid transparent;
+      background: transparent; font-size: 0.84rem; font-weight: 700; color: #334155;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .app-tab:hover { background: #f4f7fc; color: #1d1d1f; }
+    .app-tab.active {
+      background: #1d1d1f; color: #ffffff;
+      box-shadow: 0 3px 10px rgba(15,23,42,0.16);
+    }
+    .stage-actions { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tool-toggle {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 13px; border-radius: 9px; border: 1px solid #d5deec;
+      background: #ffffff; color: #1d1d1f; font-size: 0.80rem; font-weight: 700;
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .tool-toggle:hover { border-color: #85B5FF; background: #f0f7ff; }
+    .tool-toggle.active { background: #2563eb; color: #ffffff; border-color: #2563eb; box-shadow: 0 4px 14px rgba(37,99,235,0.28); }
+    .tool-toggle.pins-btn { color: #6ea4ff; border-color: #b8d3ff; font-weight: 700; }
+    .tool-toggle.pins-btn.active { background: #6ea4ff; border-color: #6ea4ff; color: #ffffff; }
+
+    .float-stage-win {
+      background: #ffffff;
+      border: 1px solid #cfd9ea;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(15, 23, 42, 0.14), 0 4px 14px rgba(15, 23, 42, 0.06);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+      transform-style: preserve-3d;
+    }
+    .float-stage-bar {
+      background: #f6f8fb; border-bottom: 1px solid #e2e8f0;
+      padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 0.76rem; color: #64748b;
+    }
+    .artifact-route {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px;
+      padding: 2px 10px; color: #334155; font-weight: 700;
+    }
+    .stage-viewport {
+      position: relative; width: 100%; background: #0f172a;
+      overflow: hidden; user-select: none;
+    }
+    .stage-viewport.loupe-on { cursor: none; }
+    .stage-viewport img {
+      width: 100%; height: auto; display: block;
+      transition: opacity 0.22s ease;
+    }
+    .loupe-lens {
+      position: absolute; width: 210px; height: 210px; border-radius: 50%;
+      border: 3px solid #6ea4ff;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(255,255,255,0.55);
+      pointer-events: none; opacity: 0; transition: opacity 0.14s ease;
+      background-repeat: no-repeat; z-index: 25;
+      transform: translate(-50%, -50%);
+    }
+    .loupe-lens.show { opacity: 1; }
+    .hotspot-layer { position: absolute; inset: 0; z-index: 15; pointer-events: none; transition: opacity 0.2s ease; }
+    .hotspot-layer.hidden { opacity: 0; pointer-events: none; }
+    .hotspot-pin {
+      position: absolute; transform: translate(-50%, -50%);
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #2563eb; color: #ffffff; border: 2.5px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.28);
+      font-size: 0.76rem; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: auto; z-index: 18;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .hotspot-pin.friction { background: #FF0A23; }
+    .hotspot-pin:hover, .hotspot-pin.active { transform: translate(-50%, -50%) scale(1.16); box-shadow: 0 6px 18px rgba(15, 23, 42, 0.36); z-index: 22; }
+    .hotspot-card {
+      position: absolute; bottom: 16px; left: 16px; right: 16px; max-width: 520px;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(14px);
+      border: 1px solid #cbd5e1; border-radius: 14px; padding: 14px 16px;
+      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.24);
+      z-index: 24; pointer-events: auto;
+      opacity: 0; transform: translateY(8px); visibility: hidden;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hotspot-card.open { opacity: 1; transform: translateY(0); visibility: visible; }
+    .hc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+    .hc-badge {
+      font-size: 0.69rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 2px 8px; border-radius: 999px;
+      background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+    }
+    .hc-badge.friction { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+    .hc-title { font-size: 0.92rem; font-weight: 800; color: #1d1d1f; margin: 0 0 4px; }
+    .hc-body { font-size: 0.82rem; color: #475569; margin: 0; line-height: 1.48; }
+    .hc-close { border: none; background: #f1f5f9; border-radius: 999px; width: 24px; height: 24px; cursor: pointer; font-weight: 700; color: #475569; }
+    .stage-caption-bar {
+      padding: 16px 20px; background: #ffffff; border-top: 1px solid #e6ebf5;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .inspector-backdrop {
+      position: fixed; inset: 0; z-index: 10000;
+      background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+    .inspector-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .inspector-window {
+      width: min(1120px, 95vw); max-height: 92vh;
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 18px;
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.42);
+      display: flex; flex-direction: column; overflow: hidden;
+      transform: scale(0.95) translateY(10px);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .inspector-backdrop.open .inspector-window { transform: scale(1) translateY(0); }
+    .inspector-topbar {
+      background: #f6f8fb; border-bottom: 1px solid #e2e8f0;
+      padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .inspector-controls { display: inline-flex; align-items: center; gap: 6px; }
+    .ibtn {
+      border: 1px solid #d5deec; background: #ffffff; color: #1d1d1f;
+      border-radius: 8px; padding: 5px 11px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .ibtn:hover { border-color: #85B5FF; background: #f0f7ff; }
+    .ibtn.active { background: #1d1d1f; color: #ffffff; border-color: #1d1d1f; }
+    .inspector-canvas {
+      flex: 1; overflow: auto; background: #0b1120;
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+      cursor: zoom-in;
+    }
+    .inspector-canvas.zoomed { cursor: zoom-out; align-items: flex-start; justify-content: flex-start; }
+    .inspector-canvas img {
+      max-width: 100%; max-height: 66vh; border-radius: 8px; display: block;
+      transition: width 0.25s ease, max-height 0.25s ease;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.45);
+    }
+    .inspector-canvas.zoomed img { max-width: none; max-height: none; width: 165%; }
+    .inspector-meta {
+      padding: 14px 20px 16px; background: #ffffff; border-top: 1px solid #e2e8f0;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .inspector-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .itag {
+      font-size: 0.73rem; font-weight: 600; color: #1e40af;
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 999px; padding: 2px 10px;
+    }
+    .itag.friction { color: #991b1b; background: #fff1f2; border-color: #fecdd3; }
+</style>
+</head>
+<body>
+
+<section class="hero-wrap" id="overview">
+    <div class="hero-term-window">
+      <div class="hero-term-bar">
+        <div class="hero-term-meta">
+          <span class="term-dots"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span></span>
+          <span>~/project overview</span>
+        </div>
+      </div>
+      <div class="hero-inner">
+        <div style="margin-bottom:12px;">
+          <svg class="cute-bot" width="46" height="46" viewBox="0 0 48 48" fill="none">
+            <line x1="24" y1="5" x2="24" y2="12" stroke="#85B5FF" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="24" cy="4.5" r="3" fill="#85B5FF"/>
+            <rect x="8" y="12" width="32" height="24" rx="8" fill="#ffffff" stroke="#85B5FF" stroke-width="2.4"/>
+            <circle class="bot-eye" cx="18" cy="23" r="2.8" fill="#1d1d1f"/>
+            <circle class="bot-eye" cx="30" cy="23" r="2.8" fill="#1d1d1f"/>
+            <path d="M19 30c2 2 8 2 10 0" stroke="#85B5FF" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="4" y="20" width="4" height="8" rx="2" fill="#85B5FF"/>
+            <rect x="40" y="20" width="4" height="8" rx="2" fill="#85B5FF"/>
+          </svg>
+        </div>
+        <h1 class="hero-title"><span class="hero-prompt">&gt;</span>Letting Agents Redesign EHR &amp; Clinical Software<span class="hero-cursor"></span></h1>
+        <div class="authors">
+          Sonali Sharma<sup>1</sup> &middot; Jake Silberg<sup>1</sup> &middot; Ahmed Alaa<sup>2,3</sup> &middot; Leo Celi<sup>4</sup> &middot; Curtis Langlotz<sup>1</sup> &middot; James Zou<sup>1</sup>
+        </div>
+        <div class="affils">
+          <sup>1</sup>Stanford University &nbsp;&nbsp;|&nbsp;&nbsp;
+          <sup>2</sup>University of California, Berkeley &nbsp;&nbsp;|&nbsp;&nbsp;
+          <sup>3</sup>University of California, San Francisco &nbsp;&nbsp;|&nbsp;&nbsp;
+          <sup>4</sup>Massachusetts Institute of Technology
+        </div>
+        <div class="hero-actions-wrap" style="margin-top:22px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <span class="hero-btn" style="cursor:default;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg> arXiv Paper</span>
+          <a href="https://github.com/sonalisharma-3/Agent-Health-Record" target="_blank" rel="noopener" class="hero-btn primary"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> Open Source on GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <nav class="chapters" aria-label="Research sections"><a href="#background">Background</a><a href="#steps">Glass-Box Discovery Loop</a><a href="#benchmark">Benchmark &amp; Results</a><a href="#practice">Moving Forward</a><a href="#references">References</a><span class="chap-sep" aria-hidden="true"></span><a href="agent-ehr.html" class="chap-page">Agent Health Record</a><a href="tasks.html" class="chap-page">Benchmark Tasks</a></nav><main><article aria-label="Background"><div class="paper"><section id="background" class="intro-above-vid" style="max-width: 1140px; margin: 26px auto 18px; padding: 0 32px; font-size: 1.02rem; color: var(--text);">
+    <p>
+      Clinical software has historically been designed around documentation, billing, legal, and regulatory requirements, often at the expense of clinical workflows and the experience of its everyday users<a class="cite" href="#ref-1">1</a>. The design decisions behind these interfaces have also been linked to clinician burnout, fragmented care, patient harm events, and malpractice claims<a class="cite" href="#ref-4">4</a><span class="cite-sep">,</span><a class="cite" href="#ref-5">5</a><span class="cite-sep">,</span><a class="cite" href="#ref-6">6</a>. Despite this widespread dissatisfaction and evidence of harm, changing clinical software remains difficult for healthcare systems, largely because commercial EHR and imaging systems have proprietary architectures. In addition, because three vendors account for roughly 80% of hospital infrastructure, institutions have few alternatives and little ability to customize their environments<a class="cite" href="#ref-18">18</a><span class="cite-sep">,</span><a class="cite" href="#ref-19">19</a><span class="cite-sep">,</span><a class="cite" href="#ref-20">20</a>. Even when a health system does replace its software, clinicians and staff must learn a new interface, which can disrupt established workflows and introduce transition-related burnout and patient safety risks<a class="cite" href="#ref-21">21</a><span class="cite-sep">,</span><a class="cite" href="#ref-22">22</a>.
+    </p>
+    <p>
+      Computer-use agents (CUAs) are now being deployed directly into these same environments, operating across EHRs, medical imaging tools, pathology viewers, and insurance payer portals<a class="cite" href="#ref-2">2</a><span class="cite-sep">,</span><a class="cite" href="#ref-3">3</a>. In doing so, they inherit interfaces that were never designed for them and that even their intended human users struggle to operate. In 2026, several clinical CUA benchmarks were published, with the majority reporting low and inconsistent task completion and failures frequently attributed to limits in a model's reasoning capability.</p>
+    <blockquote class="pull-quote">However, we raise a different question. Why should agents be restricted to graphical user interfaces (GUIs) and expected to perform optimally in environments that were never designed for them and that even their intended human users struggle to use?</blockquote>
+    <p id="platform">
+      To explore this question, we built an open-source, interconnected, deployable Electronic health record (EHR), picture archiving and communication system (PACS) viewer for 2D and 3D image volumes, whole-slide pathology viewer, pharmacy, laboratory information system (LIS), bed management, central patient monitoring, patient portal, billing and scheduling module, and insurance payer workbench. The environment is fully stateful, with orders, diagnostic reports, annotations, prior authorizations, appeals, and patient messages persisting and evolving across subsequent clinical encounters and newly added data. Each application runs with its own interface, supports role-based sign-in, and exchanges data over clinical interoperability standards (FHIR R4/R5, HL7 v2, DICOMweb, IHE, and HIPAA X12)<a class="cite" href="#ref-11">11</a><span class="cite-sep">,</span><a class="cite" href="#ref-12">12</a>. We validated its realism with ten practicing physicians to ensure that the platform reflected the workflows and usability friction encountered in real clinical software.
+    </p>
+    <p style="margin-bottom: 0;">
+      We next introduce a <em>glass-box discovery loop</em>, where we launched four frontier models into the platform to operate the GUI across 20 practice clinical reasoning, medical imaging, and administrative tasks while inspecting its source code and database structures. We captured two kinds of friction from the agents, <em>experienced friction</em>, which captures problems encountered directly while doing a task, and <em>predicted friction</em>, which captures anticipated problems that agents identified by exploring the codebase and database structure for future tasks, patient cohorts, and clinical roles. Using insights from both types of friction, the models created Model Context Protocol (MCP) tools<a class="cite" href="#ref-8">8</a> to address these bottlenecks and optimize their environment for themselves and the next agent. Auditing and consolidating all of these tools produces a layer of optimized tools operating through existing clinical APIs while leaving the GUI unchanged, which we present as the <strong>Agent Health Record (AHR)</strong>.
+    </p>
+  </section><section id="replay" class="video-section" style="max-width: 1480px; margin: 18px auto 8px; padding: 0 16px;">
+    <iframe id="replay-frame" src="replay/index.html" title="GUI Health Record vs. Agent Health Record paired replays" scrolling="no" style="width: 100%; height: 860px; border: 0; background: transparent; display: block; overflow: hidden;" allowfullscreen></iframe>
+    <script>
+      (function () {
+        const frame = document.getElementById('replay-frame');
+        window.addEventListener('message', (e) => {
+          if (e.data && e.data.type === 'replay-height' && e.data.height > 300) {
+            frame.style.height = e.data.height + 'px';
+          }
+        });
+        frame.addEventListener('load', () => {
+          try {
+            const h = frame.contentDocument && frame.contentDocument.body && Math.ceil(frame.contentDocument.body.getBoundingClientRect().height);
+            if (h && h > 300) frame.style.height = (h + 4) + 'px';
+          } catch (e) {}
+        });
+      })();
+    </script>
+  <a class="expand" target="_blank" rel="noopener" href="replay/index.html">Open replay in a new tab ↗</a></section><section id="validation" class="dashed-card">
+      <h2 class="section-h2">Validating the platform</h2>
+      <p>
+        To ensure we realistically represented clinical application interfaces, workflows, and usability challenges in deployed hospital software, we had ten practicing clinicians (two radiologists, two pathologists, two internists, and one each from pediatrics, intensive care, family medicine, and oncology) complete 10 clinical, medical imaging, and administrative tasks each and rate five dimensions of realism on a 5-point Likert scale (1 = strongly disagree, 5 = strongly agree). Clinicians rated the platform highly on overall realism (4.8 &plusmn; 0.4) and reported that the usability issues they encountered were comparable to what they experience in daily practice (4.8 &plusmn; 0.4).
+      </p>
+      <div style="margin-top: 22px; background: #fafbff; border: 1px solid #e6ebf5; border-radius: 16px; padding: 24px 28px;">
+        <div style="font-weight:800; font-size:1.02rem; color:var(--ink); margin-bottom:18px;">Clinician ratings of GUI realism (n = 10)</div>
+        <div style="display:grid; gap:14px;">
+          <div style="display:grid; grid-template-columns:150px 1fr 78px; align-items:center; gap:14px;">
+            <div style="font-size:0.88rem; font-weight:700; color:#1d1d1f; text-align:right;">Interface</div>
+            <div style="height:22px; background:#edf1f8; border-radius:6px; overflow:hidden;"><div style="width:100%; height:100%; background:#85B5FF; border-radius:6px;"></div></div>
+            <div style="font-size:0.86rem; font-weight:800; color:#1d1d1f;">5.0 &plusmn; 0.0</div>
+          </div>
+          <div style="display:grid; grid-template-columns:150px 1fr 78px; align-items:center; gap:14px;">
+            <div style="font-size:0.88rem; font-weight:700; color:#1d1d1f; text-align:right;">Patient data</div>
+            <div style="height:22px; background:#edf1f8; border-radius:6px; overflow:hidden;"><div style="width:100%; height:100%; background:#85B5FF; border-radius:6px;"></div></div>
+            <div style="font-size:0.86rem; font-weight:800; color:#1d1d1f;">5.0 &plusmn; 0.0</div>
+          </div>
+          <div style="display:grid; grid-template-columns:150px 1fr 78px; align-items:center; gap:14px;">
+            <div style="font-size:0.88rem; font-weight:700; color:#1d1d1f; text-align:right;">Usability problems</div>
+            <div style="height:22px; background:#edf1f8; border-radius:6px; overflow:hidden;"><div style="width:96%; height:100%; background:#85B5FF; border-radius:6px;"></div></div>
+            <div style="font-size:0.86rem; font-weight:800; color:#1d1d1f;">4.8 &plusmn; 0.4</div>
+          </div>
+          <div style="display:grid; grid-template-columns:150px 1fr 78px; align-items:center; gap:14px;">
+            <div style="font-size:0.88rem; font-weight:700; color:#1d1d1f; text-align:right;">Features</div>
+            <div style="height:22px; background:#edf1f8; border-radius:6px; overflow:hidden;"><div style="width:94%; height:100%; background:#85B5FF; border-radius:6px;"></div></div>
+            <div style="font-size:0.86rem; font-weight:800; color:#1d1d1f;">4.7 &plusmn; 0.5</div>
+          </div>
+          <div style="display:grid; grid-template-columns:150px 1fr 78px; align-items:center; gap:14px;">
+            <div style="font-size:0.88rem; font-weight:700; color:#1d1d1f; text-align:right;">Workflows</div>
+            <div style="height:22px; background:#edf1f8; border-radius:6px; overflow:hidden;"><div style="width:86%; height:100%; background:#85B5FF; border-radius:6px;"></div></div>
+            <div style="font-size:0.86rem; font-weight:800; color:#1d1d1f;">4.3 &plusmn; 0.5</div>
+          </div>
+          <div style="display:grid; grid-template-columns:150px 1fr 78px; gap:14px; margin-top:2px;">
+            <div></div>
+            <div style="display:flex; justify-content:space-between; font-size:0.76rem; font-weight:700; color:#6e6e73; border-top:1px solid #d5dce8; padding-top:6px;">
+              <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+            </div>
+            <div></div>
+          </div>
+          <div style="display:grid; grid-template-columns:150px 1fr 78px; gap:14px;">
+            <div></div>
+            <div style="text-align:center; font-size:0.80rem; font-weight:700; color:#6e6e73;">Mean Likert score (1 = strongly disagree, 5 = strongly agree)</div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+
+      <p style="margin-top:26px; margin-bottom:10px;">Click through the Electronic Health Record, PACS radiology viewer, and WSI pathology viewer below and tap the numbered pins to inspect real points of GUI friction encountered during clinical workflows.</p>
+      <div class="artifact-stage">
+        <div class="stage-toolbar">
+          <div class="app-dock">
+            <button class="app-tab active" id="tab-0" onclick="selectArtifact(0)">Electronic Health Record</button>
+            <button class="app-tab" id="tab-1" onclick="selectArtifact(1)">PACS radiology viewer</button>
+            <button class="app-tab" id="tab-2" onclick="selectArtifact(2)">WSI pathology viewer</button>
+          </div>
+          <div class="stage-actions">
+            <button class="tool-toggle pins-btn active" id="btn-pins" onclick="togglePins()">Points of friction</button>
+            <button class="tool-toggle" id="btn-loupe" onclick="toggleLoupe()" title="Magnifier Lens" aria-label="Magnifier Lens" style="padding:7px 10px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+            <button class="tool-toggle" onclick="openInspector(curArtifact)" title="Fullscreen" aria-label="Fullscreen" style="padding:7px 10px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
+          </div>
+        </div>
+
+        <div class="float-stage-win" id="float-win">
+          <div class="float-stage-bar">
+            <div style="display:inline-flex;align-items:center;gap:10px;">
+              <span class="term-dots"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span></span>
+              <span class="artifact-route" id="stage-route">Electronic Health Record</span>
+            </div>
+            <span id="stage-hint" style="font-size:0.72rem;color:#64748b;">Click any numbered pin to inspect GUI friction and AHR fix</span>
+          </div>
+          <div class="stage-viewport" id="stage-viewport">
+            <img id="stage-img" src="EHR.png" alt="Electronic Health Record" />
+            <div class="hotspot-layer" id="hotspot-layer"></div>
+            <div class="loupe-lens" id="loupe-lens"></div>
+            <div class="hotspot-card" id="hotspot-card">
+              <div class="hc-top">
+                <span class="hc-badge" id="hc-badge">GUI FRICTION</span>
+                <button class="hc-close" onclick="closeHotspotCard()" title="Close">&times;</button>
+              </div>
+              <div class="hc-title" id="hc-title"></div>
+              <p class="hc-body" id="hc-body"></p>
+            </div>
+          </div>
+          <div class="stage-caption-bar">
+            <div style="max-width:860px;">
+              <div id="stage-title" style="font-weight:800;font-size:1.05rem;color:#1d1d1f;">Electronic health record (EHR)</div>
+              <div id="stage-desc" style="font-size:0.86rem;color:#475569;margin-top:2px;"></div>
+              <div class="inspector-tags" id="stage-tags"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><nav class="ends"><a href="#overview">↑ Top</a><a href="#steps">Glass-Box Discovery Loop →</a></nav></div></article><article aria-label="Glass-Box Discovery Loop" hidden><div class="paper"><section id="steps" class="dashed-card">
+      <h2 class="section-h2">Building the Agent Health Record through the glass-box discovery loop</h2>
+      <p style="margin-bottom:8px;">To run the discovery loop, we created 20 practice tasks from the MIMIC-IV<a class="cite" href="#ref-13">13</a> and MIMIC-CXR<a class="cite" href="#ref-14">14</a> datasets, comprised of longitudinal EHR records, laboratory results, medication administrations, ECGs, and chest radiographs paired with synthetic multi-plan insurance coverage policies. We designed the glass-box discovery loop to have six steps.</p>
+
+      <div class="gb-loop">
+        <!-- TOP ROW: 1 -> 2 -> 3 -->
+        <div class="gb-row">
+          <!-- SQUARE 1 -->
+          <div class="gb-card gb-blue">
+            <div class="gb-head">
+              <span class="gb-num" style="background:#6ea4ff;">1</span>
+              <h3 class="gb-title">Attempt practice tasks in the GUI</h3>
+            </div>
+            <p class="gb-desc">Agents attempt 20 broad and representative practice tasks using the GUI while inspecting the source code.</p>
+            <div class="gb-tasks-rect">
+              <div class="gb-task-item"><strong>Task 1 (Radiology)</strong> &middot; Compare a patient's last 3 chest X-rays.</div>
+              <div class="gb-task-item"><strong>Task 2 (Billing)</strong> &middot; Check why an insurance claim was denied.</div>
+            </div>
+            <div class="gb-vis">
+              <svg width="42" height="38" viewBox="0 0 84 76" style="flex-shrink:0;" aria-label="Agent"><g fill="#8fb4f9" transform="translate(42 47)"><circle cy="-37.5" r="5.6"/><rect x="-2.3" y="-37" width="4.6" height="15"/><rect x="-38.4" y="-7.6" width="9.2" height="15.2" rx="3.8"/><rect x="29.2" y="-7.6" width="9.2" height="15.2" rx="3.8"/><rect x="-33" y="-25.5" width="66" height="51" rx="18"/><rect x="-28.5" y="-21" width="57" height="42" rx="13.5" fill="white"/><g fill="#1d1d1f"><circle cx="-11.5" cy="-1.5" r="5.6"/><circle cx="11.5" cy="-1.5" r="5.6"/></g><path d="M-9.5 11.8C-6 15.4 6 15.4 9.5 11.8" stroke="#8fb4f9" fill="none" stroke-linecap="round" stroke-width="4.5"/></g></svg>
+              <div class="gb-screens-2">
+                <div class="gb-monitor-wrap"><div class="gb-monitor"><span class="gb-monitor-lbl ">PACS (CXR)</span><img src="cxr_screen.png" alt="PACS (CXR)" /></div><div class="gb-stand-neck"></div><div class="gb-stand-base"></div></div>
+                <div class="gb-monitor-wrap"><div class="gb-monitor"><span class="gb-monitor-lbl ehr">EHR GUI</span><img src="EHR.png" alt="EHR GUI" /></div><div class="gb-stand-neck"></div><div class="gb-stand-base"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="gb-arr">
+            <svg width="22" height="18" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="10" x2="23" y2="10"/><polyline points="17 4 23 10 17 16"/></svg>
+          </div>
+
+          <!-- SQUARE 2 -->
+          <div class="gb-card gb-peach">
+            <div class="gb-head">
+              <span class="gb-num" style="background:#7a9bf9;">2</span>
+              <h3 class="gb-title">Log experienced &amp; predicted friction</h3>
+            </div>
+            <p class="gb-desc">Agents log experienced friction encountered in the browser and predicted friction spotted in the code.</p>
+            <div class="gb-vis">
+              <svg width="42" height="38" viewBox="0 0 84 76" style="flex-shrink:0;" aria-label="Agent"><g fill="#8fb4f9" transform="translate(42 47)"><circle cy="-37.5" r="5.6"/><rect x="-2.3" y="-37" width="4.6" height="15"/><rect x="-38.4" y="-7.6" width="9.2" height="15.2" rx="3.8"/><rect x="29.2" y="-7.6" width="9.2" height="15.2" rx="3.8"/><rect x="-33" y="-25.5" width="66" height="51" rx="18"/><rect x="-28.5" y="-21" width="57" height="42" rx="13.5" fill="white"/><g fill="#1d1d1f"><circle cx="-11.5" cy="-1.5" r="5.6"/><circle cx="11.5" cy="-1.5" r="5.6"/></g><path d="M-9.5 11.8C-6 15.4 6 15.4 9.5 11.8" stroke="#8fb4f9" fill="none" stroke-linecap="round" stroke-width="4.5"/></g></svg>
+              <div class="gb-bubbles">
+                <div class="gb-bubble exp">
+                  <span class="gb-blbl exp">Experienced</span>
+                  "PACS hides older X-rays and only shows one report at a time."
+                </div>
+                <div class="gb-bubble pred">
+                  <span class="gb-blbl pred">Predicted</span>
+                  "Billing screens do not link to doctor notes needed for appeals."
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="gb-arr">
+            <svg width="22" height="18" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="10" x2="23" y2="10"/><polyline points="17 4 23 10 17 16"/></svg>
+          </div>
+
+          <!-- SQUARE 3 -->
+          <div class="gb-card gb-lav">
+            <div class="gb-head">
+              <span class="gb-num" style="background:#8590f6;">3</span>
+              <h3 class="gb-title">Design MCP tools</h3>
+            </div>
+            <p class="gb-desc">Using this insight, agents design MCP tools mapped to each logged friction.</p>
+            <div class="gb-vis">
+              <svg width="42" height="38" viewBox="0 0 84 76" style="flex-shrink:0;" aria-label="Agent"><g fill="#8fb4f9" transform="translate(42 47)"><circle cy="-37.5" r="5.6"/><rect x="-2.3" y="-37" width="4.6" height="15"/><rect x="-38.4" y="-7.6" width="9.2" height="15.2" rx="3.8"/><rect x="29.2" y="-7.6" width="9.2" height="15.2" rx="3.8"/><rect x="-33" y="-25.5" width="66" height="51" rx="18"/><rect x="-28.5" y="-21" width="57" height="42" rx="13.5" fill="white"/><g fill="#1d1d1f"><circle cx="-11.5" cy="-1.5" r="5.6"/><circle cx="11.5" cy="-1.5" r="5.6"/></g><path d="M-9.5 11.8C-6 15.4 6 15.4 9.5 11.8" stroke="#8fb4f9" fill="none" stroke-linecap="round" stroke-width="4.5"/></g></svg>
+              <div class="gb-map-list">
+                <div class="gb-map-row">
+                  <div><strong>Older X-rays hidden</strong></div>
+                  <div>&rarr; <span class="gb-mono">imaging_compare_strip()</span></div>
+                </div>
+                <div class="gb-map-row">
+                  <div><strong>Notes unlinked from billing</strong></div>
+                  <div>&rarr; <span class="gb-mono">payer_evidence_map()</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VERTICAL LOOP CONNECTORS (6->1 UP ON LEFT, 3->4 DOWN ON RIGHT) -->
+        <div class="gb-mid">
+          <div class="gb-arr">
+            <svg width="20" height="28" viewBox="0 0 20 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"><line x1="10" y1="28" x2="10" y2="3"/><polyline points="4 9 10 3 16 9" stroke-dasharray="none"/></svg>
+          </div>
+          <div></div><div></div><div></div>
+          <div class="gb-arr">
+            <svg width="20" height="28" viewBox="0 0 20 30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="2" x2="10" y2="27"/><polyline points="4 21 10 27 16 21"/></svg>
+          </div>
+        </div>
+
+        <!-- BOTTOM ROW: 6 <- 5 <- 4 -->
+        <div class="gb-row">
+          <!-- SQUARE 6 -->
+          <div class="gb-card gb-blue">
+            <div class="gb-head">
+              <span class="gb-num" style="background:#9d7ceb;">6</span>
+              <h3 class="gb-title">Re-test with a new agent</h3>
+            </div>
+            <p class="gb-desc">A new agent is deployed and attempts the practice tasks to confirm the new tools resolve the friction and improve performance.</p>
+            <div class="gb-vis">
+              <svg width="48" height="42" viewBox="0 0 96 82" style="flex-shrink:0;" aria-label="New rocket agent"><path d="M62 28 L88 14 L74 44 Z" fill="#818cf8"/><path d="M22 60 L8 76 L32 66 Z" fill="#f97316"/><g fill="#8fb4f9" transform="translate(46 47)"><circle cy="-37.5" r="5.6"/><rect x="-2.3" y="-37" width="4.6" height="15"/><rect x="-38.4" y="-7.6" width="9.2" height="15.2" rx="3.8"/><rect x="29.2" y="-7.6" width="9.2" height="15.2" rx="3.8"/><rect x="-33" y="-25.5" width="66" height="51" rx="18"/><rect x="-28.5" y="-21" width="57" height="42" rx="13.5" fill="white"/><g fill="#1d1d1f"><circle cx="-11.5" cy="-1.5" r="5.6"/><circle cx="11.5" cy="-1.5" r="5.6"/></g><path d="M-9.5 11.8C-6 15.4 6 15.4 9.5 11.8" stroke="#8fb4f9" fill="none" stroke-linecap="round" stroke-width="4.5"/></g></svg>
+              <div class="gb-screens-2">
+                <div class="gb-monitor-wrap"><div class="gb-monitor"><span class="gb-monitor-lbl ">PACS (CXR)</span><img src="cxr_screen.png" alt="PACS (CXR)" /></div><div class="gb-stand-neck"></div><div class="gb-stand-base"></div></div>
+                <div class="gb-term">
+                  <div class="gb-term-top"><span class="gb-dots"><span class="gb-dot" style="background:#ff5f56;"></span><span class="gb-dot" style="background:#ffbd2e;"></span><span class="gb-dot" style="background:#27c93f;"></span></span><span>MCP Tools</span></div>
+                  <div class="gb-term-body">
+                    <div style="color:#93c5fd;">imaging_compare...</div>
+                    <div style="color:#93c5fd;">payer_evidence...</div>
+                    <div style="color:#86efac;font-weight:700;">&#10003; Friction resolved</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="gb-arr">
+            <svg width="22" height="18" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="24" y1="10" x2="3" y2="10"/><polyline points="9 4 3 10 9 16"/></svg>
+          </div>
+
+          <!-- SQUARE 5 -->
+          <div class="gb-card gb-green">
+            <div class="gb-head">
+              <span class="gb-num" style="background:#9381ef;">5</span>
+              <h3 class="gb-title">Verify GUI remains unmodified</h3>
+            </div>
+            <p class="gb-desc">We test the tools to verify that the clinician GUI remains unmodified.</p>
+            <div class="gb-vis">
+              <div class="gb-actors">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Human reviewer"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg>
+                <svg width="42" height="38" viewBox="0 0 84 76" style="flex-shrink:0;" aria-label="Agent"><g fill="#8fb4f9" transform="translate(42 47)"><circle cy="-37.5" r="5.6"/><rect x="-2.3" y="-37" width="4.6" height="15"/><rect x="-38.4" y="-7.6" width="9.2" height="15.2" rx="3.8"/><rect x="29.2" y="-7.6" width="9.2" height="15.2" rx="3.8"/><rect x="-33" y="-25.5" width="66" height="51" rx="18"/><rect x="-28.5" y="-21" width="57" height="42" rx="13.5" fill="white"/><g fill="#1d1d1f"><circle cx="-11.5" cy="-1.5" r="5.6"/><circle cx="11.5" cy="-1.5" r="5.6"/></g><path d="M-9.5 11.8C-6 15.4 6 15.4 9.5 11.8" stroke="#8fb4f9" fill="none" stroke-linecap="round" stroke-width="4.5"/></g></svg>
+              </div>
+              <div class="gb-screens-2">
+                <div class="gb-monitor-wrap"><div class="gb-monitor"><span class="gb-monitor-lbl ehr">EHR GUI</span><img src="EHR.png" alt="EHR GUI" /><span class="gb-unmod-overlay">&#10003; GUI unmodified</span></div><div class="gb-stand-neck"></div><div class="gb-stand-base"></div></div>
+                <div class="gb-term">
+                  <div class="gb-term-top"><span class="gb-dots"><span class="gb-dot" style="background:#ff5f56;"></span><span class="gb-dot" style="background:#ffbd2e;"></span><span class="gb-dot" style="background:#27c93f;"></span></span><span>Terminal</span></div>
+                  <div class="gb-term-body">
+                    <div style="color:#93c5fd;">MCP tool: OK</div>
+                    <div style="color:#86efac;">GUI edits: 0</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="gb-arr">
+            <svg width="22" height="18" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="24" y1="10" x2="3" y2="10"/><polyline points="9 4 3 10 9 16"/></svg>
+          </div>
+
+          <!-- SQUARE 4 -->
+          <div class="gb-card gb-green">
+            <div class="gb-head">
+              <span class="gb-num" style="background:#8b87f2;">4</span>
+              <h3 class="gb-title">Build &amp; consolidate tools</h3>
+            </div>
+            <p class="gb-desc">Agents build tools over existing audited FHIR, DICOMweb, and payer APIs while humans audit and consolidate them.</p>
+            <div class="gb-s4-wrap">
+              <div class="gb-s4-arena">
+                <div class="gb-s4-bots"><svg width="42" height="32" viewBox="0 0 108 86" aria-label="Builder agent with wrench"><path d="M16 26 C16 6 68 6 68 26 Z" fill="#f59e0b" stroke="#b45309" stroke-width="3"/><rect x="10" y="23" width="64" height="7" rx="3.5" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/><g fill="#8fb4f9" transform="translate(42 56)"><rect x="-38.4" y="-7.6" width="9.2" height="15.2" rx="3.8"/><rect x="29.2" y="-7.6" width="9.2" height="15.2" rx="3.8"/><rect x="-33" y="-25.5" width="66" height="51" rx="18"/><rect x="-28.5" y="-21" width="57" height="42" rx="13.5" fill="white"/><g fill="#1d1d1f"><circle cx="-11.5" cy="-1.5" r="5.6"/><circle cx="11.5" cy="-1.5" r="5.6"/></g><path d="M-9.5 11.8C-6 15.4 6 15.4 9.5 11.8" stroke="#8fb4f9" fill="none" stroke-linecap="round" stroke-width="4.5"/></g><g transform="translate(76 28) rotate(22)" stroke="#475569" stroke-width="4.5" stroke-linecap="round" fill="none"><line x1="10" y1="14" x2="10" y2="42"/><path d="M3 4 A8 8 0 1 0 17 4 L14 13 L6 13 Z" fill="#cbd5e1" stroke-width="3"/></g></svg><svg width="42" height="32" viewBox="0 0 108 86" aria-label="Builder agent with hammer"><path d="M16 26 C16 6 68 6 68 26 Z" fill="#f59e0b" stroke="#b45309" stroke-width="3"/><rect x="10" y="23" width="64" height="7" rx="3.5" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/><g fill="#8fb4f9" transform="translate(42 56)"><rect x="-38.4" y="-7.6" width="9.2" height="15.2" rx="3.8"/><rect x="29.2" y="-7.6" width="9.2" height="15.2" rx="3.8"/><rect x="-33" y="-25.5" width="66" height="51" rx="18"/><rect x="-28.5" y="-21" width="57" height="42" rx="13.5" fill="white"/><g fill="#1d1d1f"><circle cx="-11.5" cy="-1.5" r="5.6"/><circle cx="11.5" cy="-1.5" r="5.6"/></g><path d="M-9.5 11.8C-6 15.4 6 15.4 9.5 11.8" stroke="#8fb4f9" fill="none" stroke-linecap="round" stroke-width="4.5"/></g><g transform="translate(75 26) rotate(20)"><rect x="8" y="14" width="5" height="30" rx="2.5" fill="#92400e"/><rect x="1" y="6" width="20" height="10" rx="2.5" fill="#64748b"/></g></svg></div>
+                <div class="gb-screens-2" style="width:100%;">
+                  <div class="gb-monitor-wrap"><div class="gb-monitor"><span class="gb-monitor-lbl ehr">EHR</span><img src="EHR.png" alt="EHR" /></div><div class="gb-stand-neck"></div><div class="gb-stand-base"></div></div>
+                  <div class="gb-monitor-wrap"><div class="gb-monitor"><span class="gb-monitor-lbl ">PACS</span><img src="cxr_screen.png" alt="PACS" /></div><div class="gb-stand-neck"></div><div class="gb-stand-base"></div></div>
+                </div>
+                <div class="gb-s4-bots"><svg width="42" height="32" viewBox="0 0 108 86" aria-label="Builder agent with hammer"><path d="M16 26 C16 6 68 6 68 26 Z" fill="#f59e0b" stroke="#b45309" stroke-width="3"/><rect x="10" y="23" width="64" height="7" rx="3.5" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/><g fill="#8fb4f9" transform="translate(42 56)"><rect x="-38.4" y="-7.6" width="9.2" height="15.2" rx="3.8"/><rect x="29.2" y="-7.6" width="9.2" height="15.2" rx="3.8"/><rect x="-33" y="-25.5" width="66" height="51" rx="18"/><rect x="-28.5" y="-21" width="57" height="42" rx="13.5" fill="white"/><g fill="#1d1d1f"><circle cx="-11.5" cy="-1.5" r="5.6"/><circle cx="11.5" cy="-1.5" r="5.6"/></g><path d="M-9.5 11.8C-6 15.4 6 15.4 9.5 11.8" stroke="#8fb4f9" fill="none" stroke-linecap="round" stroke-width="4.5"/></g><g transform="translate(75 26) rotate(20)"><rect x="8" y="14" width="5" height="30" rx="2.5" fill="#92400e"/><rect x="1" y="6" width="20" height="10" rx="2.5" fill="#64748b"/></g></svg><svg width="42" height="32" viewBox="0 0 108 86" aria-label="Builder agent with wrench"><path d="M16 26 C16 6 68 6 68 26 Z" fill="#f59e0b" stroke="#b45309" stroke-width="3"/><rect x="10" y="23" width="64" height="7" rx="3.5" fill="#fbbf24" stroke="#b45309" stroke-width="2.5"/><g fill="#8fb4f9" transform="translate(42 56)"><rect x="-38.4" y="-7.6" width="9.2" height="15.2" rx="3.8"/><rect x="29.2" y="-7.6" width="9.2" height="15.2" rx="3.8"/><rect x="-33" y="-25.5" width="66" height="51" rx="18"/><rect x="-28.5" y="-21" width="57" height="42" rx="13.5" fill="white"/><g fill="#1d1d1f"><circle cx="-11.5" cy="-1.5" r="5.6"/><circle cx="11.5" cy="-1.5" r="5.6"/></g><path d="M-9.5 11.8C-6 15.4 6 15.4 9.5 11.8" stroke="#8fb4f9" fill="none" stroke-linecap="round" stroke-width="4.5"/></g><g transform="translate(76 28) rotate(22)" stroke="#475569" stroke-width="4.5" stroke-linecap="round" fill="none"><line x1="10" y1="14" x2="10" y2="42"/><path d="M3 4 A8 8 0 1 0 17 4 L14 13 L6 13 Z" fill="#cbd5e1" stroke-width="3"/></g></svg></div>
+              </div>
+              <svg width="15" height="15" viewBox="0 0 18 16" fill="none" stroke="#7c8594" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><line x1="2" y1="8" x2="15" y2="8"/><polyline points="10 3 15 8 10 13"/></svg>
+              <div class="gb-human">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Human reviewer"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/></svg>
+                <div class="gb-human-t">Human audit</div>
+                <div class="gb-human-s">146 &rarr; 78</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+      <p id="frictions">
+        Through the glass-box discovery loop, the agents reported 729 frictions, 503 experienced frictions directly from the tasks (69.0%) and 226 predicted frictions from exploring the source code and database structure (31.0%).
+      </p>
+      <p id="catalog">
+        This resulted in the agents building 146 MCP tools, which we audited for overfitting to tasks and duplicate functionality. We removed 54 tools in favor of more complete versions, removed 8 non-clinical tools, and merged 6 pairs of tools with overlapping functionality, resulting in <a href="agent-ehr.html" style="color:#2563eb;font-weight:700;text-decoration:underline;">78 MCP tools</a>.
+      </p>
+      <div class="table-scroll" style="margin-top:14px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Designer model</th><th>Originally built</th><th>Deduplicated (overlap)</th><th>Dropped (meta / maps)</th><th>Removed (overfitting)</th><th>Kept active</th><th>Consolidated in AHR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg><strong>Claude Opus 5.5</strong></td><td>63</td><td>8</td><td>3</td><td>0</td><td>52</td><td class="gain">47</td></tr>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg><strong>Gemini 4 Neon</strong></td><td>49</td><td>24</td><td>3</td><td>0</td><td>22</td><td class="gain">21</td></tr>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg><strong>Claude Fable 5.2</strong></td><td>28</td><td>20</td><td>1</td><td>0</td><td>7</td><td class="gain">7</td></tr>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg><strong>GPT-6.2 Astra</strong></td><td>6</td><td>2</td><td>1</td><td>0</td><td>3</td><td class="gain">3</td></tr>
+            <tr style="background:#f8fafc;font-weight:700;"><td><strong>Total</strong></td><td>146</td><td>54</td><td>8</td><td>0</td><td>84</td><td class="gain">78</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section><nav class="ends"><a href="#background">← Background</a><a href="#benchmark">Benchmark & Results →</a></nav></div></article><article aria-label="Benchmark & Results" hidden><div class="paper"><section id="benchmark" class="dashed-card">
+      <h2 class="section-h2">Evaluating performance, time, tokens, and API cost on MIMIC-IV-Agent</h2>
+      <p>In our work, we also introduce the MIMIC-IV-Agent benchmark, a set of <a href="tasks.html" style="color:#2563eb;text-decoration:underline;">150 held-out tasks</a> spanning clinical reasoning (50), medical imaging (50), and administrative workflows (50), derived from the MIMIC-IV<a class="cite" href="#ref-13">13</a> and MIMIC-CXR<a class="cite" href="#ref-14">14</a> datasets comprised of longitudinal EHR records, laboratory results, medication administrations, ECGs, and chest radiographs paired with synthetic multi-plan insurance coverage policies. There was no patient overlap between the 150 evaluation tasks and the 20 practice tasks. Clinicians and radiologists reviewed the benchmark tasks and answer keys. Each run was graded automatically against deterministic checkpoints and FHIR database state, and agents had a 20-minute time limit to complete each task.</p>
+      <p>Overall across nine models (2,700 paired runs), agent performance improved on the Agent Health Record across task completion rate with an overall mean improvement of 6.7 percentage points (70.8% to 77.5%), speed with an overall mean improvement of 92.4 seconds per task (189.5s to 97.1s), token usage with an overall mean reduction of 1.26 million tokens per task (1.86M to 0.61M), and API cost with an overall mean reduction of $0.42 per task ($0.79 to $0.37).</p>
+
+      <div class="chart-card" id="metrics">
+        <div class="chart-top">
+          <div style="font-weight:800;font-size:1.02rem;color:#1d1d1f;">MIMIC-IV-Agent (150 tasks)</div>
+          <div class="chart-legend">
+            <span><i class="dot" style="background:#FF0A23;"></i>GUI Health Record</span>
+            <span><i class="dot" style="background:#84C6FA;"></i>Agent Health Record</span>
+          </div>
+        </div>
+        <div id="perf-eff-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:16px;"></div>
+      </div>
+      <script>
+        (function () {
+          const MODELS = [
+            {m:"Claude Fable 5.2",  pg:79.3, pa:86.7, tg:111.8, ta:35.8,  kg:1.289, ka:0.521, cg:1.411, ca:0.590},
+            {m:"GPT-6.2 Sol",       pg:80.7, pa:86.0, tg:71.1,  ta:34.9,  kg:0.798, ka:0.276, cg:0.160, ca:0.084},
+            {m:"GPT-6.3 Astra",     pg:82.7, pa:85.3, tg:98.7,  ta:50.8,  kg:0.334, ka:0.109, cg:0.288, ca:0.144},
+            {m:"Gemini 4 Neon",     pg:82.0, pa:84.7, tg:288.0, ta:139.7, kg:2.765, ka:0.546, cg:1.024, ca:0.388},
+            {m:"Claude Opus 5.5",   pg:78.0, pa:84.7, tg:121.7, ta:34.8,  kg:1.459, ka:0.480, cg:0.836, ca:0.293},
+            {m:"Gemini 4 Hydrogen", pg:76.0, pa:82.0, tg:173.5, ta:83.2,  kg:3.264, ka:0.515, cg:0.562, ca:0.181},
+            {m:"Gemini 4 Carbon",   pg:75.3, pa:81.3, tg:698.2, ta:448.7, kg:5.225, ka:2.435, cg:2.433, ca:1.487},
+            {m:"Claude Sonnet 5.5", pg:68.0, pa:78.7, tg:118.0, ta:30.6,  kg:1.518, ka:0.465, cg:0.403, ca:0.143},
+            {m:"GPT-6 Luna",        pg:15.3, pa:28.0, tg:24.4,  ta:15.5,  kg:0.127, ka:0.103, cg:0.003, ca:0.003}
+          ];
+          const mkRow = (name, gv, av, maxv, fmt, suffixFn) => {
+            const gw = Math.min(100, (gv / maxv) * 100);
+            const aw = Math.min(100, (av / maxv) * 100);
+            const suf = suffixFn ? suffixFn(gv, av) : '';
+            return `<div class="p3-row"><div class="p3-mname"><span>${name}</span><span><span style="color:#FF0A23;">${fmt(gv)}</span> &rarr; <span style="color:#2563eb;">${fmt(av)}</span>${suf}</span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:${gw.toFixed(1)}%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:${aw.toFixed(1)}%;"></div></div></div></div>`;
+          };
+          const pRows = MODELS.map(x => mkRow(x.m, x.pg, x.pa, 100, v => v.toFixed(1)+'%', (g,a) => ` <span class="p3-meta-sub">(+${(a-g).toFixed(1)} pp)</span>`)).join('');
+          const tRows = MODELS.map(x => mkRow(x.m, x.tg, x.ta, 720, v => Math.round(v)+'s', (g,a) => (g>a?` <span class="p3-meta-sub">(${(g/a).toFixed(1)}&times;)</span>`:''))).join('');
+          const kRows = MODELS.map(x => mkRow(x.m, x.kg, x.ka, 5.4, v => v.toFixed(2)+'M', (g,a) => (g>a?` <span class="p3-meta-sub">(${(g/a).toFixed(1)}&times;)</span>`:''))).join('');
+          const cRows = MODELS.map(x => mkRow(x.m, x.cg, x.ca, 2.6, v => '$'+v.toFixed(2), (g,a) => (g>a && a>0.005?` <span class="p3-meta-sub">(${(g/a).toFixed(1)}&times;)</span>`:''))).join('');
+          document.getElementById('perf-eff-grid').innerHTML =
+            `<div class="p3-box"><div class="p3-title">Task pass rate (%)</div>${pRows}</div>` +
+            `<div class="p3-box"><div class="p3-title">Time per task</div>${tRows}</div>` +
+            `<div class="p3-box"><div class="p3-title">Tokens per task</div>${kRows}</div>` +
+            `<div class="p3-box"><div class="p3-title">API cost per task</div>${cRows}</div>`;
+        })();
+      </script>
+    </section><section class="dashed-card">
+      <div style="display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start;">
+        <div id="adoption">
+          <h2 class="section-h2" style="font-size:1.28rem;">How often do agents call MCP tools versus fall back to the GUI?</h2>
+          <p style="font-size:0.93rem;">
+            Agents used MCP tools 69.3% of the time and fell back to the GUI 30.7% of the time. Notably, GPT-6.2 Sol used the GUI the most (43.0%), whereas GPT-6 Luna relied on MCP tools 97.8% of the time.
+          </p>
+          <div style="margin-top:14px;">
+            <div class="bar-row"><div class="bar-label" style="width:155px;font-size:0.82rem;">GPT-6 Luna</div><div class="bar-track"><div class="bar-mcp" style="width:97.8%">97.8% MCP</div><div class="bar-gui" style="width:2.2%"></div></div></div>
+            <div class="bar-row"><div class="bar-label" style="width:155px;font-size:0.82rem;">Gemini 4 Neon</div><div class="bar-track"><div class="bar-mcp" style="width:77.6%">77.6% MCP</div><div class="bar-gui" style="width:22.4%">22.4% GUI</div></div></div>
+            <div class="bar-row"><div class="bar-label" style="width:155px;font-size:0.82rem;">Gemini 4 Hydrogen</div><div class="bar-track"><div class="bar-mcp" style="width:73.7%">73.7% MCP</div><div class="bar-gui" style="width:26.3%">26.3% GUI</div></div></div>
+            <div class="bar-row"><div class="bar-label" style="width:155px;font-size:0.82rem;">Claude Sonnet 5.5</div><div class="bar-track"><div class="bar-mcp" style="width:67.4%">67.4% MCP</div><div class="bar-gui" style="width:32.6%">32.6% GUI</div></div></div>
+            <div class="bar-row"><div class="bar-label" style="width:155px;font-size:0.82rem;">Claude Fable 5.2</div><div class="bar-track"><div class="bar-mcp" style="width:65.4%">65.4% MCP</div><div class="bar-gui" style="width:34.6%">34.6% GUI</div></div></div>
+            <div class="bar-row"><div class="bar-label" style="width:155px;font-size:0.82rem;">Claude Opus 5.5</div><div class="bar-track"><div class="bar-mcp" style="width:63.6%">63.6% MCP</div><div class="bar-gui" style="width:36.4%">36.4% GUI</div></div></div>
+            <div class="bar-row"><div class="bar-label" style="width:155px;font-size:0.82rem;">Gemini 4 Carbon</div><div class="bar-track"><div class="bar-mcp" style="width:62.0%">62.0% MCP</div><div class="bar-gui" style="width:38.0%">38.0% GUI</div></div></div>
+            <div class="bar-row"><div class="bar-label" style="width:155px;font-size:0.82rem;">GPT-6.3 Astra</div><div class="bar-track"><div class="bar-mcp" style="width:58.8%">58.8% MCP</div><div class="bar-gui" style="width:41.2%">41.2% GUI</div></div></div>
+            <div class="bar-row"><div class="bar-label" style="width:155px;font-size:0.82rem;">GPT-6.2 Sol</div><div class="bar-track"><div class="bar-mcp" style="width:57.0%">57.0% MCP</div><div class="bar-gui" style="width:43.0%">43.0% GUI</div></div></div>
+          </div>
+        </div>
+
+        <div id="ownership">
+          <h2 class="section-h2" style="font-size:1.28rem;">Do agents only call their own tools?</h2>
+          <p style="font-size:0.93rem;">
+            No! We found that agents called tools built by other models alongside their own. Claude Opus 5.5 built 47 of the 78 tools (60.3%), yet still sends 22.7% of its calls to other models' tools, while Claude Fable 5.2 (87.7%), Gemini 4 Neon (87.5%), and GPT-6.3 Astra (99.0%) mostly call tools designed by other models.
+          </p>
+          <div class="p3-box" style="margin-top:14px;padding:16px 18px;">
+            <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:0.76rem;color:#334155;font-weight:600;margin-bottom:14px;">
+              <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#FF0A23;margin-right:5px;vertical-align:-1px;"></span>Called own designed tools</span>
+              <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#84C6FA;margin-right:5px;vertical-align:-1px;"></span>Called other models' designed tools</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:13px;">
+              <div style="display:grid;grid-template-columns:145px 1fr;gap:10px;align-items:center;">
+                <div><div style="font-weight:700;font-size:0.84rem;color:#1d1d1f;">Claude Opus 5.5</div><div style="font-size:0.72rem;color:#64748b;">Built 47 of 78 tools</div></div>
+                <div style="display:flex;flex-direction:column;gap:5px;">
+                  <div style="display:flex;align-items:center;gap:7px;"><div style="height:9px;width:77.3%;background:#FF0A23;border-radius:4px;"></div><span style="font-size:0.74rem;font-weight:700;color:#1d1d1f;">77.3%</span></div>
+                  <div style="display:flex;align-items:center;gap:7px;"><div style="height:9px;width:22.7%;background:#84C6FA;border-radius:4px;"></div><span style="font-size:0.73rem;color:#334155;">22.7%</span></div>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:145px 1fr;gap:10px;align-items:center;border-top:1px solid #f1f5f9;padding-top:11px;">
+                <div><div style="font-weight:700;font-size:0.84rem;color:#1d1d1f;">Claude Fable 5.2</div><div style="font-size:0.72rem;color:#64748b;">Built 7 of 78 tools</div></div>
+                <div style="display:flex;flex-direction:column;gap:5px;">
+                  <div style="display:flex;align-items:center;gap:7px;"><div style="height:9px;width:12.3%;background:#FF0A23;border-radius:4px;"></div><span style="font-size:0.74rem;font-weight:700;color:#1d1d1f;">12.3%</span></div>
+                  <div style="display:flex;align-items:center;gap:7px;"><div style="height:9px;width:87.7%;background:#84C6FA;border-radius:4px;"></div><span style="font-size:0.73rem;color:#334155;">87.7%</span></div>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:145px 1fr;gap:10px;align-items:center;border-top:1px solid #f1f5f9;padding-top:11px;">
+                <div><div style="font-weight:700;font-size:0.84rem;color:#1d1d1f;">Gemini 4 Neon</div><div style="font-size:0.72rem;color:#64748b;">Built 21 of 78 tools</div></div>
+                <div style="display:flex;flex-direction:column;gap:5px;">
+                  <div style="display:flex;align-items:center;gap:7px;"><div style="height:9px;width:12.5%;background:#FF0A23;border-radius:4px;"></div><span style="font-size:0.74rem;font-weight:700;color:#1d1d1f;">12.5%</span></div>
+                  <div style="display:flex;align-items:center;gap:7px;"><div style="height:9px;width:87.5%;background:#84C6FA;border-radius:4px;"></div><span style="font-size:0.73rem;color:#334155;">87.5%</span></div>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:145px 1fr;gap:10px;align-items:center;border-top:1px solid #f1f5f9;padding-top:11px;">
+                <div><div style="font-weight:700;font-size:0.84rem;color:#1d1d1f;">GPT-6.2 / 6.3 Astra</div><div style="font-size:0.72rem;color:#64748b;">Built 3 of 78 tools</div></div>
+                <div style="display:flex;flex-direction:column;gap:5px;">
+                  <div style="display:flex;align-items:center;gap:7px;"><div style="height:9px;width:max(4px, 1.0%);background:#FF0A23;border-radius:4px;"></div><span style="font-size:0.74rem;font-weight:700;color:#1d1d1f;">1.0%</span></div>
+                  <div style="display:flex;align-items:center;gap:7px;"><div style="height:9px;width:99.0%;background:#84C6FA;border-radius:4px;"></div><span style="font-size:0.73rem;color:#334155;">99.0%</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><nav class="ends"><a href="#steps">← Glass-Box Discovery Loop</a><a href="#practice">Moving Forward →</a></nav></div></article><article aria-label="Moving Forward" hidden><div class="paper"><section id="practice" class="dashed-card">
+      <h2 class="section-h2">How clinicians and agents work together in practice</h2>
+      <p>
+        In practice, the Agent Health Record looks and behaves just like standard clinical applications, with the 78 MCP tools running behind the scenes. Even though the GUI stays the same, clinicians and healthcare staff get a smoother workflow because agents are more reliable and finish tasks much faster.
+      </p>
+      <p style="margin-bottom:0;">
+        Running browser-based GUI agents across thousands of daily clinical and administrative tasks can also become extremely expensive due to repeated screen reads and long action sequences, so the gains in speed and lower API cost directly address two major barriers to hospital and clinic adoption.
+      </p>
+    </section><section id="standardizing" class="dashed-card">
+      <h2 class="section-h2">An open-source, multidirectional and multimodal benchmarking platform</h2>
+      <p style="margin-bottom:0;">
+        Healthcare workflows are inherently multimodal and multidirectional, spanning clinical records, medical imaging, pathology, laboratory systems, pharmacy, and payer portals, yet these interconnected application interfaces and multimodal data streams are often overlooked or left out of existing benchmarks. Reproducing realistic clinical environments is also difficult given the lack of open-source sandboxes from commercial EHR or PACS vendors, making it hard to run experiments like the glass-box discovery loop or understand how different tasks and data create friction for agents. Because benchmark scores are so sensitive to the surrounding environment, harness, and model version, scores and model leaderboards can be misleading and hard to reproduce. There has been an increase in published clinical agent benchmarks, each using different environments and graders, while tested frontier models are frequently updated or deprecated, which further impacts reproducibility. By releasing this platform open source and supporting custom datasets through clinical standards such as FHIR, with the MCP tool layer toggleable on or off, we hope researchers and health systems can improve reproducibility, gain insight into agent behavior across different tasks, roles, and datasets, measure how much performance depends on the interface, and replicate our method to uncover additional friction across new clinical workflows.
+      </p>
+    </section><section id="safety" class="dashed-card">
+      <h2 class="section-h2">Safety guardrails and path to clinical deployment</h2>
+      <p>
+        Recent efforts by EHR vendors such as Epic to introduce MCP connectors for third-party applications and agents raise privacy concerns and questions around which clinical tools these connectors should expose and how they should be designed. There is a real opportunity to redefine these systems to improve the experience for clinicians and subsequently improve agent performance. An important consideration when allowing agents to redesign clinical software is that some sources of friction are intentional. Harmful friction, such as lab pagination limits, radiology worklist caps, fragmented medication tabs, and web forms that drop attachments, degrades performance without protecting patients. Protective friction exists to prevent harm and must stay intact, including role-based access and consent boundaries, order confirmation checks for allergies and dosing, FHIR <code>AuditEvent</code> logging, and explicit reporting of missing clinical values as not documented rather than normal or negative.
+      </p>
+      <p style="margin-bottom:0;">
+        As hospitals enable MCP connections between EHRs and external applications, authorization alone only controls which agent connects, not how agents handle untrusted clinical text or verify completed writes. A practical deployment path therefore requires human oversight, strict edit boundaries keeping all agent-authored tools inside an isolated MCP layer routed through existing APIs, and offline validation by hospital IT and clinical teams in simulated workflows before live use. As agents perform more clinical and administrative tasks, verification and reliability will become key challenges. Clinicians and healthcare staff will need a fast way to confirm that an agent's work is based on the correct underlying record and an accurate interpretation of it. Through the glass-box discovery loop, the agents themselves built several safety, provenance, and auditing tools that support this kind of oversight. These include tools to check active roles and write permissions (<code>agent_context</code>), trace record versions and audit events (<code>provenance_trace</code>), and review branch write histories showing who wrote what and when (<code>write_log</code>). Agents also created built-in preflight safety checks for database writes (<code>write_commit</code>), medication allergy and dispense audits (<code>meds_safety_screen</code> and <code>meds_dispense_audit</code>), and preview-before-commit workflows for clinical entries such as imaging measurements, ECG interpretations, pathology annotations, and patient messages.
+      </p>
+    </section><section id="environment" class="dashed-card">
+      <h2 class="section-h2">The importance of optimizing the environment</h2>
+      <p style="margin-bottom:0;">
+        We view building the Agent Health Record through the glass-box discovery loop as a form of external self-improvement, where agents modify their shared software environment while their model weights and prompts remain unchanged, so improvements made by one agent benefit subsequent agents across model families. In clinical settings, keeping self-improvement external can be beneficial from a safety perspective because every generated tool is inspectable and reversible.
+      </p>
+    </section><section id="conclusion" class="dashed-card">
+      <h2 class="section-h2">Conclusion</h2>
+      <p style="margin-bottom:0;">
+        Letting AI agents diagnose usability friction and construct an audited Agent Health Record alongside an unchanged clinical GUI yields substantial gains in accuracy, speed, and cost across nine models. Because these improvements live in the shared software layer rather than in model weights, they remain inspectable, reversible, and immediately transferable to future models. Dual-interface clinical software offers a practical path for hospitals to deploy safer, faster clinical agents without forcing clinicians to relearn the tools they rely on every day.
+      </p>
+    </section><nav class="ends"><a href="#benchmark">← Benchmark & Results</a><a href="#references">References →</a></nav></div></article><article aria-label="References" hidden><div class="paper"><section id="references" class="dashed-card refs">
+      <h2 class="section-h2">References</h2>
+      <ol>
+        <li id="ref-1">Ray, J. M., et al. (2019). <a href="https://doi.org/10.1093/jamia/ocz098">Six habits of highly successful health information technology: powerful strategies for design and implementation</a>. <em>JAMIA</em>, 26(10), 1109–1114.</li>
+        <li id="ref-2">OpenAI. (2026). <a href="https://openai.com/index/advancing-computer-use-for-healthcare-teams/">Advancing computer-use agents for healthcare teams</a>. November 16, 2026.</li>
+        <li id="ref-3">Kurian, T. (2026). <a href="https://cloud.google.com/blog/products/ai-machine-learning/gemini-for-healthcare/">Introducing Gemini for healthcare</a>. Google Cloud, November 10, 2026.</li>
+        <li id="ref-4">Melnick, E. R., et al. (2020). <a href="https://pubmed.ncbi.nlm.nih.gov/31735343/">The association between perceived electronic health record usability and professional burnout among US physicians</a>. <em>Mayo Clinic Proceedings</em>, 95(3), 476–487.</li>
+        <li id="ref-5">Howe, J. L., Adams, K. T., Hettinger, A. Z., &amp; Ratwani, R. M. (2018). <a href="https://pubmed.ncbi.nlm.nih.gov/29584833/">Electronic health record usability issues and potential contribution to patient harm</a>. <em>JAMA</em>, 319(12), 1276–1278.</li>
+        <li id="ref-6">Graber, M. L., Siegal, D., Riah, H., Johnston, D., &amp; Kenyon, K. (2019). <a href="https://pubmed.ncbi.nlm.nih.gov/29106818/">Electronic health record-related events in medical malpractice claims</a>. <em>Journal of Patient Safety</em>, 15(2), 77–85.</li>
+        <li id="ref-7">Mandel, J. C., et al. (2016). <a href="https://pubmed.ncbi.nlm.nih.gov/26911829/">SMART on FHIR: A standards-based, interoperable apps platform for electronic health records</a>. <em>JAMIA</em>, 23(5), 899–908.</li>
+        <li id="ref-8">Anthropic. (2024). <a href="https://www.anthropic.com/news/model-context-protocol">Introducing the Model Context Protocol</a>. November 25, 2024.</li>
+        <li id="ref-9">Bahmni Coalition. <a href="https://github.com/Bahmni">Bahmni: Open-source hospital information system</a>.</li>
+        <li id="ref-10">OpenEMR Project. <a href="https://github.com/openemr/openemr">OpenEMR: Open-source electronic health records</a>.</li>
+        <li id="ref-11">HL7 International. (2019). <a href="https://hl7.org/fhir/R4/">FHIR Release 4, Version 4.0.1</a>.</li>
+        <li id="ref-12">HL7 International. HL7 Version 2 product suite.</li>
+        <li id="ref-13">Johnson, A. E. W., et al. (2023). <a href="https://doi.org/10.1038/s41597-022-01899-x">MIMIC-IV, a freely accessible electronic health record dataset</a>. <em>Scientific Data</em>, 10, 1.</li>
+        <li id="ref-14">Johnson, A. E. W., et al. (2019). <a href="https://doi.org/10.1038/s41597-019-0322-0">MIMIC-CXR, a de-identified publicly available database of chest radiographs with free-text reports</a>. <em>Scientific Data</em>, 6, 317.</li>
+        <li id="ref-15">Chambon, P., et al. (2024). <a href="https://arxiv.org/abs/2405.19538">CheXpert Plus</a>. arXiv:2405.19538.</li>
+        <li id="ref-16">Armato, S. G., III, et al. (2011). <a href="https://doi.org/10.1118/1.3528204">The Lung Image Database Consortium (LIDC) and Image Database Resource Initiative (IDRI)</a>. <em>Medical Physics</em>, 38(2), 915–931.</li>
+        <li id="ref-17">Huang, S.-C., et al. (2023). <a href="https://arxiv.org/abs/2311.10798">INSPECT: A multimodal dataset for pulmonary embolism diagnosis and prognosis</a>. <em>NeurIPS</em>.</li>
+        <li id="ref-18">Mandl, K. D., &amp; Kohane, I. S. (2012). Escaping the EHR trap: the future of health IT. <em>NEJM</em>, 366, 2240–2242.</li>
+        <li id="ref-19">Barker, W., &amp; Chang, W. (2026). Non-federal acute care hospital electronic health record adoption, 2008–2024. ONC Data Brief No. 83.</li>
+        <li id="ref-20">KLAS Research. (2026). US acute care EHR market share 2026.</li>
+        <li id="ref-21">Huang, C., et al. (2020). Transitions from one electronic health record to another: challenges, pitfalls, and recommendations. <em>Applied Clinical Informatics</em>, 11(5), 742–754.</li>
+        <li id="ref-22">Ball, S. L., et al. (2024). Clinician experiences with a challenging electronic health record transition. <em>JAMIA Open</em>, 7(3), ooae067.</li>
+      </ol>
+    </section><nav class="ends"><a href="#practice">← Moving Forward</a><a href="#overview">Back to top ↑</a></nav></div></article></main>
+
+
+  
+
+
+  <script>
+    function startHeroCursorBlink() {
+      const hc = document.querySelector('.hero-cursor');
+      if (hc) {
+        hc.classList.remove('run-blink');
+        void hc.offsetWidth;
+        hc.classList.add('run-blink');
+      }
+    }
+    (function() {
+      const heroTitle = document.querySelector('.hero-title');
+      const navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      const isReload = navEntry ? navEntry.type === 'reload' : false;
+      const fromOverviewLink = window.location.hash === '#overview';
+      if (!heroTitle || (fromOverviewLink && !isReload)) {
+        startHeroCursorBlink();
+        return;
+      }
+      document.body.classList.add('intro-active');
+      const fullText = "Letting Agents Redesign EHR & Clinical Software";
+      heroTitle.innerHTML = '<span class="hero-prompt">&gt;</span><span id="hero-typed"></span><span class="hero-cursor"></span>';
+      const typed = document.getElementById('hero-typed');
+      let i = 0;
+      const iv = setInterval(() => {
+        typed.textContent = fullText.slice(0, ++i);
+        if (i >= fullText.length) {
+          clearInterval(iv);
+          setTimeout(() => {
+            document.body.classList.remove('intro-active');
+            startHeroCursorBlink();
+          }, 180);
+        }
+      }, 20);
+    })();
+  </script>
+
+  <script>(()=>{
+const bar=document.querySelector('.chapters'),tabs=[...bar.querySelectorAll('a[href^="#"]')],pages=[...document.querySelectorAll('main article')],frame=document.querySelector('#replay-frame'),url=frame.src;
+
+function mark(a,on){if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}
+function measure(){
+ document.documentElement.style.setProperty('--offset',(bar.offsetHeight+14)+'px');
+}
+function render(){
+ const key=location.hash.slice(1),target=document.getElementById(key),i=Math.max(0,pages.indexOf(target?.closest('article')));
+ pages.forEach((p,j)=>{p.hidden=i!==j;mark(tabs[j],i===j)});
+ if(i&&frame.hasAttribute('src'))frame.removeAttribute('src');
+ if(!i&&!frame.hasAttribute('src'))frame.src=url;
+ measure();
+ if(!target||key==='overview')scrollTo(0,0);
+ else if(tabs[i].hash===location.hash)scrollTo(0,document.querySelector('.hero-wrap').getBoundingClientRect().bottom+scrollY);
+ else target.scrollIntoView({block:'start'});
+}
+addEventListener('resize',measure);
+addEventListener('hashchange',render);
+document.addEventListener('click',e=>{const link=e.target.closest('a');if(link&&link.hash&&link.hash===location.hash){e.preventDefault();render()}});
+render()
+})();
+</script>
+<!-- Floating Artifact Inspector Lightbox -->
+  <div class="inspector-backdrop" id="inspector" onclick="if(event.target===this) closeInspector()">
+    <div class="inspector-window">
+      <div class="inspector-topbar">
+        <div style="display:inline-flex;align-items:center;gap:10px;font-family:ui-monospace,monospace;font-size:0.78rem;color:#475467;font-weight:700;">
+          <span class="term-dots"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span></span>
+          <span id="insp-route">Electronic Health Record</span>
+        </div>
+        <div class="inspector-controls">
+          <button class="ibtn" onclick="stepInspector(-1)" title="Previous">&larr; Prev</button>
+          <button class="ibtn" onclick="stepInspector(1)" title="Next">Next &rarr;</button>
+          <button class="ibtn" id="btn-zoom" onclick="toggleZoom()">Zoom 1.6&times;</button>
+          <button class="ibtn" onclick="closeInspector()">&times; Close</button>
+        </div>
+      </div>
+      <div class="inspector-canvas" id="insp-canvas" onclick="toggleZoom()">
+        <img id="insp-img" src="" alt="" />
+      </div>
+      <div class="inspector-meta">
+        <div>
+          <div id="insp-title" style="font-weight:800;font-size:1.02rem;color:#1d1d1f;"></div>
+          <div id="insp-desc" style="font-size:0.86rem;color:#475569;margin-top:2px;"></div>
+          <div class="inspector-tags" id="insp-tags"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ARTIFACTS = [
+      {
+        route: "Electronic Health Record",
+        src: "EHR.png",
+        title: "Electronic health record (EHR)",
+        desc: "Stateful longitudinal patient chart populated with de-identified MIMIC-IV labs, MAR administrations, problems, notes, and SMART-on-FHIR role permissions.",
+        tags: [
+          { text: "FHIR R4 + SMART on FHIR", cls: "" },
+          { text: "Friction: 50-row lab & MAR pagination", cls: "friction" },
+          { text: "Friction: Multi-tab context switching", cls: "friction" }
+        ],
+        pins: [
+          { x: 14, y: 34, kind: "friction", badge: "Experienced friction", title: "Multi-tab chart fragmentation", body: "Key longitudinal labs, MAR administrations, problems, and prior encounters are split across separate tabs with no cross-tab search. In AHR, patient_snapshot and timeline_compile unify the chart in one call." },
+          { x: 52, y: 54, kind: "friction", badge: "Experienced friction", title: "50-row pagination & unsearchable tables", body: "High-volume lab histories (1,356+ rows) and MAR lists load 50 rows at a time via 'Load more', forcing dozens of browser clicks. AHR's labs_query and meds_reconcile search the full history directly." },
+          { x: 82, y: 22, kind: "info", badge: "Protective guardrail", title: "Role-based SMART-on-FHIR & AuditEvent", body: "Every order, note draft, and chart mutation inherits role-based permissions and writes an immutable FHIR AuditEvent, preserved identically whether the MCP tools are turned off or on." }
+        ]
+      },
+      {
+        route: "PACS radiology viewer",
+        src: "Radiology.png",
+        title: "PACS radiology viewer",
+        desc: "Diagnostic DICOM viewer supporting 2D chest radiographs (MIMIC-CXR) and 3D thoracic CT volumes with calibrated measurements and structured reporting.",
+        tags: [
+          { text: "DICOMweb 2D & 3D Volumes", cls: "" },
+          { text: "Friction: 10-study worklist cap", cls: "friction" },
+          { text: "Friction: Single-prior comparison view", cls: "friction" }
+        ],
+        pins: [
+          { x: 16, y: 42, kind: "friction", badge: "Experienced friction", title: "Worklist caps & hidden prior studies", body: "Default unread worklists hide already-finalized prior studies and cap visible rows, causing agents to miss historical radiographs. AHR's imaging_studies and pacs_worklist_triage surface complete imaging history." },
+          { x: 52, y: 48, kind: "info", badge: "Diagnostic imaging", title: "2D CXR & 3D CT DICOMweb canvas", body: "Supports interactive window/level, slice scrolling, calibrated geometry measurements, and multi-study review. AHR's imaging_compare_strip and pacs_measure_geometry expose calibrated views directly." },
+          { x: 84, y: 45, kind: "friction", badge: "Predicted friction", title: "Single-report preview & draft autosave", body: "Comparing serial radiology impressions requires clicking one report at a time and holding findings in working memory. AHR's pacs_compare_serial diffs serial reports automatically." }
+        ]
+      },
+      {
+        route: "WSI digital pathology viewer",
+        src: "WSI Pathology.png",
+        title: "WSI digital pathology viewer",
+        desc: "Whole-slide H&E pyramid tile viewer for high-resolution tissue inspection, calibrated geometric annotations, and pathology report sign-out.",
+        tags: [
+          { text: "Gigapixel Pyramid Tiles", cls: "" },
+          { text: "Friction: Silent annotation saves", cls: "friction" },
+          { text: "Friction: Decoupled from EHR clinical context", cls: "friction" }
+        ],
+        pins: [
+          { x: 24, y: 36, kind: "info", badge: "Whole-slide pyramid", title: "Multi-resolution H&E gigapixel tiles", body: "Navigates high-magnification pathology slides with calibrated micrometer-per-pixel geometry. AHR's pathology_tissue_map and pathology_render_region return targeted high-res regions." },
+          { x: 58, y: 52, kind: "friction", badge: "Experienced friction", title: "Manual ruler & silent annotation persistence", body: "Drawing calibrated measurements and confirming persisted shapes requires fragile canvas clicks without explicit save confirmation. AHR's pathology_measure and pathology_save_annotation verify every write." },
+          { x: 82, y: 30, kind: "friction", badge: "Predicted friction", title: "Decoupled slide metadata & clinical history", body: "Slide viewers sit isolated from patient EHR problems and prior biopsies. AHR links pathology_inventory directly to the patient's unified clinical timeline." }
+        ]
+      }
+    ];
+    let curArtifact = 0;
+    let pinsVisible = true;
+    let loupeActive = false;
+
+    function selectArtifact(idx) {
+      curArtifact = idx;
+      const a = ARTIFACTS[idx];
+      document.querySelectorAll('.app-tab').forEach((el, i) => el.classList.toggle('active', i === idx));
+      document.getElementById('stage-route').textContent = a.route;
+      const img = document.getElementById('stage-img');
+      img.src = a.src;
+      img.alt = a.title;
+      document.getElementById('stage-title').textContent = a.title;
+      document.getElementById('stage-desc').textContent = a.desc;
+      document.getElementById('stage-tags').innerHTML = a.tags.map(t => `<span class="itag ${t.cls}">${t.text}</span>`).join('');
+      closeHotspotCard();
+      renderPins();
+    }
+
+    function renderPins() {
+      const layer = document.getElementById('hotspot-layer');
+      const a = ARTIFACTS[curArtifact];
+      layer.innerHTML = a.pins.map((p, i) => `
+        <button class="hotspot-pin ${p.kind === 'friction' ? 'friction' : ''}"
+                style="left:${p.x}%; top:${p.y}%;"
+                onclick="openHotspotCard(${i}, this)"
+                title="${p.title}">${i + 1}</button>
+      `).join('');
+      layer.classList.toggle('hidden', !pinsVisible || loupeActive);
+    }
+
+    function openHotspotCard(pinIdx, btnEl) {
+      const p = ARTIFACTS[curArtifact].pins[pinIdx];
+      document.querySelectorAll('.hotspot-pin').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const badge = document.getElementById('hc-badge');
+      badge.textContent = p.badge;
+      badge.className = 'hc-badge ' + (p.kind === 'friction' ? 'friction' : '');
+      document.getElementById('hc-title').textContent = p.title;
+      document.getElementById('hc-body').textContent = p.body;
+      document.getElementById('hotspot-card').classList.add('open');
+    }
+
+    function closeHotspotCard() {
+      document.getElementById('hotspot-card').classList.remove('open');
+      document.querySelectorAll('.hotspot-pin').forEach(b => b.classList.remove('active'));
+    }
+
+    function togglePins() {
+      pinsVisible = !pinsVisible;
+      document.getElementById('btn-pins').classList.toggle('active', pinsVisible);
+      if (!pinsVisible) closeHotspotCard();
+      renderPins();
+    }
+
+    function toggleLoupe() {
+      loupeActive = !loupeActive;
+      document.getElementById('btn-loupe').classList.toggle('active', loupeActive);
+      const vp = document.getElementById('stage-viewport');
+      vp.classList.toggle('loupe-on', loupeActive);
+      document.getElementById('loupe-lens').classList.remove('show');
+      document.getElementById('stage-hint').textContent = loupeActive
+        ? 'Move cursor over the interface to magnify (2.2x), click again to exit'
+        : 'Click any numbered pin to inspect GUI friction and AHR fix';
+      if (loupeActive) closeHotspotCard();
+      renderPins();
+    }
+
+    const floatWin = document.getElementById('float-win');
+    const stageVp = document.getElementById('stage-viewport');
+    const stageImg = document.getElementById('stage-img');
+    const lens = document.getElementById('loupe-lens');
+
+    stageVp.addEventListener('mousemove', (e) => {
+      const rect = stageVp.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rx = ((y / rect.height) - 0.5) * -2.2;
+      const ry = ((x / rect.width) - 0.5) * 2.2;
+      floatWin.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+
+      if (loupeActive) {
+        const zoom = 2.2;
+        lens.style.left = x + 'px';
+        lens.style.top = y + 'px';
+        lens.style.backgroundImage = `url("${stageImg.src}")`;
+        lens.style.backgroundSize = `${rect.width * zoom}px ${rect.height * zoom}px`;
+        lens.style.backgroundPosition = `${-(x * zoom - 105)}px ${-(y * zoom - 105)}px`;
+        lens.classList.add('show');
+      }
+    });
+    stageVp.addEventListener('mouseleave', () => {
+      floatWin.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      lens.classList.remove('show');
+    });
+
+    function renderInspector() {
+      const a = ARTIFACTS[curArtifact];
+      document.getElementById('insp-route').textContent = a.route;
+      const img = document.getElementById('insp-img');
+      img.src = a.src;
+      img.alt = a.title;
+      document.getElementById('insp-title').textContent = a.title;
+      document.getElementById('insp-desc').textContent = a.desc;
+      document.getElementById('insp-tags').innerHTML = a.tags.map(t =>
+        `<span class="itag ${t.cls}">${t.text}</span>`
+      ).join('');
+      const canvas = document.getElementById('insp-canvas');
+      canvas.classList.remove('zoomed');
+      document.getElementById('btn-zoom').classList.remove('active');
+    }
+    function openInspector(idx) {
+      curArtifact = idx;
+      renderInspector();
+      document.getElementById('inspector').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeInspector() {
+      document.getElementById('inspector').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function stepInspector(delta) {
+      curArtifact = (curArtifact + delta + ARTIFACTS.length) % ARTIFACTS.length;
+      selectArtifact(curArtifact);
+      renderInspector();
+    }
+    function toggleZoom() {
+      const c = document.getElementById('insp-canvas');
+      const b = document.getElementById('btn-zoom');
+      const z = c.classList.toggle('zoomed');
+      b.classList.toggle('active', z);
+    }
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('inspector').classList.contains('open')) return;
+      if (e.key === 'Escape') closeInspector();
+      if (e.key === 'ArrowRight') stepInspector(1);
+      if (e.key === 'ArrowLeft') stepInspector(-1);
+    });
+    selectArtifact(0);
+  </script>
+
+  <!-- Default Statcounter code for Agent Health Record
+  https://sonalisharma-3.github.io/agenthealthrecord -->
+  <script type="text/javascript">
+  var sc_project=13381677;
+  var sc_invisible=1;
+  var sc_security="cab94230";
+  </script>
+  <script type="text/javascript"
+  src="https://www.statcounter.com/counter/counter.js" async></script>
+  <noscript><div class="statcounter"><a title="Web Analytics"
+  href="https://statcounter.com/" target="_blank"><img class="statcounter"
+  src="https://c.statcounter.com/13381677/0/cab94230/1/" alt="Web Analytics"
+  referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+  <!-- End of Statcounter Code -->
+</body></html>
