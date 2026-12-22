@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Letting Agents Redesign EHR &amp; Clinical Software</title>
+  <style>
+    
+:root {
+  --ink: #1d1d1f;
+  --periwinkle: #ABD1FF;
+  --periwinkle-dark: #84C6FA;
+  --periwinkle-soft: #eef6ff;
+  --purple-light: #E7D0F2;
+  --lavender: #E7D0F2;
+  --lavender-bg: #faf5fd;
+  --blush: #FFDEDE;
+  --text: #1f2433;
+  --muted: #6e6e73;
+  --border: #e6eaf2;
+  --card-bg: #ffffff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: #ffffff;
+  line-height: 1.65;
+}
+a { color: #3b76e5; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+p code, li code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  font-size: 0.85em;
+  background: #f4f7fc;
+  border: 1px solid #dce4f2;
+  color: #1e3a8a;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+.top-nav {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #dfe5f0;
+}
+.top-nav-inner {
+  max-width: 1180px; margin: 0 auto; padding: 10px 24px;
+  display: flex; align-items: center; justify-content: flex-end; gap: 14px; flex-wrap: wrap;
+}
+.nav-term-brand {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  font-size: 0.78rem; color: #475467; text-decoration: none;
+}
+.nav-term-path {
+  background: #f6f8fb; border: 1px solid #e2e8f0; border-radius: 6px;
+  padding: 3px 9px; color: #334155; font-weight: 600;
+}
+.nav-status-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #22c55e; display: inline-block;
+  box-shadow: 0 0 0 3px rgba(34,197,94,0.15);
+}
+.nav-pills {
+  display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap;
+  background: #f4f6fa; padding: 4px; border-radius: 10px; border: 1px solid #e2e7f1;
+}
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border-radius: 7px;
+  font-size: 0.84rem; font-weight: 600; text-decoration: none;
+  color: #334155; background: transparent; border: 1px solid transparent;
+  transition: all 0.16s ease;
+}
+.nav-pill:hover { background: #ffffff; border-color: #d5deec; color: #1d1d1f; }
+.nav-pill.active {
+  background: #1d1d1f; color: #ffffff; border-color: #1d1d1f;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+}
+.nav-pill.active::before {
+  content: ">";
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  color: #85B5FF; font-weight: 800; margin-right: 1px;
+}
+.hero-wrap {
+  background-color: #ffffff;
+  background-image: radial-gradient(#dce4f0 1.1px, transparent 1.1px);
+  background-size: 22px 22px;
+  padding: 40px 24px 32px;
+  border-bottom: 1px dashed #dfe5f0;
+}
+.hero-term-window {
+  max-width: 1060px; margin: 0 auto;
+  background: #ffffff;
+  border: 1px solid #d7dfed;
+  border-radius: 16px;
+  box-shadow: 0 16px 44px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(15, 23, 42, 0.03);
+  overflow: hidden;
+}
+.hero-term-bar {
+  background: #f6f8fb;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 9px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  font-size: 0.75rem; color: #64748b;
+}
+.hero-term-meta {
+  display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: #475467;
+}
+.hero-term-tag {
+  background: #ffffff; border: 1px solid #dce4f2; border-radius: 5px;
+  padding: 2px 8px; font-size: 0.71rem; color: #3b66c4; font-weight: 700;
+}
+.hero-inner { max-width: 960px; margin: 0 auto; text-align: center; padding: 38px 28px 36px; }
+.hero-title {
+  font-size: clamp(2.05rem, 4.3vw, 3.3rem);
+  font-weight: 850; letter-spacing: -0.03em; line-height: 1.14;
+  color: #6ea4ff; text-shadow: none; margin: 0 0 22px;
+}
+.hero-prompt {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  color: #85B5FF; font-weight: 700; margin-right: 10px;
+}
+@keyframes heroBlink {
+  0%, 42% { opacity: 1; }
+  48%, 88% { opacity: 0; }
+  94%, 100% { opacity: 1; }
+}
+.hero-cursor {
+  display: inline-block; width: 11px; height: 0.86em;
+  background: #85B5FF; vertical-align: -3px; margin-left: 6px;
+  border-radius: 2px; opacity: 1;
+}
+.hero-cursor.run-blink {
+  animation: heroBlink 0.75s ease-in-out 2 forwards;
+}
+.authors {
+  font-size: 1.02rem; font-weight: 600; color: var(--ink); margin-bottom: 8px;
+}
+.authors sup { color: #5c97ff; font-weight: 700; }
+.affils {
+  font-size: 0.88rem; color: var(--muted); line-height: 1.55; margin-bottom: 0;
+}
+.hero-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 18px; border-radius: 9px;
+  font-size: 0.85rem; font-weight: 600; text-decoration: none;
+  color: #1d1d1f; background: #f8fafd; border: 1px solid #d5deec;
+  box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  transition: all 0.15s ease;
+}
+.hero-btn:hover { background: #ffffff; border-color: #85B5FF; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(133,181,255,0.18); }
+.hero-btn.primary { background: #1d1d1f; color: #ffffff; border-color: #1d1d1f; box-shadow: 0 4px 12px rgba(0,0,0,0.10); }
+.hero-btn.primary:hover { background: #2c2c30; border-color: #2c2c30; }
+.container { max-width: 1140px; margin: 0 auto; padding: 36px 32px 72px; }
+.dashed-card {
+  background: transparent; border: none; border-radius: 0;
+  padding: 28px 0 36px; margin-bottom: 12px; border-bottom: 1px dashed #d8e0ee;
+}
+.section-h2 {
+  font-size: 1.62rem; font-weight: 800; color: var(--ink); margin: 0 0 14px; letter-spacing: -0.02em;
+}
+.section-h2::before {
+  content: "> ";
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  color: #6ea4ff;
+  font-weight: 700;
+}
+.section-h3 {
+  font-size: 1.18rem; font-weight: 800; color: var(--ink); margin: 26px 0 10px; letter-spacing: -0.015em;
+}
+.section-h3.cursor-h::before {
+  content: "> ";
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  color: #6ea4ff;
+  font-weight: 700;
+}
+.p3-meta-sub { font-size: 0.71rem; font-weight: 600; color: #64748b; margin-left: 6px; }
+.p3-mean-row { margin-top: 12px; padding-top: 10px; border-top: 1.5px dashed #cbd5e1; }
+.pill-badge {
+  display: inline-block; padding: 3px 11px; border-radius: 999px;
+  font-size: 0.76rem; font-weight: 700; background: var(--periwinkle-soft); color: var(--periwinkle-dark);
+}
+
+    .video-section { max-width: 1180px; margin: 22px auto 20px; padding: 0 24px; background: #ffffff; }
+    .video-banner {
+      max-width: 100%; margin: 0 auto; background: #ffffff;
+      border: 1px solid #d7dfed; border-radius: 16px; padding: 0;
+      box-shadow: 0 14px 38px rgba(15, 23, 42, 0.05); overflow: hidden;
+    }
+    .video-banner-bar {
+      background: #f6f8fb; border-bottom: 1px solid #e2e8f0;
+      padding: 9px 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 0.75rem; color: #475467; font-weight: 600;
+    }
+    .video-banner-body { padding: 20px 22px 22px; }
+    .video-tabs {
+      display: inline-flex; gap: 4px; flex-wrap: wrap; justify-content: center;
+      background: #f4f6fa; padding: 4px; border-radius: 10px; border: 1px solid #e2e7f1; margin: 0 auto 20px;
+    }
+    @media (max-width: 780px) { .video-tabs { grid-template-columns: 1fr; } }
+    .vtab {
+      padding: 8px 16px; border-radius: 7px; border: 1px solid transparent;
+      background: transparent; font-weight: 600; font-size: 0.84rem; cursor: pointer; color: #334155;
+      transition: all 0.16s ease;
+    }
+    .vtab:hover { background: #ffffff; border-color: #d5deec; color: #1d1d1f; }
+    .vtab.active { background: #1d1d1f; color: #ffffff; box-shadow: 0 1px 5px rgba(0,0,0,0.12); }
+    .task-meta-bar {
+      background: #f8fafd; border: 1px solid #dce4f2; border-left: 3px solid #85B5FF; border-radius: 10px;
+      padding: 13px 16px; margin-bottom: 18px; font-size: 0.91rem;
+    }
+    .task-meta-bar .tm-task { font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+    .task-meta-bar .tm-model { font-size: 0.83rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; }
+    .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    @media (max-width: 880px) { .video-grid { grid-template-columns: 1fr; } }
+    .race-col { display: flex; flex-direction: column; gap: 12px; }
+    .race-header { display: flex; justify-content: space-between; align-items: flex-end; }
+    .race-label { font-size: 0.74rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .race-clock { font-size: 1.85rem; font-weight: 850; font-variant-numeric: tabular-nums; line-height: 1.1; color: var(--ink); }
+    .race-clock.ahr { color: var(--periwinkle-dark); }
+    .race-status { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .race-status.done { color: #059669; }
+    .vid-frame {
+      position: relative; overflow: hidden;
+      background: #ffffff;
+      aspect-ratio: 16 / 10; width: 100%;
+      border: 1px solid #d7dfed; border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+    }
+    .vid-frame video { width: 100%; height: 100%; display: block; object-fit: contain; background: #ffffff; }
+    .done-pill {
+      position: absolute; top: 12px; right: 12px; background: #059669; color: #fff;
+      padding: 5px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+      opacity: 0; transform: translateY(-4px); transition: all 0.25s ease; pointer-events: none;
+    }
+    .done-pill.show { opacity: 1; transform: translateY(0); }
+    .callout-box {
+      border-radius: 12px; padding: 12px 14px; font-size: 0.84rem; line-height: 1.45;
+      height: 84px; overflow: hidden; transition: all 0.2s ease;
+    }
+    .callout-ghr { background: rgba(255,222,222,0.35); border: 1px solid #FFDEDE; color: #7f1d1d; }
+    .callout-ahr { background: rgba(171,209,255,0.22); border: 1px solid #ABD1FF; color: #1e3a8a; }
+    .callout-kicker { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 3px; }
+    .term-window {
+      background: #ffffff; color: #1e2433; border-radius: 11px; overflow: hidden;
+      border: 1px solid #d7dfed; box-shadow: 0 6px 18px rgba(15,23,42,0.04);
+    }
+    .term-bar {
+      background: #f6f8fb; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid #e2e8f0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 0.74rem; font-weight: 700; color: #475467;
+    }
+    .term-dots { display: flex; gap: 6px; align-items: center; }
+    .tdot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .tdot.r { background: #ff5f56; } .tdot.y { background: #ffbd2e; } .tdot.g { background: #27c93f; }
+    .term-body {
+      height: 225px; overflow-y: auto; padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 0.80rem; line-height: 1.65;
+      scroll-behavior: smooth; background: #ffffff;
+    }
+    .t-row {
+      display: flex; gap: 10px; padding: 5px 8px; border-radius: 8px;
+      opacity: 0.35; transition: opacity 0.25s ease, background 0.25s ease;
+    }
+    .t-row.seen { opacity: 0.88; }
+    .t-row.current { opacity: 1; background: rgba(171,209,255,0.22); }
+    .t-ts { color: #64748b; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+    .t-tag { font-weight: 800; flex-shrink: 0; width: 78px; }
+    .tag-OBSERVE { color: #84C6FA; }
+    .tag-ACTION { color: #4f46e5; }
+    .tag-FRICTION { color: #b45309; }
+    .tag-TOOL { color: #0284c7; }
+    .tag-RESULT { color: #059669; }
+    .tag-COMPLETE { color: #047857; }
+    .t-msg { color: #1e2433; word-break: break-word; }
+    .t-code { background: #eaf2ff; color: #1d4ed8; padding: 2px 6px; border-radius: 5px; font-weight: 600; }
+    .timeline-bar {
+      margin-top: 20px; padding-top: 16px; border-top: 1px solid #eceef8;
+    }
+    .tl-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+    .tl-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .vbtn {
+      padding: 6px 14px; border-radius: 8px; border: 1px solid #d5deec;
+      background: #fff; font-weight: 700; font-size: 0.83rem; cursor: pointer; color: var(--ink);
+    }
+    .vbtn:hover { border-color: #85B5FF; background: #f8fbff; }
+    .vbtn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .vbtn.spd.active { background: #1b2240; color: #fff; border-color: #1b2240; }
+    .tl-scrubber { width: 100%; accent-color: var(--periwinkle); cursor: pointer; }
+    .tl-summary {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid #f0f2f8;
+    }
+    .tls-lbl { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .tls-val { font-size: 1.2rem; font-weight: 800; color: var(--ink); }
+    .tls-val.spd { color: var(--periwinkle-dark); }
+    .contrib-list { padding-left: 20px; margin: 14px 0 0; }
+    .contrib-list li { margin-bottom: 10px; }
+    .m-icon { width: 16px; height: 16px; vertical-align: -3px; margin-right: 6px; display: inline-block; flex-shrink: 0; }
+.data-table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.87rem; font-variant-numeric: tabular-nums; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; }
+    .data-table th, .data-table td { padding: 9px 12px; border-bottom: 1px solid #eaeef6; text-align: left; }
+    .data-table tbody tr:hover { background: #f9fbff; }
+    .data-table th { color: #475467; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 0.73rem; text-transform: uppercase; letter-spacing: 0.05em; background: #f6f8fb; border-bottom: 1px solid #dfe5f0; }
+    .gain { color: var(--periwinkle-dark); font-weight: 700; }
+    .loop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin: 18px 0; }
+    .loop-step {
+      background: #fafaff; border: 1px solid #e4e6f7; border-radius: 14px; padding: 16px 18px;
+    }
+    .step-num {
+      display: inline-flex; width: 26px; height: 26px; border-radius: 999px;
+      background: var(--periwinkle); color: #fff; font-weight: 800; font-size: 0.82rem;
+      align-items: center; justify-content: center; margin-right: 8px;
+    }
+    .loop-step h4 { margin: 0 0 6px; font-size: 0.96rem; color: var(--ink); display: flex; align-items: center; }
+    .loop-step p { margin: 0; font-size: 0.87rem; color: var(--muted); }
+    .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.86rem; }
+    .bar-label { width: 145px; font-weight: 600; flex-shrink: 0; }
+    .bar-track { flex: 1; height: 22px; background: #eef0f7; border-radius: 999px; overflow: hidden; display: flex; }
+    .bar-mcp { background: #84C6FA; color: #fff; font-size: 0.74rem; font-weight: 700; display: flex; align-items: center; padding-left: 10px; }
+    .bar-gui { background: #FF0A23; color: #fff; font-size: 0.74rem; font-weight: 700; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; }
+    .refs ol { padding-left: 20px; font-size: 0.86rem; color: var(--muted); }
+    .refs li { margin-bottom: 6px; }
+    .table-scroll { overflow-x: auto; }
+  
+    .apple-strip { max-width: 1220px; margin: 18px auto 12px; padding: 0 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 820px) { .apple-strip { grid-template-columns: 1fr; } }
+    .apple-card {
+      border-radius: 24px; padding: 28px 28px 26px; text-decoration: none; color: #1d1d1f;
+      transition: transform 0.18s ease, box-shadow 0.18s ease; display: block;
+    }
+    .apple-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(0,0,0,0.08); }
+    .apple-card.c-blush { background: #FFDEDE; }
+    .apple-card.c-blue  { background: #ABD1FF; }
+    .apple-card.c-lav   { background: #E7D0F2; }
+    .ac-kicker { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; margin-bottom: 6px; }
+    .ac-title { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 8px; }
+    .ac-desc { font-size: 0.9rem; line-height: 1.45; margin: 0; opacity: 0.85; }
+
+  
+    .vid-pill-float {
+      position: absolute; top: 12px; left: 12px; z-index: 5;
+      background: rgba(255,255,255,0.93); backdrop-filter: blur(10px);
+      border: 1px solid #d7dfed; border-radius: 8px;
+      padding: 5px 12px; display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.79rem; font-weight: 700; color: #1d1d1f;
+      box-shadow: 0 3px 10px rgba(15,23,42,0.07);
+    }
+    .vid-pill-float .vp-clk { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-variant-numeric: tabular-nums; color: #3b82f6; font-weight: 800; }
+    .term-footer {
+      border-top: 1px solid #dfe5f0; background: #f7f9fc;
+      padding: 14px 24px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 0.76rem; color: #64748b;
+    }
+    .term-footer-inner {
+      max-width: 1140px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+
+  
+    .chart-card { background:#ffffff; border:1px solid #e6ebf5; border-radius:16px; padding:22px 24px; margin:20px 0 24px; }
+    .chart-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px; }
+    .chart-legend { display:flex; gap:16px; font-size:0.84rem; font-weight:700; color:#475467; }
+    .chart-legend .dot { display:inline-block; width:11px; height:11px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+    .panel3-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+    @media (max-width: 960px) { .panel3-grid { grid-template-columns:1fr; } }
+    .p3-box { background:#fafbff; border:1px solid #ebeff8; border-radius:14px; padding:16px; }
+    .p3-title { font-size:0.9rem; font-weight:800; color:#1d1d1f; margin-bottom:12px; }
+    .p3-row { margin-bottom:9px; }
+    .p3-mname { font-size:0.78rem; font-weight:700; color:#1d1d1f; margin-bottom:3px; display:flex; justify-content:space-between; }
+    .p3-bars { display:flex; flex-direction:column; gap:3px; }
+    .p3-track { height:10px; background:#edf0f7; border-radius:999px; overflow:hidden; }
+    .p3-fill-ghr { height:100%; background:#FF0A23; border-radius:999px; }
+    .p3-fill-ahr { height:100%; background:#84C6FA; border-radius:999px; }
+
+  
+    
+
+  
+    /* Smooth In-Place Hero Morph Intro (Zero Fullscreen Blocker) */
+    body.intro-active .authors,
+    body.intro-active .affils,
+    body.intro-active .hero-actions-wrap {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    body.intro-active .top-nav,
+    body.intro-active .intro-above-vid,
+    body.intro-active .video-section,
+    body.intro-active main {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    .authors, .affils, .hero-actions-wrap {
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .top-nav, .intro-above-vid, .video-section, main {
+      transition: opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.1s, transform 0.68s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+    }
+    .hero-term-window {
+      transition: transform 0.68s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.68s ease;
+    }
+    body.intro-active .hero-term-window {
+      transform: translateY(5vh) scale(1.035);
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.11);
+    }
+
+  
+    .fig-panel {
+      background: #ffffff; border: 1.5px dashed #d5dcef; border-radius: 20px;
+      padding: 22px 24px; margin: 22px 0;
+    }
+    .fig-head { font-size: 0.96rem; margin-bottom: 16px; color: #475467; }
+    .fig-head strong { color: #1d1d1f; font-weight: 800; }
+    .fig-head .fh-accent { color: #4f6ef7; font-weight: 800; }
+    .ghr-shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 820px) { .ghr-shots { grid-template-columns: 1fr; } }
+    .ghr-win { border: 1px solid #dfe4f2; border-radius: 12px; overflow: hidden; background: #fff; }
+    .ghr-win-bar { background: #f6f8fc; padding: 6px 10px; font-size: 0.76rem; font-weight: 800; color: #334155; border-bottom: 1px solid #e6ebf5; display: flex; align-items: center; gap: 6px; }
+    .ghr-win img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
+    .also-strip { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 14px; font-size: 0.78rem; color: #64748b; }
+    .also-pill { padding: 3px 11px; border-radius: 999px; border: 1px solid #dbe4f8; background: #f5f8ff; color: #3b5bdb; font-weight: 600; }
+    .loop-cycle {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; position: relative;
+    }
+    @media (max-width: 820px) { .loop-cycle { grid-template-columns: 1fr; } }
+    .lc-card {
+      border-radius: 14px; padding: 14px 16px; border: 1.5px solid transparent;
+    }
+    .lc-1 { background: #fff1f2; border-color: #fecdd3; }
+    .lc-2 { background: #fffbeb; border-color: #fde68a; }
+    .lc-3 { background: #f0fdf4; border-color: #bbf7d0; }
+    .lc-4 { background: #ecfeff; border-color: #a5f3fc; }
+    .lc-5 { background: #eff6ff; border-color: #bfdbfe; }
+    .lc-6 { background: #f5f3ff; border-color: #ddd6fe; }
+    .lc-num { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: #1d1d1f; color: #fff; font-size: 0.74rem; font-weight: 800; align-items: center; justify-content: center; margin-right: 7px; }
+    .lc-card h4 { margin: 0 0 5px; font-size: 0.88rem; color: #1d1d1f; display: flex; align-items: center; }
+    .lc-card p { margin: 0; font-size: 0.80rem; color: #475467; line-height: 1.45; }
+    .dual-arch { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; }
+    @media (max-width: 880px) { .dual-arch { grid-template-columns: 1fr; } }
+    .da-stack { display: flex; flex-direction: column; gap: 10px; }
+    .da-top { background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 14px 16px; }
+    .da-mid { text-align: center; font-size: 0.76rem; font-weight: 700; color: #64748b; letter-spacing: 0.03em; }
+    .da-bot { background: #f0f8ff; border: 1.5px solid #bae6fd; border-radius: 14px; padding: 14px 16px; }
+    .da-suites { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+    @media (max-width: 680px) { .da-suites { grid-template-columns: repeat(2, 1fr); } }
+    .da-suite { background: #fff; border: 1px solid #dbeafe; border-radius: 10px; padding: 8px 10px; font-size: 0.72rem; }
+    .da-suite strong { display: block; color: #1e40af; margin-bottom: 4px; font-size: 0.76rem; }
+    .da-eval { background: #f0fdf4; border: 1.5px solid #bbf7d0; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+    .da-vs { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; margin-top: 14px; }
+    .da-box { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 12px 8px; font-size: 0.78rem; font-weight: 800; color: #1d1d1f; }
+    .da-box.ahr { border-color: #85B5FF; background: #f2f9ff; color: #1e40af; }
+
+  
+    @keyframes botBob { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    @keyframes eyeBlink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.12); } }
+    .cute-bot { display: inline-block; vertical-align: middle; animation: botBob 2.4s ease-in-out infinite; }
+    .cute-bot .bot-eye { transform-origin: center; animation: eyeBlink 3.6s infinite; }
+
+  </style>
+</head>
+<body>
+
+<header class="top-nav" id="overview">
+  <div class="top-nav-inner">
+    <nav class="nav-pills">
+      <a href="index.html" class="nav-pill active">Overview</a>
+      <a href="gui.html" class="nav-pill">GUI Health Record</a>
+      <a href="agent-ehr.html" class="nav-pill">Agent Health Record</a>
+      <a href="tasks.html" class="nav-pill">Benchmark Tasks</a>
+    </nav>
+  </div>
+</header>
+
+  <section class="hero-wrap">
+    <div class="hero-term-window">
+      <div class="hero-term-bar">
+        <div class="hero-term-meta">
+          <span class="term-dots"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span></span>
+          <span>~/project overview</span>
+        </div>
+      </div>
+      <div class="hero-inner">
+        <div style="margin-bottom:12px;">
+          <svg class="cute-bot" width="46" height="46" viewBox="0 0 48 48" fill="none">
+            <line x1="24" y1="5" x2="24" y2="12" stroke="#85B5FF" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="24" cy="4.5" r="3" fill="#85B5FF"/>
+            <rect x="8" y="12" width="32" height="24" rx="8" fill="#ffffff" stroke="#85B5FF" stroke-width="2.4"/>
+            <circle class="bot-eye" cx="18" cy="23" r="2.8" fill="#1d1d1f"/>
+            <circle class="bot-eye" cx="30" cy="23" r="2.8" fill="#1d1d1f"/>
+            <path d="M19 30c2 2 8 2 10 0" stroke="#85B5FF" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="4" y="20" width="4" height="8" rx="2" fill="#85B5FF"/>
+            <rect x="40" y="20" width="4" height="8" rx="2" fill="#85B5FF"/>
+          </svg>
+        </div>
+        <h1 class="hero-title"><span class="hero-prompt">&gt;</span>Letting Agents Redesign EHR &amp; Clinical Software<span class="hero-cursor"></span></h1>
+        <div class="authors">
+          Sonali Sharma<sup>1</sup> &middot; Jake Silberg<sup>1</sup> &middot; Ahmed Alaa<sup>2,3</sup> &middot; Leo Celi<sup>4</sup> &middot; Curtis Langlotz<sup>1</sup> &middot; James Zou<sup>1</sup>
+        </div>
+        <div class="affils">
+          <sup>1</sup>Stanford University &nbsp;&nbsp;|&nbsp;&nbsp;
+          <sup>2</sup>University of California, Berkeley &nbsp;&nbsp;|&nbsp;&nbsp;
+          <sup>3</sup>University of California, San Francisco &nbsp;&nbsp;|&nbsp;&nbsp;
+          <sup>4</sup>Massachusetts Institute of Technology
+        </div>
+        <div class="hero-actions-wrap" style="margin-top:22px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <span class="hero-btn" style="cursor:default;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg> arXiv Paper</span>
+          <a href="https://github.com/sonalisharma-3/Letting-Agents-Redesign-EHR-and-Clinical-Software" target="_blank" rel="noopener" class="hero-btn primary"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> Open Source on GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="intro-above-vid" style="max-width: 1140px; margin: 26px auto 18px; padding: 0 32px; font-size: 1.02rem; color: var(--text);">
+    <p>
+      Clinical systems software has historically been designed around documentation, billing, legal and regulatory requirements, often at the expense of healthcare system workflows and the experience of its users <a href="#ref-1">[1]</a>. Computer-use agents are now being deployed directly into these environments across electronic health records (EHRs), medical imaging tools, and insurance payer portals <a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a>, inheriting design decisions linked to clinician burnout, fragmented care, patient harm events, and malpractice claims <a href="#ref-4">[4]</a> <a href="#ref-5">[5]</a> <a href="#ref-6">[6]</a>.
+    </p>
+    <p>
+      Despite this evidence, healthcare systems face many barriers to changing clinical software. The proprietary architecture of commercial EHRs and clinical applications makes modification difficult, and because three vendors account for roughly 80% of hospital infrastructure, institutions lack diversity in software and have little ability to customize their environments <a href="#ref-18">[18]</a> <a href="#ref-19">[19]</a> <a href="#ref-20">[20]</a>. Even when health systems do decide to replace existing software, requiring clinicians to learn a new interface can disrupt long established workflows and introduce transition-related burnout as well as patient safety risks <a href="#ref-21">[21]</a> <a href="#ref-22">[22]</a>.
+    </p>
+    <p style="margin-bottom: 0;">
+      Here, we first build the <strong>GUI Health Record (GHR)</strong>, an open-source clinical simulator comprised of ten interconnected hospital applications grounded in FHIR, HL7, DICOMweb, IHE, and HIPAA X12 interoperability standards, and validate its realism with ten practicing physicians. We next introduce a <em>glass-box discovery loop</em> in which four frontier models independently operate GHR's live browser across 20 practice tasks while inspecting its read-only source code and database schemas. This process captures two kinds of friction. <em>Experienced friction</em> is a problem the agent actually ran into while doing a task, and <em>predicted friction</em> is a problem the agent expected would slow down other tasks, other staff, or other agents. From these friction records, the models create Model Context Protocol (MCP) tools <a href="#ref-8">[8]</a> that route all clinical writes through GHR's existing APIs while leaving the GUI unchanged. Auditing and consolidating all of these tools produces our second open-source platform, <strong>Agent Health Record (AHR)</strong>.
+    </p>
+  </section>
+
+  <!-- Synchronized Side-by-Side Replay Player (3 New Paired Videos) -->
+  <section class="video-section" style="max-width: 1480px; margin: 18px auto 8px; padding: 0 16px;">
+    <iframe id="replay-frame" src="replay/index.html" title="GUI Health Record vs. Agent Health Record paired replays" scrolling="no" style="width: 100%; height: 860px; border: 0; background: transparent; display: block; overflow: hidden;" allowfullscreen></iframe>
+    <script>
+      (function () {
+        const frame = document.getElementById('replay-frame');
+        window.addEventListener('message', (e) => {
+          if (e.data && e.data.type === 'replay-height' && e.data.height > 300) {
+            frame.style.height = e.data.height + 'px';
+          }
+        });
+        frame.addEventListener('load', () => {
+          try {
+            const h = frame.contentDocument && frame.contentDocument.body && Math.ceil(frame.contentDocument.body.getBoundingClientRect().height);
+            if (h && h > 300) frame.style.height = (h + 4) + 'px';
+          } catch (e) {}
+        });
+      })();
+    </script>
+  </section>
+
+  
+  
+
+  <main class="container">
+    
+
+    <!-- Building and validating GHR -->
+    <section class="dashed-card">
+      <h2 class="section-h2">Building and validating the GUI Health Record</h2>
+      <p>
+        Our first open-source contribution, GHR, is an interconnected, deployable EHR, a picture archiving and communication system (PACS) viewer for 2D and 3D image volumes, a whole-slide pathology viewer, pharmacy, laboratory information system (LIS), bed management, central patient monitoring, a patient portal, a billing/front-desk module, and an insurance payer workbench. The environment is fully stateful, so orders, diagnostic reports, annotations, prior authorizations, appeals, and patient messages persist and evolve across clinical encounters. Each application runs with its own interface, role-based sign-in, and patient context, and exchanges data over clinical interoperability standards (FHIR R4/R5, HL7 v2, DICOMweb, IHE, and HIPAA X12) <a href="#ref-11">[11]</a> <a href="#ref-12">[12]</a>.
+      </p>
+      <p>
+        To verify that GHR faithfully reflected real-world clinical software, ten practicing clinicians who routinely use commercial EHR and PACS systems (two radiologists, two pathologists, two internists, and one each from pediatrics, intensive care, family medicine, and oncology) completed 10 representative clinical workflows in GHR and rated five dimensions on a 5-point Likert scale (1 = strongly disagree; 5 = strongly agree). All ten clinicians assigned a 4 or 5 across every dimension, with maximum ratings (5.0 &plusmn; 0.0) for interface and patient data, and 4.8 &plusmn; 0.4 for usability problems. After clinician validation, GHR was left unchanged for all subsequent experiments.
+      </p>
+      <div style="margin-top: 22px; background: #fafbff; border: 1px solid #e6ebf5; border-radius: 16px; padding: 24px 28px;">
+        <div style="font-weight:800; font-size:1.02rem; color:var(--ink); margin-bottom:18px;">Clinician ratings of GUI Health Record realism (n = 10)</div>
+        <div style="display:grid; gap:14px;">
+          <div style="display:grid; grid-template-columns:150px 1fr 78px; align-items:center; gap:14px;">
+            <div style="font-size:0.88rem; font-weight:700; color:#1d1d1f; text-align:right;">Interface</div>
+            <div style="height:22px; background:#edf1f8; border-radius:6px; overflow:hidden;"><div style="width:100%; height:100%; background:#85B5FF; border-radius:6px;"></div></div>
+            <div style="font-size:0.86rem; font-weight:800; color:#1d1d1f;">5.0 &plusmn; 0.0</div>
+          </div>
+          <div style="display:grid; grid-template-columns:150px 1fr 78px; align-items:center; gap:14px;">
+            <div style="font-size:0.88rem; font-weight:700; color:#1d1d1f; text-align:right;">Patient data</div>
+            <div style="height:22px; background:#edf1f8; border-radius:6px; overflow:hidden;"><div style="width:100%; height:100%; background:#85B5FF; border-radius:6px;"></div></div>
+            <div style="font-size:0.86rem; font-weight:800; color:#1d1d1f;">5.0 &plusmn; 0.0</div>
+          </div>
+          <div style="display:grid; grid-template-columns:150px 1fr 78px; align-items:center; gap:14px;">
+            <div style="font-size:0.88rem; font-weight:700; color:#1d1d1f; text-align:right;">Usability problems</div>
+            <div style="height:22px; background:#edf1f8; border-radius:6px; overflow:hidden;"><div style="width:96%; height:100%; background:#85B5FF; border-radius:6px;"></div></div>
+            <div style="font-size:0.86rem; font-weight:800; color:#1d1d1f;">4.8 &plusmn; 0.4</div>
+          </div>
+          <div style="display:grid; grid-template-columns:150px 1fr 78px; align-items:center; gap:14px;">
+            <div style="font-size:0.88rem; font-weight:700; color:#1d1d1f; text-align:right;">Features</div>
+            <div style="height:22px; background:#edf1f8; border-radius:6px; overflow:hidden;"><div style="width:94%; height:100%; background:#85B5FF; border-radius:6px;"></div></div>
+            <div style="font-size:0.86rem; font-weight:800; color:#1d1d1f;">4.7 &plusmn; 0.5</div>
+          </div>
+          <div style="display:grid; grid-template-columns:150px 1fr 78px; align-items:center; gap:14px;">
+            <div style="font-size:0.88rem; font-weight:700; color:#1d1d1f; text-align:right;">Workflows</div>
+            <div style="height:22px; background:#edf1f8; border-radius:6px; overflow:hidden;"><div style="width:86%; height:100%; background:#85B5FF; border-radius:6px;"></div></div>
+            <div style="font-size:0.86rem; font-weight:800; color:#1d1d1f;">4.3 &plusmn; 0.5</div>
+          </div>
+          <div style="display:grid; grid-template-columns:150px 1fr 78px; gap:14px; margin-top:2px;">
+            <div></div>
+            <div style="display:flex; justify-content:space-between; font-size:0.76rem; font-weight:700; color:#6e6e73; border-top:1px solid #d5dce8; padding-top:6px;">
+              <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+            </div>
+            <div></div>
+          </div>
+          <div style="display:grid; grid-template-columns:150px 1fr 78px; gap:14px;">
+            <div></div>
+            <div style="text-align:center; font-size:0.80rem; font-weight:700; color:#6e6e73;">Mean Likert Score (1 = Strongly disagree, 5 = Strongly agree)</div>
+            <div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Glass-Box Discovery Loop -->
+    <section class="dashed-card">
+      <h2 class="section-h2">Building the Agent Health Record through the glass-box discovery loop</h2>
+      <p>
+        Our goal was to take GHR and evaluate how agents would redesign it by building their own software tools without changing the screens clinicians use. To do this, we developed a glass-box discovery loop: we divided 20 practice tasks into four domain groups (imaging, clinical, insurance, and cross-application workflows) and gave designer agents both a live web browser to operate GHR and read-only access to its source code and database schemas.
+      </p>
+      <p>
+        A central contribution of this loop is distinguishing <strong>experienced friction</strong> from <strong>predicted friction</strong>. Experienced friction captures the live, on-screen bottlenecks that only surface when an agent actually clicks through the hospital interface, such as 500-row lab pagination, 10-study PACS worklist caps, viewport clipping, cross-tab timestamp drift, and working-memory overload across serial chest radiographs. Predicted friction captures structural, safety, and auditability hazards that agents spot by reading the underlying source code and schemas before an on-screen failure ever happens, such as missing FHIR and DICOM provenance links, multi-application partial-write risks, or frontend prior-authorization forms that omit structured FHIR laboratory attachments already accepted by the backend payer API. Combining both perspectives allows agents to build tools that fix immediate workflow failures while anticipating edge cases across future tasks, patient cohorts, and clinical roles.
+      </p>
+      
+      <!-- Interactive Glass-Box Discovery Loop (full-width breakout so screens & terminals are big and readable) -->
+      <div style="width: min(1400px, calc(100vw - 24px)); margin: 12px 0 16px 50%; transform: translateX(-50%); padding: 0;">
+        <iframe id="fig1-frame" src="fig1/index.html" title="Interactive Glass-Box Discovery Loop" scrolling="no" style="width: 100%; height: 870px; border: 0; background: transparent; display: block; overflow: hidden;"></iframe>
+        <script>
+          window.addEventListener('message', function (e) {
+            if (e.data && e.data.type === 'ahr-fig1-height' && e.data.height > 200) {
+              var f = document.getElementById('fig1-frame');
+              if (f) f.style.height = e.data.height + 'px';
+            }
+          });
+        </script>
+      </div>
+      <p>
+        Across the four discovery runs, the designer models logged 729 frictions: 503 experienced directly in the browser (69.0%) and 226 predicted from reading the source code (31.0%).
+      </p>
+      <p>
+        From those logs, the four models built 146 candidate tools. None were removed for overfitting. We removed 54 duplicate tools in favor of more complete versions, dropped 8 non-clinical helper tools, and merged 6 complementary pairs. That left 84 model-built tools exposed as 78 MCP tools across 12 clinical families, without changing any GHR screen or route. You can browse all 78 tools on the <a href="agent-ehr.html" class="hero-btn" style="padding:3px 12px;margin-left:4px;font-size:0.83rem;">Agent Health Record &rarr;</a> page.
+      </p>
+      <div class="table-scroll" style="margin-top:14px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Designer Model</th><th>Originally Built</th><th>Deduplicated (Overlap)</th><th>Dropped (Meta / Maps)</th><th>Removed (Overfitting)</th><th>Kept Active</th><th>Consolidated Exposed in AHR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg><strong>Claude Opus 5.5</strong></td><td>63</td><td>8</td><td>3</td><td>0</td><td>52</td><td class="gain">47</td></tr>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg><strong>Gemini 4 Neon</strong></td><td>49</td><td>24</td><td>3</td><td>0</td><td>22</td><td class="gain">21</td></tr>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg><strong>Claude Fable 5.2</strong></td><td>28</td><td>20</td><td>1</td><td>0</td><td>7</td><td class="gain">7</td></tr>
+            <tr><td><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg><strong>GPT-6.2 Astra</strong></td><td>6</td><td>2</td><td>1</td><td>0</td><td>3</td><td class="gain">3</td></tr>
+            <tr style="background:#f8fafc;font-weight:700;"><td><strong>Total</strong></td><td>146</td><td>54</td><td>8</td><td>0</td><td>84</td><td class="gain">78</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Held-out Evaluation: Completion % -->
+    <section class="dashed-card">
+      <h2 class="section-h2">Evaluating performance on clinical, administrative and multimodal tasks</h2>
+      <p>
+        We evaluate nine models head-to-head on GUI Health Record vs. Agent Health Record across 400 clinical tasks (7,200 paired runs), introducing <strong>MIMIC-IV-Agent</strong> (150 tasks for benchmarking computer-use agents) alongside two external datasets, <strong>Health-CUA</strong> (150 tasks) and <strong>PhysicianBench</strong> (100 tasks).
+      </p>
+
+      <h3 class="section-h3 cursor-h">MIMIC-IV-Agent (150 tasks)</h3>
+      <p style="font-size:0.93rem;color:#475569;margin-top:0;margin-bottom:10px;">
+        We constructed the <strong>MIMIC-IV-Agent benchmark</strong> by populating GHR with de-identified patient records derived from MIMIC-IV <a href="#ref-13">[13]</a>, including longitudinal EHR records, laboratory results, medication administrations, ECGs, and chest radiographs from MIMIC-CXR <a href="#ref-14">[14]</a>. We paired these clinical records with synthetic multi-plan insurance coverage policies so workflows could span both clinical care and payer operations.
+      </p>
+      <p style="font-size:0.93rem;color:#475569;margin-top:0;margin-bottom:12px;">
+        Using these records, we built 170 clinician-validated tasks split into 20 practice tasks for glass-box discovery (spanning every application and role) and 150 held-out evaluation tasks to form the MIMIC-IV-Agent benchmark. The 20 practice tasks and 150 held-out evaluation tasks have no patient overlap and use separate clinical cases and task prompts, so designer agents never saw any held-out patient or evaluation task while building tools, and no model weights were trained on either set. The 150 held-out tasks cover clinical reasoning and pharmacy/MAR (<em>n</em> = 53), administrative and insurance/payer operations (<em>n</em> = 44), ECG interpretation and drafting (<em>n</em> = 42), multimodal chest X-ray interpretation (<em>n</em> = 9), and multi-step denial appeals (<em>n</em> = 2), including 17 tasks that require audited database write-backs. Clinicians validated every task prompt and answer key. Each run was graded automatically against task checkpoints and FHIR database state, with a 20-minute time limit per task. All nine models improved on AHR, raising nine-model average task completion from <strong>74.7% to 94.6% (+19.9 pp)</strong>.
+      </p>
+
+      <div class="chart-card">
+        <div class="chart-top">
+          <div style="font-weight:800;font-size:1.02rem;color:#1d1d1f;">Task Completion (%)</div>
+          <div class="chart-legend">
+            <span><i class="dot" style="background:#FF0A23;"></i>GUI Health Record</span>
+            <span><i class="dot" style="background:#84C6FA;"></i>Agent Health Record</span>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px 24px;">
+          <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Neon</span><span><span style="color:#FF0A23;">88.6%</span> &rarr; <span style="color:#2563eb;">96.9%</span> <span class="p3-meta-sub">(+8.4 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:88.6%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:96.9%;"></div></div></div></div>
+          <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Opus 5.5</span><span><span style="color:#FF0A23;">77.4%</span> &rarr; <span style="color:#2563eb;">96.7%</span> <span class="p3-meta-sub">(+19.3 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:77.4%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:96.7%;"></div></div></div></div>
+          <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Fable 5.2</span><span><span style="color:#FF0A23;">79.2%</span> &rarr; <span style="color:#2563eb;">96.2%</span> <span class="p3-meta-sub">(+17.1 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:79.2%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:96.2%;"></div></div></div></div>
+          <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Hydrogen</span><span><span style="color:#FF0A23;">90.2%</span> &rarr; <span style="color:#2563eb;">95.4%</span> <span class="p3-meta-sub">(+5.2 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:90.2%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:95.4%;"></div></div></div></div>
+          <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6.2 Astra</span><span><span style="color:#FF0A23;">64.8%</span> &rarr; <span style="color:#2563eb;">95.0%</span> <span class="p3-meta-sub">(+30.2 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:64.8%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:95.0%;"></div></div></div></div>
+          <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6.2 Sol</span><span><span style="color:#FF0A23;">70.7%</span> &rarr; <span style="color:#2563eb;">94.6%</span> <span class="p3-meta-sub">(+23.8 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:70.7%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:94.6%;"></div></div></div></div>
+          <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Sonnet 5.5</span><span><span style="color:#FF0A23;">76.1%</span> &rarr; <span style="color:#2563eb;">93.6%</span> <span class="p3-meta-sub">(+17.6 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:76.1%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:93.6%;"></div></div></div></div>
+          <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6 Luna</span><span><span style="color:#FF0A23;">41.2%</span> &rarr; <span style="color:#2563eb;">92.2%</span> <span class="p3-meta-sub">(+51.0 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:41.2%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:92.2%;"></div></div></div></div>
+          <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Carbon</span><span><span style="color:#FF0A23;">84.3%</span> &rarr; <span style="color:#2563eb;">91.2%</span> <span class="p3-meta-sub">(+6.8 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:84.3%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:91.2%;"></div></div></div></div>
+          <div class="p3-row" style="background:#f8fafd;border:1px solid #dce4f2;border-radius:10px;padding:8px 10px;"><div class="p3-mname"><span><strong>Mean (9 models)</strong></span><span><span style="color:#FF0A23;">74.7%</span> &rarr; <span style="color:#2563eb;">94.6%</span> <span class="p3-meta-sub">(+19.9 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:74.7%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:94.6%;"></div></div></div></div>
+        </div>
+      </div>
+
+      <h3 class="section-h3 cursor-h" style="margin-top:30px;">External Benchmarks: Health-CUA (150 tasks) &amp; PhysicianBench (100 tasks)</h3>
+      <p style="font-size:0.93rem;color:#475569;margin-top:0;margin-bottom:12px;">
+        Without modifying a single tool, gains transferred directly to both external clinical benchmarks (2,700 Health-CUA runs and 1,800 PhysicianBench runs). Nine-model average task completion rose from <strong>80.2% to 94.3% (+14.1 pp)</strong> on <strong>Health-CUA</strong> and from <strong>77.5% to 91.4% (+13.9 pp)</strong> on <strong>PhysicianBench</strong>.
+      </p>
+
+      <div class="chart-card">
+        <div class="chart-top" style="justify-content:flex-end;">
+          <div class="chart-legend">
+            <span><i class="dot" style="background:#FF0A23;"></i>GUI Health Record</span>
+            <span><i class="dot" style="background:#84C6FA;"></i>Agent Health Record</span>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px;">
+          <div class="p3-box">
+            <div class="p3-title">Health-CUA (Completion %)</div>
+            <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Opus 5.5</span><span><span style="color:#FF0A23;">98.8%</span> &rarr; <span style="color:#2563eb;">99.7%</span> <span class="p3-meta-sub">(+0.9 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:98.8%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:99.7%;"></div></div></div></div>
+            <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Fable 5.2</span><span><span style="color:#FF0A23;">98.9%</span> &rarr; <span style="color:#2563eb;">99.0%</span> <span class="p3-meta-sub">(+0.1 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:98.9%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:99.0%;"></div></div></div></div>
+            <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Neon</span><span><span style="color:#FF0A23;">82.7%</span> &rarr; <span style="color:#2563eb;">99.0%</span> <span class="p3-meta-sub">(+16.3 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:82.7%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:99.0%;"></div></div></div></div>
+            <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6.2 Astra</span><span><span style="color:#FF0A23;">96.8%</span> &rarr; <span style="color:#2563eb;">97.7%</span> <span class="p3-meta-sub">(+0.9 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:96.8%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:97.7%;"></div></div></div></div>
+            <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Sonnet 5.5</span><span><span style="color:#FF0A23;">97.0%</span> &rarr; <span style="color:#2563eb;">97.2%</span> <span class="p3-meta-sub">(+0.2 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:97.0%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:97.2%;"></div></div></div></div>
+            <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6.2 Sol</span><span><span style="color:#FF0A23;">89.7%</span> &rarr; <span style="color:#2563eb;">96.3%</span> <span class="p3-meta-sub">(+6.6 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:89.7%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:96.3%;"></div></div></div></div>
+            <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Hydrogen</span><span><span style="color:#FF0A23;">77.5%</span> &rarr; <span style="color:#2563eb;">94.2%</span> <span class="p3-meta-sub">(+16.7 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:77.5%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:94.2%;"></div></div></div></div>
+            <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6 Luna</span><span><span style="color:#FF0A23;">2.3%</span> &rarr; <span style="color:#2563eb;">86.8%</span> <span class="p3-meta-sub">(+84.5 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:2.3%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:86.8%;"></div></div></div></div>
+            <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Carbon</span><span><span style="color:#FF0A23;">78.2%</span> &rarr; <span style="color:#2563eb;">78.7%</span> <span class="p3-meta-sub">(+0.5 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:78.2%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:78.7%;"></div></div></div></div>
+            <div class="p3-row p3-mean-row"><div class="p3-mname"><span><strong>Mean (9 models)</strong></span><span><span style="color:#FF0A23;">80.2%</span> &rarr; <span style="color:#2563eb;">94.3%</span> <span class="p3-meta-sub">(+14.1 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:80.2%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:94.3%;"></div></div></div></div>
+          </div>
+
+          <div class="p3-box">
+            <div class="p3-title">PhysicianBench (Completion %)</div>
+            <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Fable 5.2</span><span><span style="color:#FF0A23;">96.7%</span> &rarr; <span style="color:#2563eb;">98.8%</span> <span class="p3-meta-sub">(+2.0 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:96.7%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:98.8%;"></div></div></div></div>
+            <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Opus 5.5</span><span><span style="color:#FF0A23;">96.2%</span> &rarr; <span style="color:#2563eb;">97.2%</span> <span class="p3-meta-sub">(+1.0 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:96.2%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:97.2%;"></div></div></div></div>
+            <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Hydrogen</span><span><span style="color:#FF0A23;">88.0%</span> &rarr; <span style="color:#2563eb;">96.6%</span> <span class="p3-meta-sub">(+8.7 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:88.0%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:96.6%;"></div></div></div></div>
+            <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6.2 Sol</span><span><span style="color:#FF0A23;">91.0%</span> &rarr; <span style="color:#2563eb;">94.8%</span> <span class="p3-meta-sub">(+3.8 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:91.0%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:94.8%;"></div></div></div></div>
+            <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6.2 Astra</span><span><span style="color:#FF0A23;">93.2%</span> &rarr; <span style="color:#2563eb;">94.7%</span> <span class="p3-meta-sub">(+1.5 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:93.2%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:94.7%;"></div></div></div></div>
+            <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Sonnet 5.5</span><span><span style="color:#FF0A23;">87.3%</span> &rarr; <span style="color:#2563eb;">90.4%</span> <span class="p3-meta-sub">(+3.1 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:87.3%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:90.4%;"></div></div></div></div>
+            <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6 Luna</span><span><span style="color:#FF0A23;">6.7%</span> &rarr; <span style="color:#2563eb;">86.6%</span> <span class="p3-meta-sub">(+79.9 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:6.7%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:86.6%;"></div></div></div></div>
+            <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Neon</span><span><span style="color:#FF0A23;">84.7%</span> &rarr; <span style="color:#2563eb;">84.8%</span> <span class="p3-meta-sub">(+0.1 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:84.7%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:84.8%;"></div></div></div></div>
+            <div class="p3-row"><div class="p3-mname"><span><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm2" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm2)"/></svg>Gemini 4 Carbon</span><span><span style="color:#FF0A23;">54.0%</span> &rarr; <span style="color:#2563eb;">78.6%</span> <span class="p3-meta-sub">(+24.6 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:54.0%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:78.6%;"></div></div></div></div>
+            <div class="p3-row p3-mean-row"><div class="p3-mname"><span><strong>Mean (9 models)</strong></span><span><span style="color:#FF0A23;">77.5%</span> &rarr; <span style="color:#2563eb;">91.4%</span> <span class="p3-meta-sub">(+13.9 pp)</span></span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:77.5%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:91.4%;"></div></div></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reducing execution time, tokens, and API cost -->
+    <section class="dashed-card">
+      <h2 class="section-h2">Reducing execution time, tokens, and API cost</h2>
+      <p>
+        Giving agents structured clinical tools cuts execution time, token usage, and API spend across all nine models. On MIMIC-IV-Agent, mean time per task drops from <strong>323s to 74s (4.4&times; faster)</strong>, mean tokens per task drop from <strong>2.37M to 0.60M (4.0&times; fewer)</strong>, and mean API cost per task drops from <strong>$1.25 to $0.33 (3.8&times; lower)</strong>. On Health-CUA, mean time drops from 213s to 154s (1.4&times;), tokens from 2.30M to 1.59M (1.5&times;), and API cost from $1.33 to $0.91 (1.5&times;). On PhysicianBench, mean time drops from 266s to 230s (1.2&times;), tokens from 2.62M to 2.35M (1.1&times;), and API cost from $1.49 to $1.33 (1.1&times;).
+      </p>
+
+      <div class="chart-card">
+        <div class="chart-top">
+          <div style="font-weight:800;font-size:1.02rem;color:#1d1d1f;">Time, Tokens, and API Cost per Task (Means)</div>
+          <div class="video-tabs" style="margin:0;">
+            <button class="vtab active" onclick="renderEffBench('MIMIC-IV-Agent', this)">MIMIC-IV-Agent (150)</button>
+            <button class="vtab" onclick="renderEffBench('Health-CUA', this)">Health-CUA (150)</button>
+            <button class="vtab" onclick="renderEffBench('PhysicianBench', this)">PhysicianBench (100)</button>
+          </div>
+          <div class="chart-legend">
+            <span><i class="dot" style="background:#FF0A23;"></i>GUI Health Record</span>
+            <span><i class="dot" style="background:#84C6FA;"></i>Agent Health Record</span>
+          </div>
+        </div>
+        <div class="panel3-grid" id="eff-grid"></div>
+      </div>
+      <script>
+        const EFF_DATA = {
+          "MIMIC-IV-Agent": {
+            timeMax: 660, tokMax: 5.2, costMax: 3.0,
+            models: [
+              {m:"Claude Opus 5.5",   tg:385.0, ta:35.2,  kg:2.56, ka:0.28, cg:1.224, ca:0.134},
+              {m:"Claude Fable 5.2",  tg:388.3, ta:34.8,  kg:2.28, ka:0.29, cg:1.860, ca:0.267},
+              {m:"Claude Sonnet 5.5", tg:250.5, ta:21.3,  kg:1.56, ka:0.18, cg:0.437, ca:0.053},
+              {m:"Gemini 4 Neon",     tg:463.8, ta:116.5, kg:4.99, ka:1.32, cg:2.508, ca:0.656},
+              {m:"Gemini 4 Hydrogen", tg:331.2, ta:84.2,  kg:2.41, ka:0.64, cg:1.366, ca:0.362},
+              {m:"Gemini 4 Carbon",   tg:639.9, ta:239.0, kg:2.04, ka:0.90, cg:2.867, ca:1.224},
+              {m:"GPT-6.2 Astra",     tg:165.0, ta:38.3,  kg:1.44, ka:0.34, cg:0.544, ca:0.126},
+              {m:"GPT-6.2 Sol",       tg:110.0, ta:40.9,  kg:2.02, ka:0.75, cg:0.383, ca:0.143},
+              {m:"GPT-6 Luna",        tg:169.8, ta:56.5,  kg:1.99, ka:0.66, cg:0.093, ca:0.031}
+            ]
+          },
+          "Health-CUA": {
+            timeMax: 610, tokMax: 5.8, costMax: 3.4,
+            models: [
+              {m:"Claude Opus 5.5",   tg:150.0, ta:151.6, kg:2.73, ka:2.54, cg:1.448, ca:1.298},
+              {m:"Claude Fable 5.2",  tg:137.6, ta:146.1, kg:2.21, ka:3.02, cg:2.195, ca:2.106},
+              {m:"Claude Sonnet 5.5", tg:114.1, ta:76.6,  kg:2.42, ka:0.86, cg:0.644, ca:0.296},
+              {m:"Gemini 4 Neon",     tg:474.5, ta:220.4, kg:5.61, ka:2.50, cg:2.727, ca:1.240},
+              {m:"Gemini 4 Hydrogen", tg:223.3, ta:140.4, kg:1.93, ka:1.08, cg:0.861, ca:0.608},
+              {m:"Gemini 4 Carbon",   tg:595.4, ta:439.1, kg:2.46, ka:1.66, cg:3.247, ca:2.249},
+              {m:"GPT-6.2 Astra",     tg:111.3, ta:47.4,  kg:1.16, ka:0.41, cg:0.436, ca:0.156},
+              {m:"GPT-6.2 Sol",       tg:91.7,  ta:49.1,  kg:1.95, ka:0.90, cg:0.370, ca:0.171},
+              {m:"GPT-6 Luna",        tg:22.8,  ta:112.8, kg:0.27, ka:1.32, cg:0.012, ca:0.062}
+            ]
+          },
+          "PhysicianBench": {
+            timeMax: 730, tokMax: 6.1, costMax: 3.9,
+            models: [
+              {m:"Claude Opus 5.5",   tg:360.5, ta:201.9, kg:5.95, ka:2.95, cg:2.318, ca:1.681},
+              {m:"Claude Fable 5.2",  tg:269.5, ta:190.1, kg:3.56, ka:3.24, cg:2.717, ca:2.735},
+              {m:"Claude Sonnet 5.5", tg:142.3, ta:63.0,  kg:2.23, ka:0.61, cg:0.508, ca:0.312},
+              {m:"Gemini 4 Neon",     tg:314.1, ta:383.7, kg:3.63, ka:4.33, cg:1.848, ca:2.177},
+              {m:"Gemini 4 Hydrogen", tg:262.4, ta:260.1, kg:1.84, ka:2.03, cg:1.356, ca:1.132},
+              {m:"Gemini 4 Carbon",   tg:714.2, ta:533.4, kg:2.65, ka:2.32, cg:3.756, ca:2.962},
+              {m:"GPT-6.2 Astra",     tg:153.8, ta:131.2, kg:1.09, ka:1.13, cg:0.409, ca:0.428},
+              {m:"GPT-6.2 Sol",       tg:148.3, ta:138.5, kg:2.35, ka:2.50, cg:0.448, ca:0.477},
+              {m:"GPT-6 Luna",        tg:25.4,  ta:171.8, kg:0.29, ka:2.02, cg:0.014, ca:0.094}
+            ]
+          }
+        };
+        function renderEffBench(bName, btn) {
+          if (btn) {
+            btn.parentElement.querySelectorAll('.vtab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+          }
+          const d = EFF_DATA[bName];
+          const mkRow = (name, gv, av, maxv, fmt, isMean) => {
+            const gTxt = fmt(gv);
+            const aTxt = fmt(av);
+            const gw = Math.min(100, (gv / maxv) * 100);
+            const aw = Math.min(100, (av / maxv) * 100);
+            const ratio = (gv && av && gv > av) ? ` <span class="p3-meta-sub">(${(gv/av).toFixed(1)}&times;)</span>` : '';
+            return `<div class="p3-row${isMean ? ' p3-mean-row' : ''}"><div class="p3-mname"><span>${isMean ? '<strong>'+name+'</strong>' : name}</span><span><span style="color:#FF0A23;">${gTxt}</span> &rarr; <span style="color:#2563eb;">${aTxt}</span>${ratio}</span></div><div class="p3-bars"><div class="p3-track"><div class="p3-fill-ghr" style="width:${gw.toFixed(1)}%;"></div></div><div class="p3-track"><div class="p3-fill-ahr" style="width:${aw.toFixed(1)}%;"></div></div></div></div>`;
+          };
+          const avg = arr => arr.reduce((a,b)=>a+b,0)/arr.length;
+          const tRows = d.models.map(x => mkRow(x.m, x.tg, x.ta, d.timeMax, v => Math.round(v)+'s', false)).join('')
+            + mkRow('Mean (9 models)', avg(d.models.map(x=>x.tg)), avg(d.models.map(x=>x.ta)), d.timeMax, v => Math.round(v)+'s', true);
+          const kRows = d.models.map(x => mkRow(x.m, x.kg, x.ka, d.tokMax, v => v.toFixed(2)+'M', false)).join('')
+            + mkRow('Mean (9 models)', avg(d.models.map(x=>x.kg)), avg(d.models.map(x=>x.ka)), d.tokMax, v => v.toFixed(2)+'M', true);
+          const cRows = d.models.map(x => mkRow(x.m, x.cg, x.ca, d.costMax, v => '$'+v.toFixed(2), false)).join('')
+            + mkRow('Mean (9 models)', avg(d.models.map(x=>x.cg)), avg(d.models.map(x=>x.ca)), d.costMax, v => '$'+v.toFixed(2), true);
+          document.getElementById('eff-grid').innerHTML =
+            `<div class="p3-box"><div class="p3-title">Time per task</div>${tRows}</div>` +
+            `<div class="p3-box"><div class="p3-title">Tokens per task</div>${kRows}</div>` +
+            `<div class="p3-box"><div class="p3-title">API cost per task</div>${cRows}</div>`;
+        }
+        renderEffBench('MIMIC-IV-Agent', null);
+      </script>
+    </section>
+
+    <!-- Tool vs GUI (After Reducing execution time, tokens, and API cost) -->
+    <section class="dashed-card">
+      <h2 class="section-h2">How often do agents call MCP tools versus fall back to the GUI?</h2>
+      <p>
+        Across the 150 MIMIC-IV-Agent tasks on AHR, agents retain full access to the live browser alongside all 78 MCP tools. Anthropic models operate mostly through MCP (78.5% to 99.0%), Gemini 4 models and GPT-6 Luna invoke MCP tools for half to three-quarters of their actions (51.1% to 76.4%), and GPT-6.2 Astra and Sol pair MCP lookups with live browser inspection (36.0% to 44.1% MCP).
+      </p>
+      <div style="margin-top:16px;">
+        <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Sonnet 5.5</div><div class="bar-track"><div class="bar-mcp" style="width:99.0%">99.0% MCP</div><div class="bar-gui" style="width:1.0%"></div></div></div>
+        <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Opus 5.5</div><div class="bar-track"><div class="bar-mcp" style="width:81.6%">81.6% MCP</div><div class="bar-gui" style="width:18.4%">18.4% GUI</div></div></div>
+        <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><g stroke="#D97757" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/><line x1="18.4" y1="5.6" x2="5.6" y2="18.4"/></g></svg>Claude Fable 5.2</div><div class="bar-track"><div class="bar-mcp" style="width:78.5%">78.5% MCP</div><div class="bar-gui" style="width:21.5%">21.5% GUI</div></div></div>
+        <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm)"/></svg>Gemini 4 Neon</div><div class="bar-track"><div class="bar-mcp" style="width:76.4%">76.4% MCP</div><div class="bar-gui" style="width:23.6%">23.6% GUI</div></div></div>
+        <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6 Luna</div><div class="bar-track"><div class="bar-mcp" style="width:67.3%">67.3% MCP</div><div class="bar-gui" style="width:32.7%">32.7% GUI</div></div></div>
+        <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm)"/></svg>Gemini 4 Hydrogen</div><div class="bar-track"><div class="bar-mcp" style="width:66.9%">66.9% MCP</div><div class="bar-gui" style="width:33.1%">33.1% GUI</div></div></div>
+        <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gm" x1="0" y1="0" x2="24" y2="24"><stop offset="0%" stop-color="#4285F4"/><stop offset="50%" stop-color="#9B72CB"/><stop offset="100%" stop-color="#34A853"/></linearGradient></defs><path d="M12 2C12.8 7.5 16.5 11.2 22 12C16.5 12.8 12.8 16.5 12 22C11.2 16.5 7.5 12.8 2 12C7.5 11.2 11.2 7.5 12 2Z" fill="url(#gm)"/></svg>Gemini 4 Carbon</div><div class="bar-track"><div class="bar-mcp" style="width:51.1%">51.1% MCP</div><div class="bar-gui" style="width:48.9%">48.9% GUI</div></div></div>
+        <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6.2 Astra</div><div class="bar-track"><div class="bar-mcp" style="width:44.1%">44.1% MCP</div><div class="bar-gui" style="width:55.9%">55.9% GUI</div></div></div>
+        <div class="bar-row"><div class="bar-label" style="width:185px;"><svg class="m-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#18181b" stroke-width="1.8"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2" stroke="#18181b" stroke-width="1.4" stroke-linecap="round"/></svg>GPT-6.2 Sol</div><div class="bar-track"><div class="bar-mcp" style="width:36.0%">36.0% MCP</div><div class="bar-gui" style="width:64.0%">64.0% GUI</div></div></div>
+      </div>
+    </section>
+
+    <!-- Cross-Model Tool Attribution (Simplified 2-Bar Chart) -->
+    <section class="dashed-card">
+      <h2 class="section-h2">Do agents only call their own tools?</h2>
+      <p>
+        Claude Opus 5.5 built 47 of the 78 tools (60.3%), so its tools account for most calls across all three benchmarks (25,879 logged MCP calls across MIMIC-IV-Agent, Health-CUA, and PhysicianBench). To check whether designers favor their own tools, we compare how often each designer calls its own tools against how often non-designer models call those same tools on the exact same tasks. Three of the four designers call their own tools less than non-designer peers (&minus;3.3 pp to &minus;10.5 pp) and Claude Fable 5.2 sits right at baseline (+1.7 pp), suggesting models pick tools based on the task rather than who built them.
+      </p>
+
+      <div class="p3-box" style="margin-top:16px;padding:18px 20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+          <div style="font-weight:800;font-size:0.94rem;color:#1d1d1f;">Calls to Each Designer's Tools (All Three Benchmarks · 25,879 MCP Calls)</div>
+          <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:0.78rem;color:#334155;font-weight:600;">
+            <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#FF0A23;margin-right:5px;vertical-align:-1px;"></span>Designer</span>
+            <span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#84C6FA;margin-right:5px;vertical-align:-1px;"></span>Non-designer peers</span>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div style="display:grid;grid-template-columns:180px 1fr 78px;gap:12px;align-items:center;">
+            <div>
+              <div style="font-weight:700;font-size:0.86rem;color:#1d1d1f;">Claude Opus 5.5</div>
+              <div style="font-size:0.74rem;color:#64748b;">47 of 78 tools</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:5px;">
+              <div style="display:flex;align-items:center;gap:8px;"><div style="height:10px;width:calc(69.0 / 86 * 100%);background:#FF0A23;border-radius:4px;"></div><span style="font-size:0.76rem;font-weight:700;color:#1d1d1f;">69.0%</span></div>
+              <div style="display:flex;align-items:center;gap:8px;"><div style="height:10px;width:calc(79.4 / 86 * 100%);background:#84C6FA;border-radius:4px;"></div><span style="font-size:0.75rem;color:#334155;">79.4%</span></div>
+            </div>
+            <div style="text-align:right;font-size:0.80rem;font-weight:700;color:#2563EB;">&minus;10.5 pp</div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:180px 1fr 78px;gap:12px;align-items:center;border-top:1px solid #f1f5f9;padding-top:12px;">
+            <div>
+              <div style="font-weight:700;font-size:0.86rem;color:#1d1d1f;">Claude Fable 5.2</div>
+              <div style="font-size:0.74rem;color:#64748b;">7 of 78 tools</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:5px;">
+              <div style="display:flex;align-items:center;gap:8px;"><div style="height:10px;width:calc(13.4 / 86 * 100%);background:#FF0A23;border-radius:4px;"></div><span style="font-size:0.76rem;font-weight:700;color:#1d1d1f;">13.4%</span></div>
+              <div style="display:flex;align-items:center;gap:8px;"><div style="height:10px;width:calc(11.6 / 86 * 100%);background:#84C6FA;border-radius:4px;"></div><span style="font-size:0.75rem;color:#334155;">11.6%</span></div>
+            </div>
+            <div style="text-align:right;font-size:0.80rem;font-weight:700;color:#64748b;">+1.7 pp</div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:180px 1fr 78px;gap:12px;align-items:center;border-top:1px solid #f1f5f9;padding-top:12px;">
+            <div>
+              <div style="font-weight:700;font-size:0.86rem;color:#1d1d1f;">Gemini 4 Neon</div>
+              <div style="font-size:0.74rem;color:#64748b;">21 of 78 tools</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:5px;">
+              <div style="display:flex;align-items:center;gap:8px;"><div style="height:10px;width:calc(9.5 / 86 * 100%);background:#FF0A23;border-radius:4px;"></div><span style="font-size:0.76rem;font-weight:700;color:#1d1d1f;">9.5%</span></div>
+              <div style="display:flex;align-items:center;gap:8px;"><div style="height:10px;width:calc(12.8 / 86 * 100%);background:#84C6FA;border-radius:4px;"></div><span style="font-size:0.75rem;color:#334155;">12.8%</span></div>
+            </div>
+            <div style="text-align:right;font-size:0.80rem;font-weight:700;color:#2563EB;">&minus;3.3 pp</div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:180px 1fr 78px;gap:12px;align-items:center;border-top:1px solid #f1f5f9;padding-top:12px;">
+            <div>
+              <div style="font-weight:700;font-size:0.86rem;color:#1d1d1f;">GPT-6.2 Astra</div>
+              <div style="font-size:0.74rem;color:#64748b;">3 of 78 tools</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:5px;">
+              <div style="display:flex;align-items:center;gap:8px;"><div style="height:10px;width:max(4px, calc(1.5 / 86 * 100%));background:#FF0A23;border-radius:4px;"></div><span style="font-size:0.76rem;font-weight:700;color:#1d1d1f;">1.5%</span></div>
+              <div style="display:flex;align-items:center;gap:8px;"><div style="height:10px;width:calc(8.9 / 86 * 100%);background:#84C6FA;border-radius:4px;"></div><span style="font-size:0.75rem;color:#334155;">8.9%</span></div>
+            </div>
+            <div style="text-align:right;font-size:0.80rem;font-weight:700;color:#2563EB;">&minus;7.4 pp</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How clinicians use GHR and AHR together in practice -->
+    <section class="dashed-card">
+      <h2 class="section-h2">How clinicians use GHR and AHR together in practice</h2>
+      <p style="margin-bottom:0;">
+        In clinical practice, GHR and AHR operate side by side over the same underlying patient record rather than replacing one another. Clinicians continue using their familiar graphical EHR and PACS screens directly whenever they want to inspect charts, scroll through images, edit documentation, or place and sign orders manually. At the same time, they can delegate repetitive multi-tab retrieval, medication reconciliation, longitudinal trend synthesis, or prior-authorization drafting to an AI agent through a chat interface or embedded copilot pane backed by AHR's 78 MCP tools. Because every AHR action routes through the hospital's existing clinical APIs, any draft note, order preview, measurement, or coverage packet prepared by the agent appears immediately inside the clinician's GUI in a <code>preliminary</code> or draft state for human review and final sign-off, letting clinicians combine manual control with fast agent assistance without retraining on a new EHR.
+      </p>
+    </section>
+
+    <!-- Safety guardrails and path to clinical deployment -->
+    <section class="dashed-card">
+      <h2 class="section-h2">Safety guardrails and path to clinical deployment</h2>
+      <p>
+        Moving toward clinical deployment requires clearly separating <strong>harmful usability friction</strong> from <strong>protective clinical friction</strong>. Harmful friction, such as lab pagination caps, radiology worklist limits, fragmented medication tabs, and web forms that drop attachments, degrades accuracy without protecting patients. Protective friction exists to prevent harm and must stay intact: role-based access and consent boundaries, allergy and dosing confirmation checks, immutable FHIR <code>AuditEvent</code> logging, explicit reporting of absent clinical inputs as <code>"not documented"</code> rather than normal or negative, and <code>preliminary</code> draft states requiring human physician sign-off. In AHR, every tool routes strictly through GHR's audited FHIR R4, DICOMweb, HL7, and payer HTTP APIs without direct database writes or edits to clinician screens.
+      </p>
+      <p>
+        As major EHR vendors such as Epic introduce MCP connectors, vendor-built interfaces will likely be the first agent layer hospitals encounter, with the vendor controlling which tools are exposed. An institutional agent-built MCP layer over existing FHIR R4, HL7, DICOMweb, and HIPAA X12 interfaces offers a complementary route that hospitals can read, audit, and validate offline in simulated workflows alongside clinicians before live deployment. Two conditions of our study would not hold in most proprietary hospital environments today: designer agents read GHR's source code and database schema, and AHR relies on write operations beyond what many production APIs currently permit. Whether discovery from API documentation and observed behavior alone is sufficient remains to be tested.
+      </p>
+      <p style="margin-bottom:0;">
+        Finally, tools that embed clinical logic (such as CKD staging or organ-function calculations) should be validated and assigned review and expiration dates like any other clinical decision support, treated as local institutional artifacts that must be re-evaluated as workflows evolve or move across sites. While structured MCP tools lowered API costs in our experiments, and could eventually help smaller open-weight models run locally on hospital hardware without sending patient data to external APIs, testing small open-weight models in glass-box discovery and measuring downstream clinician time savings or burnout remain open empirical questions. Releasing both open platforms enables hospitals and researchers to reproduce evaluations on current model versions and build a shared, independent record of clinical failure modes.
+      </p>
+    </section>
+
+    <!-- The importance of optimizing the environment -->
+    <section class="dashed-card">
+      <h2 class="section-h2">The importance of optimizing the environment</h2>
+      <p>
+        Across all 400 clinical tasks and nine models (7,200 paired runs spanning MIMIC-IV-Agent, Health-CUA, and PhysicianBench), adding the Agent Health Record raised average task completion from <strong>77.5% to 93.7% (+16.2 percentage points)</strong>, cut average execution time from <strong>267.4s to 143.0s (1.9&times; faster)</strong>, lowered token usage from <strong>2.41M to 1.41M tokens per task (1.7&times; fewer)</strong>, and reduced API cost from <strong>$1.34 to $0.80 per task (1.7&times; lower)</strong>. On MIMIC-IV-Agent specifically, completion rose from 74.7% to 94.6% (+19.9 pp) while execution time fell 4.4&times; (322.6s to 74.1s). Compact and mid-scale models using AHR matched or outperformed larger frontier models restricted to the GUI, without changing model weights or clinician screens.
+      </p>
+      <p style="margin-bottom:0;">
+        More broadly, this process demonstrates an iterative form of self-improvement that is externalized to the software environment rather than stored in model weights, fine-tuning, or private agent memory. Within the discovery loop, an agent improves its own performance across clinical workflows by diagnosing experienced and predicted friction, engineering reusable tools, and re-evaluating under score-only feedback. Because those improvements are materialized in a shared, inspectable software layer over standard clinical APIs, they simultaneously transfer to other agents: every designer model relies heavily on tools authored by other models, and all five models that did not participate in tool discovery achieved substantial zero-shot gains on the held-out tasks. As healthcare institutions deploy agents across new clinical workflows, agents can iteratively surface bottlenecks and contribute verified tools back into the environment, allowing operational improvements to accumulate within hospital infrastructure and carry forward across successive generations of AI models.
+      </p>
+    </section>
+
+    <!-- Conclusion -->
+    <section class="dashed-card">
+      <h2 class="section-h2">Conclusion</h2>
+      <p style="margin-bottom:0;">
+        Letting AI agents diagnose usability friction and construct an audited Agent Health Record alongside an unchanged clinical GUI yields substantial gains in accuracy, speed, and cost across nine models. Because these improvements live in the shared software layer rather than in model weights, they remain inspectable, reversible, and immediately transferable to future models. Dual-interface clinical software offers a practical path for hospitals to deploy safer, faster clinical agents without forcing clinicians to relearn the tools they rely on every day.
+      </p>
+    </section>
+
+    <!-- References -->
+    <section class="dashed-card refs">
+      <h2 class="section-h2">References</h2>
+      <ol>
+        <li id="ref-1">Ray, J. M., et al. (2019). <a href="https://doi.org/10.1093/jamia/ocz098">Six habits of highly successful health information technology: powerful strategies for design and implementation</a>. <em>JAMIA</em>, 26(10), 1109–1114.</li>
+        <li id="ref-2">OpenAI. (2026). <a href="https://openai.com/index/advancing-computer-use-for-healthcare-teams/">Advancing computer-use agents for healthcare teams</a>. November 16, 2026.</li>
+        <li id="ref-3">Kurian, T. (2026). <a href="https://cloud.google.com/blog/products/ai-machine-learning/gemini-for-healthcare/">Introducing Gemini for healthcare</a>. Google Cloud, November 10, 2026.</li>
+        <li id="ref-4">Melnick, E. R., et al. (2020). <a href="https://pubmed.ncbi.nlm.nih.gov/31735343/">The association between perceived electronic health record usability and professional burnout among US physicians</a>. <em>Mayo Clinic Proceedings</em>, 95(3), 476–487.</li>
+        <li id="ref-5">Howe, J. L., Adams, K. T., Hettinger, A. Z., &amp; Ratwani, R. M. (2018). <a href="https://pubmed.ncbi.nlm.nih.gov/29584833/">Electronic health record usability issues and potential contribution to patient harm</a>. <em>JAMA</em>, 319(12), 1276–1278.</li>
+        <li id="ref-6">Graber, M. L., Siegal, D., Riah, H., Johnston, D., &amp; Kenyon, K. (2019). <a href="https://pubmed.ncbi.nlm.nih.gov/29106818/">Electronic health record-related events in medical malpractice claims</a>. <em>Journal of Patient Safety</em>, 15(2), 77–85.</li>
+        <li id="ref-7">Mandel, J. C., et al. (2016). <a href="https://pubmed.ncbi.nlm.nih.gov/26911829/">SMART on FHIR: A standards-based, interoperable apps platform for electronic health records</a>. <em>JAMIA</em>, 23(5), 899–908.</li>
+        <li id="ref-8">Anthropic. (2024). <a href="https://www.anthropic.com/news/model-context-protocol">Introducing the Model Context Protocol</a>. November 25, 2024.</li>
+        <li id="ref-9">Bahmni Coalition. <a href="https://github.com/Bahmni">Bahmni: Open-source hospital information system</a>.</li>
+        <li id="ref-10">OpenEMR Project. <a href="https://github.com/openemr/openemr">OpenEMR: Open-source electronic health records</a>.</li>
+        <li id="ref-11">HL7 International. (2019). <a href="https://hl7.org/fhir/R4/">FHIR Release 4, Version 4.0.1</a>.</li>
+        <li id="ref-12">HL7 International. HL7 Version 2 product suite.</li>
+        <li id="ref-13">Johnson, A. E. W., et al. (2023). <a href="https://doi.org/10.1038/s41597-022-01899-x">MIMIC-IV, a freely accessible electronic health record dataset</a>. <em>Scientific Data</em>, 10, 1.</li>
+        <li id="ref-14">Johnson, A. E. W., et al. (2019). <a href="https://doi.org/10.1038/s41597-019-0322-0">MIMIC-CXR, a de-identified publicly available database of chest radiographs with free-text reports</a>. <em>Scientific Data</em>, 6, 317.</li>
+        <li id="ref-15">Chambon, P., et al. (2024). <a href="https://arxiv.org/abs/2405.19538">CheXpert Plus</a>. arXiv:2405.19538.</li>
+        <li id="ref-16">Armato, S. G., III, et al. (2011). <a href="https://doi.org/10.1118/1.3528204">The Lung Image Database Consortium (LIDC) and Image Database Resource Initiative (IDRI)</a>. <em>Medical Physics</em>, 38(2), 915–931.</li>
+        <li id="ref-17">Huang, S.-C., et al. (2023). <a href="https://arxiv.org/abs/2311.10798">INSPECT: A multimodal dataset for pulmonary embolism diagnosis and prognosis</a>. <em>NeurIPS</em>.</li>
+        <li id="ref-18">Mandl, K. D., &amp; Kohane, I. S. (2012). Escaping the EHR trap: the future of health IT. <em>NEJM</em>, 366, 2240–2242.</li>
+        <li id="ref-19">Barker, W., &amp; Chang, W. (2026). Non-federal acute care hospital electronic health record adoption, 2008–2024. ONC Data Brief No. 83.</li>
+        <li id="ref-20">KLAS Research. (2026). US acute care EHR market share 2026.</li>
+        <li id="ref-21">Huang, C., et al. (2020). Transitions from one electronic health record to another: challenges, pitfalls, and recommendations. <em>Applied Clinical Informatics</em>, 11(5), 742–754.</li>
+        <li id="ref-22">Ball, S. L., et al. (2024). Clinician experiences with a challenging electronic health record transition. <em>JAMIA Open</em>, 7(3), ooae067.</li>
+      </ol>
+    </section>
+  </main>
+
+
+  
+
+
+  <script>
+    function startHeroCursorBlink() {
+      const hc = document.querySelector('.hero-cursor');
+      if (hc) {
+        hc.classList.remove('run-blink');
+        void hc.offsetWidth;
+        hc.classList.add('run-blink');
+      }
+    }
+    (function() {
+      const heroTitle = document.querySelector('.hero-title');
+      const navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      const isReload = navEntry ? navEntry.type === 'reload' : false;
+      const fromOverviewLink = window.location.hash === '#overview';
+      if (!heroTitle || (fromOverviewLink && !isReload)) {
+        startHeroCursorBlink();
+        return;
+      }
+      document.body.classList.add('intro-active');
+      const fullText = "Letting Agents Redesign EHR & Clinical Software";
+      heroTitle.innerHTML = '<span class="hero-prompt">&gt;</span><span id="hero-typed"></span><span class="hero-cursor"></span>';
+      const typed = document.getElementById('hero-typed');
+      let i = 0;
+      const iv = setInterval(() => {
+        typed.textContent = fullText.slice(0, ++i);
+        if (i >= fullText.length) {
+          clearInterval(iv);
+          setTimeout(() => {
+            document.body.classList.remove('intro-active');
+            startHeroCursorBlink();
+          }, 180);
+        }
+      }, 20);
+    })();
+  </script>
+
+  <!-- Default Statcounter code for Agent Health Record
+  https://sonalisharma-3.github.io/agenthealthrecord -->
+  <script type="text/javascript">
+  var sc_project=13381677;
+  var sc_invisible=1;
+  var sc_security="cab94230";
+  </script>
+  <script type="text/javascript"
+  src="https://www.statcounter.com/counter/counter.js" async></script>
+  <noscript><div class="statcounter"><a title="Web Analytics"
+  href="https://statcounter.com/" target="_blank"><img class="statcounter"
+  src="https://c.statcounter.com/13381677/0/cab94230/1/" alt="Web Analytics"
+  referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+  <!-- End of Statcounter Code -->
+</body>
+</html>

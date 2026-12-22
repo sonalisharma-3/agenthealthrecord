@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glass-Box Discovery Loop</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#ffffff;color:#1f2433;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;overflow:hidden}
+body{padding:6px 4px 10px}
+.wrap{max-width:1380px;margin:0 auto}
+
+/* Floating Circular Stage */
+.stage{position:relative;width:100%;height:860px;background:#ffffff;overflow:visible}
+.circle-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.ring-base{fill:none;stroke:#dce6f7;stroke-width:3;stroke-dasharray:8 7}
+.ring-flow{fill:none;stroke:#6ea4ff;stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset .55s cubic-bezier(.22,1,.36,1)}
+
+/* Center Floating Hub */
+.center-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;text-align:center;background:linear-gradient(145deg,#ffffff,#eef5ff);border:2px solid #84C6FA;border-radius:999px;padding:14px 24px;box-shadow:0 12px 32px rgba(37,99,235,0.12)}
+.center-hub strong{display:block;font:800 15px/1.2 inherit;color:#1d4ed8;letter-spacing:-.01em;white-space:nowrap}
+
+/* Floating Stations (NO heavy card boxes) */
+.station{position:absolute;z-index:3;transform:translate(-50%,-50%);cursor:pointer;transition:transform .35s ease,opacity .35s ease;display:flex;flex-direction:column;align-items:center}
+.station.active{transform:translate(-50%,-50%) scale(1.04);z-index:8}
+.station.dim{opacity:0.86}
+
+/* Compact Floating Step Label Pill */
+.step-pill{display:inline-flex;align-items:center;gap:7px;background:#ffffff;border:1.5px solid #dce4f2;border-radius:99px;padding:4px 12px 4px 5px;margin-bottom:7px;box-shadow:0 6px 16px rgba(15,23,42,0.08);transition:border-color .3s,box-shadow .3s}
+.station.active .step-pill{border-color:#6ea4ff;box-shadow:0 8px 22px rgba(37,99,235,0.22)}
+.station.active.red .step-pill{border-color:#FF0A23;box-shadow:0 8px 22px rgba(255,10,35,0.18)}
+.station.active.purple .step-pill{border-color:#7c3aed;box-shadow:0 8px 22px rgba(124,58,237,0.2)}
+.s-num{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:800 11px inherit;color:#fff;flex-shrink:0}
+.n1{background:#5c7cfa}.n2{background:#6d8dff}.n3{background:#7b88f8}.n4{background:#8b7ef4}.n5{background:#6366f1}.n6{background:#7e6af0}
+.s-lbl{font:800 12.5px/1 inherit;color:#1d1d1f;white-space:nowrap}
+
+/* Floating Pair Container */
+.pair-float{display:flex;align-items:stretch;gap:8px}
+
+/* Realistic Computer Monitor (Floating) */
+.monitor{display:flex;flex-direction:column;align-items:center}
+.bezel{width:234px;background:#181b22;border-radius:11px;padding:6px 6px 8px;border:1.5px solid #333b4d;box-shadow:0 14px 30px rgba(15,23,42,0.22);transition:box-shadow .3s}
+.bezel.sm{width:196px}
+.station.active .bezel{box-shadow:0 18px 38px rgba(37,99,235,0.26)}
+.webcam{width:4px;height:4px;border-radius:50%;background:#475569;margin:0 auto 4px}
+.screen{position:relative;border-radius:6px;overflow:hidden;background:#0f172a;aspect-ratio:16/10}
+.screen video{width:100%;height:100%;object-fit:cover;display:block}
+.gui-pill{position:absolute;top:6px;left:6px;font:800 9px ui-monospace,Menlo,monospace;padding:2.5px 7px;border-radius:5px;color:#fff;background:rgba(255,10,35,0.92)}
+.gui-pill.ahr{background:rgba(37,99,235,0.94)}
+.gui-ok{position:absolute;bottom:7px;left:50%;transform:translateX(-50%) scale(0.88);max-width:92%;text-align:center;font:800 9.5px inherit;color:#ffffff;background:#166534;border:1px solid #4ade80;padding:3px 9px;border-radius:99px;box-shadow:0 4px 10px rgba(0,0,0,0.3);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease}
+.station.active .gui-ok{opacity:1;transform:translateX(-50%) scale(1);transition:opacity .28s ease .25s,transform .28s cubic-bezier(.22,1,.36,1) .25s}
+.stand-neck{width:26px;height:8px;background:linear-gradient(180deg,#94a3b8,#cbd5e1)}
+.stand-base{width:64px;height:4.5px;border-radius:99px;background:#cbd5e1;border-bottom:1.5px solid #94a3b8}
+
+/* Floating Black 3-Dot Terminal */
+.term{width:220px;background:#161a22;border:1.5px solid #2c3547;border-radius:11px;overflow:hidden;display:flex;flex-direction:column;color:#e2e8f0;box-shadow:0 14px 30px rgba(15,23,42,0.26)}
+.term.wide{width:320px}
+.term-bar{display:flex;align-items:center;justify-content:space-between;padding:6px 9px;background:#1f2531;border-bottom:1px solid #2b3344}
+.t-dots{display:inline-flex;gap:4.5px;align-items:center}
+.t-dots i{width:7.5px;height:7.5px;border-radius:50%;display:inline-block}
+.t-dots i:nth-child(1){background:#ff5f56}.t-dots i:nth-child(2){background:#ffbd2e}.t-dots i:nth-child(3){background:#27c93f}
+.t-lbl{font:700 10px ui-monospace,Menlo,monospace;color:#9fb0c8;margin-left:6px}
+.t-cnt{font:700 9.5px ui-monospace,Menlo,monospace;color:#84C6FA}
+.term-body{padding:7px 8px;display:flex;flex-direction:column;gap:5px;font:10.8px/1.38 ui-monospace,SFMono-Regular,Menlo,monospace;flex:1;justify-content:center}
+.t-row{display:flex;align-items:flex-start;gap:5px;padding:2.5px 4.5px;border-radius:5px;transition:opacity .35s ease,transform .35s ease}
+.t-row.hi{background:#253147;color:#ffffff;box-shadow:inset 2.5px 0 #71a2ff}
+.t-row.typing-hidden{opacity:0;transform:translateY(5px)}
+.b{flex-shrink:0;font:800 7.6px ui-monospace,Menlo,monospace;padding:1.5px 4.5px;border-radius:4px;letter-spacing:.03em;margin-top:1px}
+.b-act{background:rgba(192,132,252,0.2);color:#d8b4fe;border:1px solid rgba(192,132,252,0.4)}
+.b-tool{background:rgba(132,198,250,0.2);color:#84C6FA;border:1px solid rgba(132,198,250,0.4)}
+.b-obs{background:rgba(56,189,248,0.18);color:#7dd3fc;border:1px solid rgba(56,189,248,0.35)}
+.b-exp{background:rgba(255,10,35,0.22);color:#fda4af;border:1px solid rgba(255,10,35,0.45)}
+.b-pred{background:rgba(167,139,250,0.22);color:#ddd6fe;border:1px solid rgba(167,139,250,0.45)}
+.b-ok{background:rgba(74,222,128,0.18);color:#86efac;border:1px solid rgba(74,222,128,0.4)}
+.t-txt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t-txt.wrap{white-space:normal}
+
+/* Step 4: 4 Builder-Hat Agents + MCP Build Terminal + Parallel Human Consolidation */
+.step4-wrap{display:flex;flex-direction:column;align-items:center;gap:6px}
+.four-builders{display:flex;align-items:center;justify-content:center;gap:6px}
+.mini-builder{width:38px;height:40px;filter:drop-shadow(0 4px 8px rgba(15,23,42,0.16))}
+.build-parallel{display:flex;align-items:stretch;gap:8px}
+.human-box{width:136px;background:linear-gradient(145deg,#ffffff,#f0fdfa);border:1.5px solid #5eead4;border-radius:12px;padding:8px 8px;box-shadow:0 10px 22px rgba(13,148,136,0.14);text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.human-icons{display:flex;justify-content:center;gap:4px;margin-bottom:4px;color:#0f766e}
+.human-box strong{display:block;font:800 11.5px/1.2 inherit;color:#115e59;margin-bottom:3px}
+.human-box span{display:inline-block;font:800 9.5px ui-monospace,Menlo,monospace;color:#0f766e;background:#ccfbf1;padding:2px 7px;border-radius:99px}
+
+/* SINGLE TRAVELING CURSOR-MASCOT WITH ROLE PROPS */
+.cursor-mascot{position:absolute;z-index:30;width:102px;height:92px;pointer-events:none;transition:left .55s cubic-bezier(.22,1,.36,1),top .55s cubic-bezier(.22,1,.36,1);transform:translate(-18%,-22%);filter:drop-shadow(0 10px 16px rgba(15,23,42,0.28))}
+.cm-inner{position:relative;width:100%;height:100%;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.cm-arrow{position:absolute;left:2px;top:6px;width:23px;height:27px;z-index:8}
+.cm-bot{position:absolute;left:18px;top:21px;width:58px;height:52px;z-index:4}
+
+.prop{position:absolute;opacity:0;transform:scale(.5);transition:opacity .32s ease,transform .32s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.prop-mag{right:2px;bottom:8px;width:34px;height:34px;z-index:7}
+.cursor-mascot.role-inspect .prop-mag{opacity:1;transform:scale(1) rotate(-10deg)}
+
+.prop-pencil{right:0;bottom:10px;width:34px;height:34px;z-index:7}
+@keyframes scribble{0%,100%{transform:scale(1) rotate(-14deg) translate(0,0)}50%{transform:scale(1) rotate(-2deg) translate(2px,-2px)}}
+.cursor-mascot.role-write .prop-pencil{opacity:1;animation:scribble .45s ease-in-out infinite}
+
+.prop-arch-glasses{left:28px;top:38px;width:38px;height:16px;z-index:6}
+.prop-arch-ruler{right:0;bottom:8px;width:32px;height:32px;z-index:7}
+.cursor-mascot.role-architect .prop-arch-glasses{opacity:1;transform:scale(1)}
+.cursor-mascot.role-architect .prop-arch-ruler{opacity:1;transform:scale(1) rotate(8deg)}
+
+.prop-hat{left:20px;top:6px;width:54px;height:32px;z-index:6}
+.prop-wrench{right:1px;bottom:8px;width:32px;height:36px;z-index:7}
+@keyframes wrenchTurn{0%,100%{transform:scale(1) rotate(14deg)}50%{transform:scale(1) rotate(32deg)}}
+.cursor-mascot.role-build .prop-hat{opacity:1;transform:scale(1)}
+.cursor-mascot.role-build .prop-wrench{opacity:1;animation:wrenchTurn .75s ease-in-out infinite}
+
+.prop-rocket{right:8px;top:15px;width:32px;height:44px;z-index:2}
+.cursor-mascot.role-rocket .prop-rocket{opacity:1;transform:rotate(28deg) scale(1)}
+@keyframes flamePulse{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.28)}}
+.cursor-mascot.role-rocket .cm-flame{transform-origin:12px 23px;animation:flamePulse .22s ease-in-out infinite}
+
+/* Global Explainer Bar */
+.explainer{margin-top:6px;padding:13px 18px;background:#f8fafd;border:1px solid #dce4f2;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.exp-left{display:flex;align-items:flex-start;gap:12px;flex:1;min-width:260px}
+.exp-badge{font:800 11.5px ui-monospace,Menlo,monospace;background:#1d1d1f;color:#84C6FA;padding:5px 11px;border-radius:99px;white-space:nowrap;margin-top:2px}
+.exp-text{font:500 14px/1.45 inherit;color:#1f2433}
+.exp-text strong{font-weight:700;color:#1d1d1f}
+.prog-dots{display:flex;gap:6px;align-items:center}
+.prog-dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:#cbd5e1;cursor:pointer;transition:all .2s}
+.prog-dots button.active{width:24px;border-radius:99px;background:#6ea4ff}
+
+@media(max-width:860px){
+  .stage{height:auto;display:grid;grid-template-columns:1fr;gap:20px;padding:10px 0}
+  .circle-svg,.center-hub,.cursor-mascot{display:none}
+  .station{position:static;transform:none}
+  .station.active{transform:none}
+  .pair-float,.build-parallel{flex-wrap:wrap;justify-content:center}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage" id="stage">
+    <svg class="circle-svg" id="circleSvg">
+      <defs>
+        <marker id="arrBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#6ea4ff"/>
+        </marker>
+      </defs>
+      <circle class="ring-base" id="ringBase" cx="50%" cy="50%" r="230"/>
+      <circle class="ring-flow" id="ringFlow" cx="50%" cy="50%" r="230"/>
+      <g id="ringArrows"></g>
+    </svg>
+
+    <div class="center-hub">
+      <strong>Glass-Box Discovery Loop</strong>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="station red" id="st-0" onclick="jumpTo(0)">
+      <div class="step-pill"><span class="s-num n1">1</span><span class="s-lbl">Try GUI &amp; read code</span></div>
+      <div class="pair-float">
+        <div class="monitor">
+          <div class="bezel">
+            <div class="webcam"></div>
+            <div class="screen">
+              <video src="../replay/media/4.mp4" autoplay muted loop playsinline></video>
+              <span class="gui-pill">GUI Health Record</span>
+            </div>
+          </div>
+          <div class="stand-neck"></div>
+          <div class="stand-base"></div>
+        </div>
+        <div class="term">
+          <div class="term-bar">
+            <div style="display:flex;align-items:center;"><span class="t-dots"><i></i><i></i><i></i></span><span class="t-lbl">Agent Traces</span></div>
+            <span class="t-cnt">ro</span>
+          </div>
+          <div class="term-body">
+            <div class="t-row"><span class="b b-act">ACTION</span><span class="t-txt">browser_click("labs")</span></div>
+            <div class="t-row hi"><span class="b b-obs">READ</span><span class="t-txt">GET /Observation?limit=50</span></div>
+            <div class="t-row"><span class="b b-obs">READ</span><span class="t-txt">schema: MAR, PACS</span></div>
+            <div class="t-row"><span class="b b-act">ACTION</span><span class="t-txt">browser_scroll(down)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="station" id="st-1" onclick="jumpTo(1)">
+      <div class="step-pill"><span class="s-num n2">2</span><span class="s-lbl">Log frictions</span></div>
+      <div class="term wide">
+        <div class="term-bar">
+          <div style="display:flex;align-items:center;"><span class="t-dots"><i></i><i></i><i></i></span><span class="t-lbl">Friction Log</span></div>
+          <span class="t-cnt">729</span>
+        </div>
+        <div class="term-body" id="fricBody">
+          <div class="t-row hi"><span class="b b-exp">PHASE 1</span><span class="t-txt wrap">Experienced: Lab table stops at 50 rows</span></div>
+          <div class="t-row"><span class="b b-pred">PHASE 2</span><span class="t-txt wrap">Predicted: Form drops lab attachments</span></div>
+          <div class="t-row"><span class="b b-obs">TOTAL</span><span class="t-txt">503 experienced · 226 predicted</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="station" id="st-2" onclick="jumpTo(2)">
+      <div class="step-pill"><span class="s-num n3">3</span><span class="s-lbl">Design MCP tools</span></div>
+      <div class="pair-float">
+        <div class="monitor">
+          <div class="bezel sm">
+            <div class="webcam"></div>
+            <div class="screen">
+              <video src="../replay/media/4.mp4" autoplay muted loop playsinline></video>
+              <span class="gui-pill">10 Apps</span>
+            </div>
+          </div>
+          <div class="stand-neck"></div>
+          <div class="stand-base"></div>
+        </div>
+        <div class="term">
+          <div class="term-bar">
+            <div style="display:flex;align-items:center;"><span class="t-dots"><i></i><i></i><i></i></span><span class="t-lbl">Tool Spec</span></div>
+            <span class="t-cnt">146</span>
+          </div>
+          <div class="term-body">
+            <div class="t-row hi"><span class="b b-tool">TOOL</span><span class="t-txt">labs_organ_function</span></div>
+            <div class="t-row"><span class="b b-tool">TOOL</span><span class="t-txt">meds_administrations</span></div>
+            <div class="t-row"><span class="b b-ok">SAFE</span><span class="t-txt">keep RBAC + AuditEvent</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4: 4 Builder Agents in Yellow Hard Hats + MCP Terminal + Parallel Human Consolidation -->
+    <div class="station" id="st-3" onclick="jumpTo(3)">
+      <div class="step-pill"><span class="s-num n4">4</span><span class="s-lbl">Agent Health Record tools</span></div>
+      <div class="step4-wrap">
+        <div class="four-builders" id="fourBuilders" aria-label="Four designer agents in builder hats"></div>
+        <div class="build-parallel">
+          <div class="term" style="width:236px;">
+            <div class="term-bar">
+              <div style="display:flex;align-items:center;"><span class="t-dots"><i></i><i></i><i></i></span><span class="t-lbl">MCP Build</span></div>
+              <span class="t-cnt">78</span>
+            </div>
+            <div class="term-body">
+              <div class="t-row hi"><span class="b b-tool">MCP</span><span class="t-txt">/agent-native/mcp</span></div>
+              <div class="t-row"><span class="b b-obs">API</span><span class="t-txt">FHIR · DICOM · X12</span></div>
+              <div class="t-row"><span class="b b-ok">OK</span><span class="t-txt">43R · 23C · 8W · 4V</span></div>
+            </div>
+          </div>
+
+          <div class="human-box">
+            <div class="human-icons">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <strong>Human Review</strong>
+            <span>146 -&gt; 78 tools</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="station" id="st-4" onclick="jumpTo(4)">
+      <div class="step-pill"><span class="s-num n5">5</span><span class="s-lbl">Check if the GUI remains unmodified</span></div>
+      <div class="monitor">
+        <div class="bezel">
+          <div class="webcam"></div>
+          <div class="screen">
+            <video src="../replay/media/4.mp4" autoplay muted loop playsinline></video>
+            <span class="gui-pill">GUI Health Record</span>
+            <span class="gui-ok">GUI unmodified</span>
+          </div>
+        </div>
+        <div class="stand-neck"></div>
+        <div class="stand-base"></div>
+      </div>
+    </div>
+
+    <!-- STEP 6 -->
+    <div class="station purple" id="st-5" onclick="jumpTo(5)">
+      <div class="step-pill"><span class="s-num n6">6</span><span class="s-lbl">Re-test new agent</span></div>
+      <div class="pair-float">
+        <div class="monitor">
+          <div class="bezel">
+            <div class="webcam"></div>
+            <div class="screen">
+              <video src="../replay/media/5.mp4" autoplay muted loop playsinline></video>
+              <span class="gui-pill ahr">Agent Health Record</span>
+            </div>
+          </div>
+          <div class="stand-neck"></div>
+          <div class="stand-base"></div>
+        </div>
+        <div class="term">
+          <div class="term-bar">
+            <div style="display:flex;align-items:center;"><span class="t-dots"><i></i><i></i><i></i></span><span class="t-lbl">Agent Traces</span></div>
+            <span class="t-cnt">003</span>
+          </div>
+          <div class="term-body">
+            <div class="t-row"><span class="b b-tool">TOOL</span><span class="t-txt">patient_resolve("N310022")</span></div>
+            <div class="t-row"><span class="b b-tool">TOOL</span><span class="t-txt">labs_organ_function(...)</span></div>
+            <div class="t-row hi"><span class="b b-tool">TOOL</span><span class="t-txt">meds_administrations(...)</span></div>
+            <div class="t-row"><span class="b b-ok">DONE</span><span class="t-txt">93.7% completion</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SINGLE TRAVELING CURSOR-MASCOT -->
+    <div class="cursor-mascot role-inspect" id="mascot" style="left:20%;top:30%;">
+      <div class="cm-inner">
+        <svg class="cm-arrow" viewBox="0 0 24 28" fill="none">
+          <path d="M2 2 L2 23 L7.8 17.5 L12 25.5 L15.5 23.6 L11.3 15.8 L19.2 15.8 Z" fill="#111827" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+
+        <svg class="prop prop-rocket" viewBox="0 0 24 38" fill="none">
+          <rect x="6" y="4" width="12" height="19" rx="6" fill="#7c3aed" stroke="#4c1d95" stroke-width="1.5"/>
+          <rect x="9" y="8" width="6" height="6" rx="3" fill="#ddd6fe"/>
+          <path d="M5 17 L2 23 L7 22 Z" fill="#6d28d9"/>
+          <path d="M19 17 L22 23 L17 22 Z" fill="#6d28d9"/>
+          <g class="cm-flame">
+            <path d="M9 23 Q12 37 15 23 Z" fill="#f97316"/>
+            <path d="M10.4 23 Q12 32 13.6 23 Z" fill="#fde047"/>
+          </g>
+        </svg>
+
+        <svg class="cm-bot" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84 76">
+          <g fill="#8fb4f9" transform="translate(42 47)">
+            <circle cy="-37.5" r="5.6"/><rect x="-2.3" y="-37" width="4.6" height="15"/>
+            <rect x="-38.4" y="-7.6" width="9.2" height="15.2" rx="3.8"/><rect x="29.2" y="-7.6" width="9.2" height="15.2" rx="3.8"/>
+            <rect x="-33" y="-25.5" width="66" height="51" rx="18"/><rect x="-28.5" y="-21" width="57" height="42" rx="13.5" fill="white"/>
+            <g fill="#1d1d1f"><circle cx="-11.5" cy="-1.5" r="5.6"/><circle cx="11.5" cy="-1.5" r="5.6"/></g>
+            <path d="M-9.5 11.8C-6 15.4 6 15.4 9.5 11.8" stroke="#8fb4f9" fill="none" stroke-linecap="round" stroke-width="4.5"/>
+          </g>
+        </svg>
+
+        <svg class="prop prop-mag" viewBox="0 0 36 36" fill="none">
+          <circle cx="15" cy="15" r="9.5" fill="rgba(191,219,254,0.55)" stroke="#1d4ed8" stroke-width="3"/>
+          <path d="M11 11.5 A5.5 5.5 0 0 1 16 9.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+          <line x1="22.5" y1="22.5" x2="32" y2="32" stroke="#1e293b" stroke-width="4.2" stroke-linecap="round"/>
+        </svg>
+
+        <svg class="prop prop-pencil" viewBox="0 0 36 36" fill="none">
+          <g transform="rotate(-38 18 18)">
+            <rect x="13" y="4" width="10" height="20" rx="2" fill="#facc15" stroke="#a16207" stroke-width="1.8"/>
+            <rect x="13" y="4" width="10" height="5" rx="1.5" fill="#fda4af" stroke="#be123c" stroke-width="1.5"/>
+            <polygon points="13,24 23,24 18,33" fill="#fde68a" stroke="#a16207" stroke-width="1.6"/>
+            <polygon points="16.4,29.8 19.6,29.8 18,33" fill="#1e293b"/>
+          </g>
+        </svg>
+
+        <svg class="prop prop-arch-glasses" viewBox="0 0 46 18" fill="none">
+          <rect x="2" y="2" width="16" height="13" rx="4" fill="rgba(191,219,254,0.28)" stroke="#1e293b" stroke-width="2.4"/>
+          <rect x="28" y="2" width="16" height="13" rx="4" fill="rgba(191,219,254,0.28)" stroke="#1e293b" stroke-width="2.4"/>
+          <line x1="18" y1="8" x2="28" y2="8" stroke="#1e293b" stroke-width="2.4"/>
+        </svg>
+        <svg class="prop prop-arch-ruler" viewBox="0 0 36 36" fill="none">
+          <polygon points="6,30 30,30 6,6" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="11,25 21,25 11,15" fill="#ffffff" stroke="#2563eb" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+
+        <svg class="prop prop-hat" viewBox="0 0 64 36" fill="none">
+          <path d="M10 26 C10 7, 54 7, 54 26 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2.2"/>
+          <rect x="27" y="8" width="10" height="16" rx="3.5" fill="#fde047" stroke="#ca8a04" stroke-width="1.6"/>
+          <rect x="4" y="23" width="56" height="6.5" rx="3.2" fill="#eab308" stroke="#a16207" stroke-width="1.8"/>
+        </svg>
+        <svg class="prop prop-wrench" viewBox="0 0 36 40" fill="none">
+          <rect x="14" y="14" width="8" height="22" rx="3.5" fill="#94a3b8" stroke="#334155" stroke-width="1.8"/>
+          <path d="M9 6 A10 10 0 1 1 27 6 L22 12 L18 8 L14 12 Z" fill="#cbd5e1" stroke="#334155" stroke-width="1.8"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Explainer -->
+  <div class="explainer">
+    <div class="exp-left">
+      <span class="exp-badge" id="expBadge">STEP 1 / 6</span>
+      <span class="exp-text" id="expText"></span>
+    </div>
+    <div class="prog-dots" id="progDots"></div>
+  </div>
+</div>
+
+<script>
+const STEPS = [
+  {
+    id: 'st-0', angle: -152, role: 'role-inspect',
+    html: "<strong>Use the live GUI:</strong> Sign in under the relevant clinical role (physician, radiologist, pathologist, insurance reviewer, or patient) and attempt the practice tasks in GHR while reading the application's source code."
+  },
+  {
+    id: 'st-1', angle: -90, role: 'role-write',
+    html: "<strong>Log experienced and predicted friction:</strong> During the task, record both experienced friction (structural problems and usability difficulties encountered in the GUI that hindered task completion) and predicted friction (bottlenecks agents anticipated for similar tasks and future agents by inspecting the source code alongside their own GUI experience)."
+  },
+  {
+    id: 'st-2', angle: -28, role: 'role-architect',
+    html: "<strong>Design candidate MCP tools:</strong> Based on these friction records, propose and design MCP tools mapped to each logged friction and note any clinical safety constraints."
+  },
+  {
+    id: 'st-3', angle: 28, role: 'role-build',
+    html: "<strong>Build MCP tools:</strong> Four designer agents implement live HTTP MCP tools routed through GHR's audited FHIR, DICOMweb, and payer APIs (preserving role-based access, consent, and audit logs), while humans audit and consolidate the 146 candidates into 78 Agent Health Record tools."
+  },
+  {
+    id: 'st-4', angle: 90, role: 'role-inspect',
+    html: "<strong>Verify the GUI was unmodified:</strong> Confirm that zero GHR frontend files or baseline server routes were modified."
+  },
+  {
+    id: 'st-5', angle: 152, role: 'role-rocket',
+    html: "<strong>Re-test with a new agent:</strong> Re-run the practice tasks with a new agent that has no memory or experience of the discovery session and receives only the final task score to confirm that the new MCP tools resolve the friction."
+  }
+];
+
+// Render 4 cute designer agents in yellow builder hard hats inside Step 4
+const miniBuilderSvg = `
+<svg class="mini-builder" viewBox="0 0 92 92" xmlns="http://www.w3.org/2000/svg">
+  <g fill="#8fb4f9" transform="translate(46 58)">
+    <rect x="-32" y="-6" width="8" height="13" rx="3"/>
+    <rect x="24" y="-6" width="8" height="13" rx="3"/>
+    <rect x="-27" y="-21" width="54" height="42" rx="14"/>
+    <rect x="-22.5" y="-16.5" width="45" height="33" rx="10.5" fill="white"/>
+    <g fill="#1d1d1f"><circle cx="-9" cy="-1" r="4.6"/><circle cx="9" cy="-1" r="4.6"/></g>
+    <path d="M-7.5 10C-4.5 13 4.5 13 7.5 10" stroke="#8fb4f9" fill="none" stroke-linecap="round" stroke-width="3.8"/>
+  </g>
+  <path d="M20 39 C20 18, 72 18, 72 39 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2.4"/>
+  <rect x="41" y="20" width="10" height="17" rx="3.5" fill="#fde047" stroke="#ca8a04" stroke-width="1.6"/>
+  <rect x="14" y="36" width="64" height="6.5" rx="3.2" fill="#eab308" stroke="#a16207" stroke-width="2"/>
+</svg>`;
+document.getElementById('fourBuilders').innerHTML = miniBuilderSvg.repeat(4);
+
+let cur = 0, playing = true, timer = null, typeTimers = [];
+const stage = document.getElementById('stage');
+const mascot = document.getElementById('mascot');
+const ringBase = document.getElementById('ringBase');
+const ringFlow = document.getElementById('ringFlow');
+const ringArrows = document.getElementById('ringArrows');
+const dotsWrap = document.getElementById('progDots');
+
+STEPS.forEach((_, i) => {
+  const b = document.createElement('button');
+  b.setAttribute('aria-label', 'Step ' + (i + 1));
+  b.onclick = () => jumpTo(i);
+  dotsWrap.appendChild(b);
+});
+
+let cardPos = [];
+
+function notifyHeight() {
+  const wrap = document.querySelector('.wrap');
+  const h = Math.ceil((wrap ? wrap.getBoundingClientRect().height : document.body.scrollHeight) + 16);
+  if (window.parent && window.parent !== window) {
+    window.parent.postMessage({ type: 'ahr-fig1-height', height: h }, '*');
+  }
+}
+
+function layoutCircle() {
+  const W = stage.clientWidth;
+  const H = stage.clientHeight;
+  if (W < 860) { notifyHeight(); return; }
+
+  const cx = W / 2;
+  const cy = H / 2;
+  const R = Math.min(W * 0.21, H * 0.26);
+  const maxHalfX = Math.max(260, W / 2 - 252);
+  const cardRx = Math.min(maxHalfX / Math.cos(28 * Math.PI / 180), 500);
+  const cardRy = Math.min(H * 0.375, 325);
+
+  const svg = document.getElementById('circleSvg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+  ringBase.setAttribute('cx', cx);
+  ringBase.setAttribute('cy', cy);
+  ringBase.setAttribute('r', R);
+
+  ringFlow.setAttribute('cx', cx);
+  ringFlow.setAttribute('cy', cy);
+  ringFlow.setAttribute('r', R);
+  ringFlow.setAttribute('transform', `rotate(-152 ${cx} ${cy})`);
+
+  cardPos = STEPS.map(s => {
+    const rad = (s.angle * Math.PI) / 180;
+    const x = cx + cardRx * Math.cos(rad);
+    const y = cy + cardRy * Math.sin(rad);
+    const el = document.getElementById(s.id);
+    el.style.left = x + 'px';
+    el.style.top = y + 'px';
+    return { x, y };
+  });
+
+  const midAngles = [-120, -60, 0, 60, 120, 180];
+  ringArrows.innerHTML = midAngles.map(deg => {
+    const r1 = ((deg - 7) * Math.PI) / 180;
+    const r2 = ((deg + 7) * Math.PI) / 180;
+    const x1 = cx + R * Math.cos(r1), y1 = cy + R * Math.sin(r1);
+    const x2 = cx + R * Math.cos(r2), y2 = cy + R * Math.sin(r2);
+    return `<path d="M ${x1} ${y1} A ${R} ${R} 0 0 1 ${x2} ${y2}" fill="none" stroke="#6ea4ff" stroke-width="2.8" marker-end="url(#arrBlue)"/>`;
+  }).join('');
+
+  updateFlow(cur);
+  notifyHeight();
+}
+
+function updateFlow(i) {
+  const R = parseFloat(ringFlow.getAttribute('r')) || 230;
+  const circ = 2 * Math.PI * R;
+  ringFlow.style.strokeDasharray = circ;
+  ringFlow.style.strokeDashoffset = circ * (1 - i / 6);
+}
+
+function triggerFrictionTyping(isStep2) {
+  typeTimers.forEach(clearTimeout);
+  typeTimers = [];
+  const rows = Array.from(document.querySelectorAll('#fricBody .t-row'));
+  if (!isStep2) {
+    rows.forEach(r => r.classList.remove('typing-hidden'));
+    return;
+  }
+  rows.forEach(r => r.classList.add('typing-hidden'));
+  rows.forEach((r, idx) => {
+    typeTimers.push(setTimeout(() => r.classList.remove('typing-hidden'), 180 + idx * 360));
+  });
+}
+
+function setStep(i) {
+  cur = i;
+  STEPS.forEach((s, idx) => {
+    const el = document.getElementById(s.id);
+    el.classList.toggle('active', idx === i);
+    el.classList.toggle('dim', idx !== i);
+  });
+  dotsWrap.querySelectorAll('button').forEach((b, idx) => b.classList.toggle('active', idx === i));
+
+  if (cardPos[i]) {
+    const offsetX = i === 1 ? -118 : (i === 3 ? -120 : -58);
+    const offsetY = i === 1 ? 10 : 12;
+    mascot.style.left = (cardPos[i].x + offsetX) + 'px';
+    mascot.style.top = (cardPos[i].y + offsetY) + 'px';
+  }
+  mascot.className = 'cursor-mascot ' + STEPS[i].role;
+  updateFlow(i);
+  triggerFrictionTyping(i === 1);
+
+  document.getElementById('expBadge').textContent = `STEP ${i + 1} / 6`;
+  document.getElementById('expText').innerHTML = STEPS[i].html;
+  notifyHeight();
+}
+
+function jumpTo(i) {
+  setStep(i);
+  restartTimer();
+}
+
+function restartTimer() {
+  clearInterval(timer);
+  timer = setInterval(() => setStep((cur + 1) % STEPS.length), 2400);
+}
+
+window.addEventListener('resize', () => { layoutCircle(); setStep(cur); });
+requestAnimationFrame(() => { layoutCircle(); setStep(0); restartTimer(); });
+</script>
+</body>
+</html>

@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GUI Health Record: Letting Agents Redesign EHR &amp; Clinical Software</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,0,0" />
+  <style>
+    
+:root {
+  --ink: #1d1d1f;
+  --periwinkle: #ABD1FF;
+  --periwinkle-dark: #2563eb;
+  --periwinkle-soft: #eef6ff;
+  --purple-light: #E7D0F2;
+  --lavender: #E7D0F2;
+  --lavender-bg: #faf5fd;
+  --blush: #FFDEDE;
+  --text: #1f2433;
+  --muted: #6e6e73;
+  --border: #e6eaf2;
+  --card-bg: #ffffff;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: #ffffff;
+  line-height: 1.65;
+}
+a { color: #3b76e5; }
+.term-dots { display: inline-flex; gap: 6px; align-items: center; }
+.tdot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.tdot.r { background: #ff5f56; } .tdot.y { background: #ffbd2e; } .tdot.g { background: #27c93f; }
+@keyframes heroBlink {
+  0%, 42% { opacity: 1; }
+  48%, 88% { opacity: 0; }
+  94%, 100% { opacity: 1; }
+}
+.top-nav {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #dfe5f0;
+}
+.top-nav-inner {
+  max-width: 1180px; margin: 0 auto; padding: 10px 24px;
+  display: flex; align-items: center; justify-content: flex-end; gap: 14px; flex-wrap: wrap;
+}
+.nav-term-brand {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  font-size: 0.78rem; color: #475467; text-decoration: none;
+}
+.nav-term-path {
+  background: #f6f8fb; border: 1px solid #e2e8f0; border-radius: 6px;
+  padding: 3px 9px; color: #334155; font-weight: 600;
+}
+.nav-status-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #22c55e; display: inline-block;
+  box-shadow: 0 0 0 3px rgba(34,197,94,0.15);
+}
+.nav-pills {
+  display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap;
+  background: #f4f6fa; padding: 4px; border-radius: 10px; border: 1px solid #e2e7f1;
+}
+.nav-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border-radius: 7px;
+  font-size: 0.84rem; font-weight: 600; text-decoration: none;
+  color: #334155; background: transparent; border: 1px solid transparent;
+  transition: all 0.16s ease;
+}
+.nav-pill:hover { background: #ffffff; border-color: #d5deec; color: #1d1d1f; }
+.nav-pill.active {
+  background: #1d1d1f; color: #ffffff; border-color: #1d1d1f;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+}
+.nav-pill.active::before {
+  content: ">";
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  color: #85B5FF; font-weight: 800; margin-right: 1px;
+}
+.hero-wrap {
+  background-color: #ffffff;
+  background-image: radial-gradient(#dce4f0 1.1px, transparent 1.1px);
+  background-size: 22px 22px;
+  padding: 40px 24px 32px;
+  border-bottom: 1px dashed #dfe5f0;
+}
+.hero-term-window {
+  max-width: 1060px; margin: 0 auto;
+  background: #ffffff; border: 1px solid #d7dfed; border-radius: 16px;
+  box-shadow: 0 16px 44px rgba(15, 23, 42, 0.06); overflow: hidden;
+}
+.hero-term-bar {
+  background: #f6f8fb; border-bottom: 1px solid #e2e8f0;
+  padding: 9px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  font-size: 0.75rem; color: #64748b;
+}
+.hero-term-meta { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: #475467; }
+.hero-term-tag {
+  background: #ffffff; border: 1px solid #dce4f2; border-radius: 5px;
+  padding: 2px 8px; font-size: 0.71rem; color: #3b66c4; font-weight: 700;
+}
+.hero-inner { max-width: 960px; margin: 0 auto; text-align: center; padding: 36px 28px 34px; }
+.hero-title {
+  font-size: clamp(2.05rem, 4.3vw, 3.3rem);
+  font-weight: 850; letter-spacing: -0.03em; line-height: 1.14;
+  color: #6ea4ff; text-shadow: none; margin: 0 0 16px;
+}
+.hero-prompt {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  color: #85B5FF; font-weight: 700; margin-right: 10px;
+}
+.hero-cursor {
+  display: inline-block; width: 11px; height: 0.86em;
+  background: #85B5FF; vertical-align: -3px; margin-left: 6px;
+  border-radius: 2px; animation: heroBlink 0.75s ease-in-out 2 forwards;
+}
+.hero-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 8px 18px; border-radius: 9px;
+  font-size: 0.85rem; font-weight: 600; text-decoration: none;
+  color: #1d1d1f; background: #f8fafd; border: 1px solid #d5deec;
+  box-shadow: 0 1px 3px rgba(15,23,42,0.04); transition: all 0.15s ease;
+}
+.hero-btn:hover { background: #ffffff; border-color: #85B5FF; transform: translateY(-1px); }
+.hero-btn.primary { background: #1d1d1f; color: #ffffff; border-color: #1d1d1f; }
+.authors {
+  font-size: 1.02rem; font-weight: 600; color: var(--ink); margin-bottom: 8px;
+}
+.authors sup { color: var(--periwinkle); font-weight: 700; }
+.affils {
+  font-size: 0.88rem; color: var(--muted); line-height: 1.55; margin-bottom: 0;
+}
+.container { max-width: 1140px; margin: 0 auto; padding: 36px 32px 72px; }
+.dashed-card {
+  background: transparent; border: none; border-radius: 0;
+  padding: 24px 0 36px; margin-bottom: 12px; border-bottom: 1px dashed #d8e0ee;
+}
+.section-h2 {
+  font-size: 1.62rem; font-weight: 800; color: var(--ink); margin: 0 0 14px; letter-spacing: -0.02em;
+}
+.section-h2::before {
+  content: "> ";
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  color: #6ea4ff; font-weight: 700;
+}
+.term-footer {
+  border-top: 1px solid #dfe5f0; background: #f7f9fc;
+  padding: 14px 24px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  font-size: 0.76rem; color: #64748b;
+}
+.term-footer-inner {
+  max-width: 1140px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+.section-h3 {
+  font-size: 1.12rem; font-weight: 750; color: var(--ink); margin: 22px 0 10px;
+}
+.pill-badge {
+  display: inline-block; padding: 3px 11px; border-radius: 999px;
+  font-size: 0.76rem; font-weight: 700; background: var(--periwinkle-soft); color: var(--periwinkle-dark);
+}
+
+    .comp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; margin-top: 20px; }
+    .comp-card { background: #ffffff; border: 1px solid #e4e6f7; border-radius: 16px; padding: 20px; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+    .comp-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(99,102,241,0.08); }
+    .comp-icon { font-size: 28px; color: var(--periwinkle-dark); background: var(--periwinkle-soft); padding: 10px; border-radius: 12px; display: inline-block; margin-bottom: 12px; }
+    .comp-card h3 { margin: 0 0 6px; font-size: 1rem; color: var(--ink); }
+    .comp-card p { margin: 0; font-size: 0.87rem; color: var(--muted); }
+
+    /* Standards / realism metadata strip */
+    .meta-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 24px; }
+    .meta-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 0.75rem; font-weight: 600; color: #334155;
+      background: #f6f8fb; border: 1px solid #dce4f2; border-radius: 999px;
+      padding: 4px 12px;
+    }
+    .meta-chip strong { color: #2563eb; }
+
+    /* Floating Interactive Workbench Stage (Large + Interactive) */
+    .artifact-stage {
+      background-color: #fafcff;
+      background-image: radial-gradient(#d8e2f0 1.1px, transparent 1.1px);
+      background-size: 22px 22px;
+      border: 1px solid #dfe6f3;
+      border-radius: 22px;
+      padding: 22px 24px 26px;
+      margin-top: 18px;
+      perspective: 1400px;
+    }
+    .stage-toolbar {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .app-dock {
+      display: inline-flex; gap: 5px; flex-wrap: wrap;
+      background: #ffffff; padding: 5px; border-radius: 12px;
+      border: 1px solid #d7dfed; box-shadow: 0 4px 14px rgba(15,23,42,0.05);
+    }
+    .app-tab {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 15px; border-radius: 8px; border: 1px solid transparent;
+      background: transparent; font-size: 0.84rem; font-weight: 700; color: #334155;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .app-tab:hover { background: #f4f7fc; color: #1d1d1f; }
+    .app-tab.active {
+      background: #1d1d1f; color: #ffffff;
+      box-shadow: 0 3px 10px rgba(15,23,42,0.16);
+    }
+    .stage-actions { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tool-toggle {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 13px; border-radius: 9px; border: 1px solid #d5deec;
+      background: #ffffff; color: #1d1d1f; font-size: 0.80rem; font-weight: 700;
+      cursor: pointer; transition: all 0.16s ease;
+    }
+    .tool-toggle:hover { border-color: #85B5FF; background: #f0f7ff; }
+    .tool-toggle.active { background: #2563eb; color: #ffffff; border-color: #2563eb; box-shadow: 0 4px 14px rgba(37,99,235,0.28); }
+
+    /* Giant Floating Interactive Window */
+    .float-stage-win {
+      background: #ffffff;
+      border: 1px solid #cfd9ea;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(15, 23, 42, 0.14), 0 4px 14px rgba(15, 23, 42, 0.06);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+      transform-style: preserve-3d;
+    }
+    .float-stage-bar {
+      background: #f6f8fb; border-bottom: 1px solid #e2e8f0;
+      padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+      font-size: 0.76rem; color: #64748b;
+    }
+    .artifact-route {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 6px;
+      padding: 2px 10px; color: #334155; font-weight: 700;
+    }
+    .stage-viewport {
+      position: relative; width: 100%; background: #0f172a;
+      overflow: hidden; user-select: none;
+    }
+    .stage-viewport.loupe-on { cursor: none; }
+    .stage-viewport img {
+      width: 100%; height: auto; display: block;
+      transition: opacity 0.22s ease;
+    }
+
+    /* Interactive Magnifier Loupe */
+    .loupe-lens {
+      position: absolute; width: 210px; height: 210px; border-radius: 50%;
+      border: 3px solid #6ea4ff;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45), inset 0 0 0 2px rgba(255,255,255,0.55);
+      pointer-events: none; opacity: 0; transition: opacity 0.14s ease;
+      background-repeat: no-repeat; z-index: 25;
+      transform: translate(-50%, -50%);
+    }
+    .loupe-lens.show { opacity: 1; }
+
+    /* Interactive Friction Pins (Clean & Static, No Pulse) */
+    .hotspot-layer { position: absolute; inset: 0; z-index: 15; pointer-events: none; transition: opacity 0.2s ease; }
+    .tool-toggle.pins-btn { color: #6ea4ff; border-color: #b8d3ff; font-weight: 700; }
+    .tool-toggle.pins-btn.active { background: #6ea4ff; border-color: #6ea4ff; color: #ffffff; }
+    .hotspot-layer.hidden { opacity: 0; pointer-events: none; }
+    .hotspot-pin {
+      position: absolute; transform: translate(-50%, -50%);
+      width: 28px; height: 28px; border-radius: 50%;
+      background: #2563eb; color: #ffffff; border: 2.5px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.28);
+      font-size: 0.76rem; font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: auto; z-index: 18;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .hotspot-pin.friction { background: #FF0A23; }
+    .hotspot-pin:hover, .hotspot-pin.active { transform: translate(-50%, -50%) scale(1.16); box-shadow: 0 6px 18px rgba(15, 23, 42, 0.36); z-index: 22; }
+
+    .hotspot-card {
+      position: absolute; bottom: 16px; left: 16px; right: 16px; max-width: 520px;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(14px);
+      border: 1px solid #cbd5e1; border-radius: 14px; padding: 14px 16px;
+      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.24);
+      z-index: 24; pointer-events: auto;
+      opacity: 0; transform: translateY(8px); visibility: hidden;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hotspot-card.open { opacity: 1; transform: translateY(0); visibility: visible; }
+    .hc-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+    .hc-badge {
+      font-size: 0.69rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      padding: 2px 8px; border-radius: 999px;
+      background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+    }
+    .hc-badge.friction { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+    .hc-title { font-size: 0.92rem; font-weight: 800; color: #1d1d1f; margin: 0 0 4px; }
+    .hc-body { font-size: 0.82rem; color: #475569; margin: 0; line-height: 1.48; }
+    .hc-close { border: none; background: #f1f5f9; border-radius: 999px; width: 24px; height: 24px; cursor: pointer; font-weight: 700; color: #475569; }
+
+    .stage-caption-bar {
+      padding: 16px 20px; background: #ffffff; border-top: 1px solid #e6ebf5;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+
+    /* Bottom Floating Thumbnail Strip */
+    .thumb-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px;
+    }
+    @media (max-width: 780px) { .thumb-strip { grid-template-columns: 1fr; } }
+    .thumb-card {
+      background: #ffffff; border: 1.5px solid #dce4f2; border-radius: 13px;
+      padding: 8px; display: flex; align-items: center; gap: 11px; cursor: pointer;
+      transition: all 0.18s ease; text-align: left;
+    }
+    .thumb-card:hover { transform: translateY(-2px); border-color: #85B5FF; box-shadow: 0 10px 24px rgba(15,23,42,0.08); }
+    .thumb-card.active { border-color: #2563eb; background: #f4f8ff; box-shadow: 0 8px 22px rgba(37,99,235,0.14); }
+    .thumb-card img { width: 84px; height: 54px; object-fit: cover; border-radius: 7px; border: 1px solid #e2e8f0; flex-shrink: 0; }
+    .thumb-card .tc-name { font-size: 0.83rem; font-weight: 800; color: #1d1d1f; line-height: 1.25; }
+    .thumb-card .tc-route { font-family: ui-monospace, monospace; font-size: 0.71rem; color: #64748b; margin-top: 2px; }
+
+    /* Floating Lightbox Inspector Modal */
+    .inspector-backdrop {
+      position: fixed; inset: 0; z-index: 10000;
+      background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+      opacity: 0; visibility: hidden; pointer-events: none;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+    .inspector-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .inspector-window {
+      width: min(1120px, 95vw); max-height: 92vh;
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 18px;
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.42);
+      display: flex; flex-direction: column; overflow: hidden;
+      transform: scale(0.95) translateY(10px);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .inspector-backdrop.open .inspector-window { transform: scale(1) translateY(0); }
+    .inspector-topbar {
+      background: #f6f8fb; border-bottom: 1px solid #e2e8f0;
+      padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .inspector-controls { display: inline-flex; align-items: center; gap: 6px; }
+    .ibtn {
+      border: 1px solid #d5deec; background: #ffffff; color: #1d1d1f;
+      border-radius: 8px; padding: 5px 11px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .ibtn:hover { border-color: #85B5FF; background: #f0f7ff; }
+    .ibtn.active { background: #1d1d1f; color: #ffffff; border-color: #1d1d1f; }
+    .inspector-canvas {
+      flex: 1; overflow: auto; background: #0b1120;
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+      cursor: zoom-in;
+    }
+    .inspector-canvas.zoomed { cursor: zoom-out; align-items: flex-start; justify-content: flex-start; }
+    .inspector-canvas img {
+      max-width: 100%; max-height: 66vh; border-radius: 8px; display: block;
+      transition: width 0.25s ease, max-height 0.25s ease;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.45);
+    }
+    .inspector-canvas.zoomed img { max-width: none; max-height: none; width: 165%; }
+    .inspector-meta {
+      padding: 14px 20px 16px; background: #ffffff; border-top: 1px solid #e2e8f0;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .inspector-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .itag {
+      font-size: 0.73rem; font-weight: 600; color: #1e40af;
+      background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 999px; padding: 2px 10px;
+    }
+    .itag.friction { color: #991b1b; background: #fff1f2; border-color: #fecdd3; }
+  </style>
+</head>
+<body>
+  
+<header class="top-nav">
+  <div class="top-nav-inner">
+    <nav class="nav-pills">
+      <a href="index.html#overview" class="nav-pill">Overview</a>
+      <a href="gui.html" class="nav-pill active">GUI Health Record</a>
+      <a href="agent-ehr.html" class="nav-pill">Agent Health Record</a>
+      <a href="tasks.html" class="nav-pill">Benchmark Tasks</a>
+    </nav>
+  </div>
+</header>
+
+  <section class="hero-wrap">
+    <div class="hero-term-window">
+      <div class="hero-term-bar">
+        <div class="hero-term-meta">
+          <span class="term-dots"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span></span>
+          <span>~/gui health record</span>
+        </div>
+      </div>
+      <div class="hero-inner">
+        <h1 class="hero-title"><span class="hero-prompt">&gt;</span>GUI Health Record<span class="hero-cursor"></span></h1>
+        <div style="margin-top:18px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+          <a href="https://github.com/sonalisharma-3/GUI-Health-Record" target="_blank" rel="noopener" class="hero-btn primary"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg> GUI Health Record Code</a>
+          <a href="https://gui-health-record.web.app" target="_blank" rel="noopener" class="hero-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg> Demo Website</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <main class="container">
+    <section class="dashed-card">
+      <h2 class="section-h2">Hospital and Clinical Tools and Workflow Applications</h2>
+      <p>
+        Built on FHIR R4, HL7 v2, DICOMweb, HIPAA X12, and IHE interoperability, GHR enables humans and AI agents to perform role-specific clinical and administrative workflows across ten interconnected hospital applications over a single shared stateful database.
+      </p>
+
+      <div class="artifact-stage">
+        <div class="stage-toolbar">
+          <div class="app-dock">
+            <button class="app-tab active" id="tab-0" onclick="selectArtifact(0)">Electronic Health Record</button>
+            <button class="app-tab" id="tab-1" onclick="selectArtifact(1)">PACS Radiology Viewer</button>
+            <button class="app-tab" id="tab-2" onclick="selectArtifact(2)">WSI Pathology Viewer</button>
+          </div>
+          <div class="stage-actions">
+            <button class="tool-toggle pins-btn active" id="btn-pins" onclick="togglePins()">Points of Friction</button>
+            <button class="tool-toggle" id="btn-loupe" onclick="toggleLoupe()" title="Magnifier Lens" aria-label="Magnifier Lens" style="padding:7px 10px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+            <button class="tool-toggle" onclick="openInspector(curArtifact)" title="Fullscreen" aria-label="Fullscreen" style="padding:7px 10px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="display:block;"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></button>
+          </div>
+        </div>
+
+        <div class="float-stage-win" id="float-win">
+          <div class="float-stage-bar">
+            <div style="display:inline-flex;align-items:center;gap:10px;">
+              <span class="term-dots"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span></span>
+              <span class="artifact-route" id="stage-route">Electronic Health Record</span>
+            </div>
+            <span id="stage-hint" style="font-size:0.72rem;color:#64748b;">Click any numbered pin to inspect GUI friction &amp; AHR fix</span>
+          </div>
+          <div class="stage-viewport" id="stage-viewport">
+            <img id="stage-img" src="EHR.png" alt="Electronic Health Record" />
+            <div class="hotspot-layer" id="hotspot-layer"></div>
+            <div class="loupe-lens" id="loupe-lens"></div>
+            <div class="hotspot-card" id="hotspot-card">
+              <div class="hc-top">
+                <span class="hc-badge" id="hc-badge">GUI FRICTION</span>
+                <button class="hc-close" onclick="closeHotspotCard()" title="Close">&times;</button>
+              </div>
+              <div class="hc-title" id="hc-title"></div>
+              <p class="hc-body" id="hc-body"></p>
+            </div>
+          </div>
+          <div class="stage-caption-bar">
+            <div style="max-width:740px;">
+              <div id="stage-title" style="font-weight:800;font-size:1.05rem;color:#1d1d1f;">Electronic Health Record (EHR)</div>
+              <div id="stage-desc" style="font-size:0.86rem;color:#475569;margin-top:2px;"></div>
+              <div class="inspector-tags" id="stage-tags"></div>
+            </div>
+            <a href="https://gui-health-record.web.app" target="_blank" rel="noopener" class="hero-btn primary" style="white-space:nowrap;">Launch Live Demo &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="dashed-card">
+      <h2 class="section-h2">Components</h2>
+      <div class="comp-grid"><div class="comp-card"><span class="material-symbols-rounded comp-icon">hub</span><h3>Standards and interoperability</h3><p>Built on FHIR R4/R5, HL7 v2, DICOMweb/DIMSE, C-CDA, CDS Hooks, SMART on FHIR, and IHE document sharing.</p></div>
+<div class="comp-card"><span class="material-symbols-rounded comp-icon">admin_panel_settings</span><h3>Role-based access</h3><p>Fine-grained permissions for physicians, nurses, pharmacists, radiologists, pathologists, coders, patients, and insurers.</p></div>
+<div class="comp-card"><span class="material-symbols-rounded comp-icon">stethoscope</span><h3>EHR</h3><p>Longitudinal charts, problems, allergies, medications, vitals, clinical notes, orders, results, and inbox worklists.</p></div>
+<div class="comp-card"><span class="material-symbols-rounded comp-icon">radiology</span><h3>PACS</h3><p>Diagnostic DICOM viewer with 2D/MPR layouts, hanging protocols, calibrated measurements, structured reporting, and worklists.</p></div>
+<div class="comp-card"><span class="material-symbols-rounded comp-icon">biotech</span><h3>WSI Pathology Viewer</h3><p>Whole-slide digital pathology case accessioning, gigapixel pyramid tile viewer, tissue quantification, and sign-out reports.</p></div>
+<div class="comp-card"><span class="material-symbols-rounded comp-icon">medication</span><h3>Pharmacy</h3><p>Verification queue with allergy, interaction, dose, and renal checks, controlled-substance dispensing, and ward views.</p></div>
+<div class="comp-card"><span class="material-symbols-rounded comp-icon">labs</span><h3>Laboratory information system (LIS)</h3><p>Specimen collection, accessioning, delta checks, two-person verification, critical-value read-back, and HL7 logs.</p></div>
+<div class="comp-card"><span class="material-symbols-rounded comp-icon">bed</span><h3>Bed management</h3><p>Real-time unit bed boards, admissions, transfers, discharges, isolation constraints, cleaning, and reservations.</p></div>
+<div class="comp-card"><span class="material-symbols-rounded comp-icon">monitor_heart</span><h3>Central Station</h3><p>Remote patient monitoring (RPM) programs, connected devices, home readings, threshold alerts, and escalation actions.</p></div>
+<div class="comp-card"><span class="material-symbols-rounded comp-icon">calendar_month</span><h3>Scheduling and registration</h3><p>Front-desk patient registration, clinic scheduling, appointment requests, and encounter check-in workflows.</p></div>
+<div class="comp-card"><span class="material-symbols-rounded comp-icon">receipt_long</span><h3>Coding and billing</h3><p>ICD-10-CM/CPT coding workbenches, CMS-HCC risk adjustment, claims generation, and revenue-cycle auditing.</p></div>
+<div class="comp-card"><span class="material-symbols-rounded comp-icon">health_and_safety</span><h3>Insurance (payer)</h3><p>Payer portal for X12 270/271 eligibility, prior authorization review, concurrent utilization management, and appeals.</p></div>
+<div class="comp-card"><span class="material-symbols-rounded comp-icon">smartphone</span><h3>Patient portal</h3><p>Patient-facing record for released results, medications, imaging, appointments, refill requests, estimates, and messaging.</p></div></div>
+    </section>
+  </main>
+
+  <!-- Floating Artifact Inspector Lightbox -->
+  <div class="inspector-backdrop" id="inspector" onclick="if(event.target===this) closeInspector()">
+    <div class="inspector-window">
+      <div class="inspector-topbar">
+        <div style="display:inline-flex;align-items:center;gap:10px;font-family:ui-monospace,monospace;font-size:0.78rem;color:#475467;font-weight:700;">
+          <span class="term-dots"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span></span>
+          <span id="insp-route">/ehr/chart</span>
+        </div>
+        <div class="inspector-controls">
+          <button class="ibtn" onclick="stepInspector(-1)" title="Previous">&larr; Prev</button>
+          <button class="ibtn" onclick="stepInspector(1)" title="Next">Next &rarr;</button>
+          <button class="ibtn" id="btn-zoom" onclick="toggleZoom()">Zoom 1.6&times;</button>
+          <button class="ibtn" onclick="closeInspector()">&times; Close</button>
+        </div>
+      </div>
+      <div class="inspector-canvas" id="insp-canvas" onclick="toggleZoom()">
+        <img id="insp-img" src="" alt="" />
+      </div>
+      <div class="inspector-meta">
+        <div>
+          <div id="insp-title" style="font-weight:800;font-size:1.02rem;color:#1d1d1f;"></div>
+          <div id="insp-desc" style="font-size:0.86rem;color:#475569;margin-top:2px;"></div>
+          <div class="inspector-tags" id="insp-tags"></div>
+        </div>
+        <a href="https://gui-health-record.web.app" target="_blank" rel="noopener" class="hero-btn primary" style="white-space:nowrap;">Open Live Demo &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ARTIFACTS = [
+      {
+        route: "Electronic Health Record",
+        src: "EHR.png",
+        title: "Electronic Health Record (EHR)",
+        desc: "Stateful longitudinal patient chart populated with de-identified MIMIC-IV labs, MAR administrations, problems, notes, and SMART-on-FHIR role permissions.",
+        tags: [
+          { text: "FHIR R4 + SMART on FHIR", cls: "" },
+          { text: "Friction: 50-row lab & MAR pagination", cls: "friction" },
+          { text: "Friction: Multi-tab context switching", cls: "friction" }
+        ],
+        pins: [
+          { x: 14, y: 34, kind: "friction", badge: "Experienced Friction", title: "Multi-tab chart fragmentation", body: "Key longitudinal labs, MAR administrations, problems, and prior encounters are split across separate tabs with no cross-tab search. In AHR, patient_snapshot and timeline_compile unify the chart in one call." },
+          { x: 52, y: 54, kind: "friction", badge: "Experienced Friction", title: "50-row pagination & unsearchable tables", body: "High-volume lab histories (1,356+ rows) and MAR lists load 50 rows at a time via 'Load more', forcing dozens of browser clicks. AHR's labs_query and meds_reconcile search the full history directly." },
+          { x: 82, y: 22, kind: "info", badge: "Protective Guardrail", title: "Role-based SMART-on-FHIR & AuditEvent", body: "Every order, note draft, and chart mutation inherits role-based permissions and writes an immutable FHIR AuditEvent — preserved identically in both GHR and AHR." }
+        ]
+      },
+      {
+        route: "PACS Radiology Viewer",
+        src: "Radiology.png",
+        title: "PACS Radiology Viewer",
+        desc: "Diagnostic DICOM viewer supporting 2D chest radiographs (MIMIC-CXR, CheXpert Plus) and 3D thoracic CT/CTPA volumes (LIDC-IDRI, INSPECT) with measurements and structured reporting.",
+        tags: [
+          { text: "DICOMweb 2D & 3D Volumes", cls: "" },
+          { text: "Friction: 10-study worklist cap", cls: "friction" },
+          { text: "Friction: Single-prior comparison view", cls: "friction" }
+        ],
+        pins: [
+          { x: 16, y: 42, kind: "friction", badge: "Experienced Friction", title: "Worklist caps & hidden prior studies", body: "Default unread worklists hide already-finalized prior studies and cap visible rows, causing agents to miss historical radiographs. AHR's imaging_studies and pacs_worklist_triage surface complete imaging history." },
+          { x: 52, y: 48, kind: "info", badge: "Diagnostic Imaging", title: "2D CXR & 3D CT/CTPA DICOMweb canvas", body: "Supports interactive window/level, slice scrolling, calibrated geometry measurements, and multi-study review. AHR's imaging_compare_strip and pacs_measure_geometry expose calibrated views directly." },
+          { x: 84, y: 45, kind: "friction", badge: "Predicted Friction", title: "Single-report preview & draft autosave", body: "Comparing serial radiology impressions requires clicking one report at a time and holding findings in working memory. AHR's pacs_compare_serial diffs serial reports automatically." }
+        ]
+      },
+      {
+        route: "WSI Digital Pathology Viewer",
+        src: "WSI Pathology.png",
+        title: "WSI Digital Pathology Viewer",
+        desc: "Whole-slide H&E pyramid tile viewer for high-resolution tissue inspection, calibrated geometric annotations, and pathology report sign-out.",
+        tags: [
+          { text: "Gigapixel Pyramid Tiles", cls: "" },
+          { text: "Friction: Silent annotation saves", cls: "friction" },
+          { text: "Friction: Decoupled from EHR clinical context", cls: "friction" }
+        ],
+        pins: [
+          { x: 24, y: 36, kind: "info", badge: "Whole-Slide Pyramid", title: "Multi-resolution H&E gigapixel tiles", body: "Navigates high-magnification pathology slides with calibrated micrometer-per-pixel geometry. AHR's pathology_tissue_map and pathology_render_region return targeted high-res regions." },
+          { x: 58, y: 52, kind: "friction", badge: "Experienced Friction", title: "Manual ruler & silent annotation persistence", body: "Drawing calibrated measurements and confirming persisted shapes requires fragile canvas clicks without explicit save confirmation. AHR's pathology_measure and pathology_save_annotation verify every write." },
+          { x: 82, y: 30, kind: "friction", badge: "Predicted Friction", title: "Decoupled slide metadata & clinical history", body: "Slide viewers sit isolated from patient EHR problems and prior biopsies. AHR links pathology_inventory directly to the patient's unified clinical timeline." }
+        ]
+      }
+    ];
+    let curArtifact = 0;
+    let pinsVisible = true;
+    let loupeActive = false;
+
+    function selectArtifact(idx) {
+      curArtifact = idx;
+      const a = ARTIFACTS[idx];
+      document.querySelectorAll('.app-tab').forEach((el, i) => el.classList.toggle('active', i === idx));
+      document.getElementById('stage-route').textContent = a.route;
+      const img = document.getElementById('stage-img');
+      img.src = a.src;
+      img.alt = a.title;
+      document.getElementById('stage-title').textContent = a.title;
+      document.getElementById('stage-desc').textContent = a.desc;
+      document.getElementById('stage-tags').innerHTML = a.tags.map(t => `<span class="itag ${t.cls}">${t.text}</span>`).join('');
+      closeHotspotCard();
+      renderPins();
+    }
+
+    function renderPins() {
+      const layer = document.getElementById('hotspot-layer');
+      const a = ARTIFACTS[curArtifact];
+      layer.innerHTML = a.pins.map((p, i) => `
+        <button class="hotspot-pin ${p.kind === 'friction' ? 'friction' : ''}"
+                style="left:${p.x}%; top:${p.y}%;"
+                onclick="openHotspotCard(${i}, this)"
+                title="${p.title}">${i + 1}</button>
+      `).join('');
+      layer.classList.toggle('hidden', !pinsVisible || loupeActive);
+    }
+
+    function openHotspotCard(pinIdx, btnEl) {
+      const p = ARTIFACTS[curArtifact].pins[pinIdx];
+      document.querySelectorAll('.hotspot-pin').forEach(b => b.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      const badge = document.getElementById('hc-badge');
+      badge.textContent = p.badge;
+      badge.className = 'hc-badge ' + (p.kind === 'friction' ? 'friction' : '');
+      document.getElementById('hc-title').textContent = p.title;
+      document.getElementById('hc-body').textContent = p.body;
+      document.getElementById('hotspot-card').classList.add('open');
+    }
+
+    function closeHotspotCard() {
+      document.getElementById('hotspot-card').classList.remove('open');
+      document.querySelectorAll('.hotspot-pin').forEach(b => b.classList.remove('active'));
+    }
+
+    function togglePins() {
+      pinsVisible = !pinsVisible;
+      document.getElementById('btn-pins').classList.toggle('active', pinsVisible);
+      if (!pinsVisible) closeHotspotCard();
+      renderPins();
+    }
+
+    function toggleLoupe() {
+      loupeActive = !loupeActive;
+      document.getElementById('btn-loupe').classList.toggle('active', loupeActive);
+      const vp = document.getElementById('stage-viewport');
+      vp.classList.toggle('loupe-on', loupeActive);
+      document.getElementById('loupe-lens').classList.remove('show');
+      document.getElementById('stage-hint').textContent = loupeActive
+        ? 'Move cursor over the interface to magnify (2.2x), click again to exit'
+        : 'Click any numbered pin to inspect GUI friction and AHR fix';
+      if (loupeActive) closeHotspotCard();
+      renderPins();
+    }
+
+    // Subtle 3D floating tilt + live 2.2x magnifier lens
+    const floatWin = document.getElementById('float-win');
+    const stageVp = document.getElementById('stage-viewport');
+    const stageImg = document.getElementById('stage-img');
+    const lens = document.getElementById('loupe-lens');
+
+    stageVp.addEventListener('mousemove', (e) => {
+      const rect = stageVp.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const rx = ((y / rect.height) - 0.5) * -2.2;
+      const ry = ((x / rect.width) - 0.5) * 2.2;
+      floatWin.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+
+      if (loupeActive) {
+        const zoom = 2.2;
+        lens.style.left = x + 'px';
+        lens.style.top = y + 'px';
+        lens.style.backgroundImage = `url("${stageImg.src}")`;
+        lens.style.backgroundSize = `${rect.width * zoom}px ${rect.height * zoom}px`;
+        lens.style.backgroundPosition = `${-(x * zoom - 105)}px ${-(y * zoom - 105)}px`;
+        lens.classList.add('show');
+      }
+    });
+    stageVp.addEventListener('mouseleave', () => {
+      floatWin.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      lens.classList.remove('show');
+    });
+
+    function renderInspector() {
+      const a = ARTIFACTS[curArtifact];
+      document.getElementById('insp-route').textContent = a.route;
+      const img = document.getElementById('insp-img');
+      img.src = a.src;
+      img.alt = a.title;
+      document.getElementById('insp-title').textContent = a.title;
+      document.getElementById('insp-desc').textContent = a.desc;
+      document.getElementById('insp-tags').innerHTML = a.tags.map(t =>
+        `<span class="itag ${t.cls}">${t.text}</span>`
+      ).join('');
+      const canvas = document.getElementById('insp-canvas');
+      canvas.classList.remove('zoomed');
+      document.getElementById('btn-zoom').classList.remove('active');
+    }
+    function openInspector(idx) {
+      curArtifact = idx;
+      renderInspector();
+      document.getElementById('inspector').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeInspector() {
+      document.getElementById('inspector').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    function stepInspector(delta) {
+      curArtifact = (curArtifact + delta + ARTIFACTS.length) % ARTIFACTS.length;
+      selectArtifact(curArtifact);
+      renderInspector();
+    }
+    function toggleZoom() {
+      const c = document.getElementById('insp-canvas');
+      const b = document.getElementById('btn-zoom');
+      const z = c.classList.toggle('zoomed');
+      b.classList.toggle('active', z);
+    }
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('inspector').classList.contains('open')) return;
+      if (e.key === 'Escape') closeInspector();
+      if (e.key === 'ArrowRight') stepInspector(1);
+      if (e.key === 'ArrowLeft') stepInspector(-1);
+    });
+    selectArtifact(0);
+  </script>
+
+  <!-- Default Statcounter code for Agent Health Record
+  https://sonalisharma-3.github.io/agenthealthrecord -->
+  <script type="text/javascript">
+  var sc_project=13381677;
+  var sc_invisible=1;
+  var sc_security="cab94230";
+  </script>
+  <script type="text/javascript"
+  src="https://www.statcounter.com/counter/counter.js" async></script>
+  <noscript><div class="statcounter"><a title="Web Analytics"
+  href="https://statcounter.com/" target="_blank"><img class="statcounter"
+  src="https://c.statcounter.com/13381677/0/cab94230/1/" alt="Web Analytics"
+  referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+  <!-- End of Statcounter Code -->
+</body>
+</html>

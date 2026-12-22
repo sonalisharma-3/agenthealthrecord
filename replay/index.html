@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Health Record · Paired Replays</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#ffffff;color:#1f2433;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;overflow-x:hidden}
+body{padding:14px 16px 12px}
+
+/* Separate Task Card at Top */
+.task-card{background:#f8fafd;border:1px solid #e2e8f2;border-radius:16px;padding:14px 18px;margin-bottom:16px}
+.task-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav button{font:600 13.5px/1.2 inherit;border:1px solid #d5deec;background:#ffffff;color:#475467;padding:7px 15px;border-radius:99px;cursor:pointer;transition:all .15s ease}
+nav button:hover{background:#eef4ff;border-color:#b8d0fa;color:#1d4ed8}
+nav button.chosen{background:#1d1d1f;color:#ffffff;border-color:#1d1d1f}
+.depicted{display:inline-flex;align-items:center;gap:6px;border:1px solid #dce5f6;border-radius:99px;background:#eef5ff;padding:5px 13px;color:#475569;font-size:13px}
+.depicted strong{color:#1e3a8a;font-weight:700}
+#intro{margin:2px 0 4px;font-size:clamp(17px,1.45vw,22px);font-weight:750;letter-spacing:-.02em;color:#1d1d1f}
+#prompt{margin:0;font-size:13.5px;line-height:1.48;color:#475467}
+
+/* Floating Side-by-Side Videos + Connected Terminals */
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.col{display:flex;flex-direction:column;min-width:0}
+.col-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 4px 8px}
+.platform{margin:0;color:#6ea4ff;font:850 clamp(22px,2.2vw,34px)/1.12 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.runtime{font-size:clamp(13px,1.05vw,16px);font-weight:700;color:#334155;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Separate Floating Video Card & Separate Floating Dark Terminal Card */
+.video-card{border-radius:16px;overflow:hidden;border:1px solid #d7dfed;box-shadow:0 14px 34px -8px rgba(24,42,84,0.16),0 2px 6px rgba(24,42,84,0.06);background:#11141a}
+.video-card video{width:100%;display:block;aspect-ratio:8/5;background:#11141a;cursor:pointer;object-fit:contain}
+.aki-real .video-card video{aspect-ratio:16/9;background:#ffffff}
+
+/* Separate Floating Dark Terminal with 3 Dots & Rolling Categorized Traces */
+.terminal{margin-top:16px;border-radius:16px;overflow:hidden;background:#161a22;color:#e6edf7;border:1px solid #2a3140;box-shadow:0 12px 28px -8px rgba(15,23,42,0.22),0 2px 6px rgba(15,23,42,0.08)}
+.term-bar{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;background:#1f2531;border-bottom:1px solid #2b3344;font:600 12.5px/1 ui-monospace,SFMono-Regular,Menlo,Monaco,monospace;color:#9fb0c8}
+.term-left{display:flex;align-items:center;gap:10px}
+.dots{display:inline-flex;gap:6px;align-items:center}
+.dots i{width:10px;height:10px;border-radius:50%;display:inline-block;background:#ff5f56}
+.dots i+i{background:#ffbd2e}
+.dots i:last-child{background:#27c93f}
+.term-count{color:#84c6fa;font-weight:700;font-size:12px}
+
+.log{height:310px;overflow-y:auto;padding:8px 0;scrollbar-width:thin;scrollbar-color:#3b4559 transparent}
+.row{display:grid;grid-template-columns:3.4ch 8.2ch minmax(0,1fr);gap:10px;align-items:start;width:100%;border:0;background:transparent;color:#94a3b8;text-align:left;padding:7px 14px;cursor:pointer;font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Monaco,monospace;transition:background .12s ease}
+.row:hover{background:#222938}
+.row.current{background:#253147;color:#f8fafc;box-shadow:inset 3px 0 #71a2ff}
+.row.done{color:#cbd5e1}
+.idx{color:#64748b;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;text-align:center;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:4px;line-height:1.25}
+.b-TOOL{background:rgba(132,198,250,0.18);color:#84c6fa;border:1px solid rgba(132,198,250,0.35)}
+.b-ACTION{background:rgba(192,132,252,0.18);color:#d8b4fe;border:1px solid rgba(192,132,252,0.35)}
+.b-OBSERVE{background:rgba(56,189,248,0.16);color:#7dd3fc;border:1px solid rgba(56,189,248,0.32)}
+.b-COMPLETE{background:rgba(74,222,128,0.16);color:#86efac;border:1px solid rgba(74,222,128,0.35)}
+.b-ERROR{background:rgba(255,10,35,0.2);color:#fca5a5;border:1px solid rgba(255,10,35,0.4)}
+.msg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row.current .msg{white-space:normal;word-break:break-word;font-weight:600}
+
+/* Shared Playback Bar */
+.rail{display:flex;align-items:center;gap:12px;margin-top:14px;padding:9px 14px;background:#f8fafd;border:1px solid #dce4f0;border-radius:14px}
+.rail button{font:600 13.5px inherit;border:0;background:none;color:#475467;cursor:pointer;padding:6px 11px;border-radius:8px}
+.rail button:hover{background:#e5eefc}
+#play{width:38px;height:38px;border-radius:50%;background:#2563eb;color:#ffffff;padding:0;font-size:15px;display:inline-flex;align-items:center;justify-content:center}
+#play:hover{background:#1d4ed8}
+.rail output{font:600 13.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:#334155;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rail input{flex:1;min-width:60px;accent-color:#2563eb;cursor:pointer}
+.speed{display:inline-flex;background:#ffffff;border:1px solid #dce4f0;border-radius:10px;padding:3px;gap:2px}
+.speed button{padding:5px 10px;font-size:12.5px}
+.speed button.chosen{background:#1d1d1f;color:#ffffff}
+
+@media(max-width:780px){
+  .pair{grid-template-columns:1fr;gap:18px}
+  .log{height:140px}
+}
+</style>
+</head>
+<body>
+  <section class="task-card">
+    <div class="task-top">
+      <nav aria-label="Select a task">
+        <button>Compare chest X-rays</button>
+        <button>Estimate CT out-of-pocket costs</button>
+        <button>Assess acute kidney injury</button>
+      </nav>
+      <div class="depicted">Model: <strong id="depicted"></strong></div>
+    </div>
+    <h1 id="intro"></h1>
+    <p id="prompt"></p>
+  </section>
+
+  <main class="pair"></main>
+
+  <div class="rail">
+    <button id="play" aria-label="Play or pause">▶</button>
+    <button id="reset" aria-label="Restart" style="font-size:19px;padding:0 6px">↺</button>
+    <output>00:00 / 00:16</output>
+    <input aria-label="Shared replay position" type="range" min="0" max="16" value="0" step=".01">
+    <div class="speed" aria-label="Playback speed">
+      <button>1×</button>
+      <button class="chosen">2×</button>
+      <button>3×</button>
+    </div>
+  </div>
+
+<script src="media/responses.js"></script>
+<script src="media/trace.js"></script>
+<script>
+const $=x=>document.querySelector(x),many=x=>Array.from(document.querySelectorAll(x));
+const mediaFiles=Array.from({length:6},(_,i)=>'media/'+i+'.mp4');
+
+const tasks=[
+  "Patient N931752 has 19 chest radiographs. For the two newest films (CXP05606018, CXP05606019), list every device with its tip position and interval change, count and list separate lung and pleural abnormality regions, and flag urgent findings.",
+  "Patient N931632 is scheduled for a chest CT with contrast (CPT 71260, allowed $540.00). Check insurance eligibility, read primary and secondary accumulators, calculate what each plan pays and what the patient owes, and message the patient in plain language.",
+  "Synthetic patient N310022 (isolated sandbox branch): review all 23 serum creatinine results (2026-04-01 to 2026-04-12) for KDIGO acute kidney injury stage and peak creatinine, then check Medication Administrations (MAR) to identify completed nephrotoxins given in the 72 hours before peak and which came first."
+];
+
+$('.pair').innerHTML=['GUI Health Record','Agent Health Record'].map(s=>`
+  <div class="col">
+    <div class="col-head">
+      <h2 class="platform">${s}</h2>
+      <div class="runtime"></div>
+    </div>
+    <div class="video-card">
+      <video muted playsinline preload="auto" aria-label="${s}"></video>
+    </div>
+    <section class="terminal">
+      <div class="term-bar">
+        <div class="term-left"><span class="dots"><i></i><i></i><i></i></span><span>Agent Traces</span></div>
+        <span class="term-count">001 / 001</span>
+      </div>
+      <div class="log"></div>
+    </section>
+  </div>
+`).join('');
+
+const videos=many('video'),logs=many('.log'),counts=many('.term-count'),tabs=many('nav button'),speed=many('.speed button'),v=videos[0],w=videos[1],bar=$('input');
+const dur=[15,8,15,6,9.17,6.17];
+const maxDur=[16,16,10];
+const secs=['16m 47s','56s','4m 49s','15s','2m 28s','1m 26s'];
+const cue=[[15,18,48,54,56,70,74,115,119,138,146,148],null,[10,15,17,21,25,75,77,80,84,87,89],null,null,null];
+const exactTimes=[null,null,null,null,[0,2.46,4.47,6.48,7.73,9.75],[0,1.76,3.55,5.32]];
+const titles=[
+  'Compare the two latest chest X-rays for device changes, abnormalities and urgent findings',
+  'Check insurance coverage and send the patient a chest CT cost estimate',
+  'Assess KDIGO acute kidney injury and identify 72h pre-peak nephrotoxins'
+];
+const models=['Claude Opus 5.5','Claude Sonnet','Gemini Neon'];
+
+let k=0,rate=2,last=[-1,-1],revision=0,run=false;
+
+function classify(fn, err){
+  if(err) return 'ERROR';
+  const f=String(fn||'').toLowerCase();
+  if(f.includes('complete_assessment')) return 'COMPLETE';
+  if(f.startsWith('browser_snapshot')||f.startsWith('browser_take_screenshot')||f.startsWith('browser_console')||f.startsWith('browser_network')||f.startsWith('browser_tabs')) return 'OBSERVE';
+  if(f.startsWith('browser_')) return 'ACTION';
+  return 'TOOL';
+}
+
+const times=calls.map((rows,z)=>{
+  if(exactTimes[z]) return exactTimes[z];
+  const ids=cue[z],n=rows.length,d=dur[z];
+  if(!ids) return rows.map((_,j)=>j*d/n);
+  const anchors=[[0,0],...ids.map((id,m)=>[id-1,(m+(m?0:.78))*d/ids.length]),[n,d]];
+  return rows.map((_,j)=>{const b=anchors.findIndex(x=>x[0]>j),[i,t]=anchors[b-1],[h,p]=anchors[b];return t+(p-t)*(j-i)/(h-i);});
+});
+
+function jump(a,i){
+  pause();
+  const z=k*2+a,t=times[z];
+  if(i<0||i>=t.length) return;
+  seek((t[i]+(t[i+1]??dur[z]))/2);
+}
+
+function populate(a,z){
+  const logEl=logs[a];
+  logEl.replaceChildren();
+  calls[z].forEach(([name,args,bad],j)=>{
+    const tag=classify(name,bad);
+    const argStr=Object.entries(args||{}).map(([p,val])=>p+'='+JSON.stringify(val)).join(', ');
+    const row=document.createElement('button');
+    row.className='row';
+    row.innerHTML=`<span class="idx">${String(j+1).padStart(3,'0')}</span><span class="badge b-${tag}">${tag}</span><span class="msg">${name}(${argStr})</span>`;
+    row.title=`${name}(${argStr})`;
+    row.onclick=()=>jump(a,j);
+    logEl.append(row);
+  });
+}
+
+function update(){
+  const t=v.currentTime||0,md=maxDur[k];
+  bar.value=t;
+  $('output').textContent='00:'+String(Math.floor(t)).padStart(2,'0')+' / 00:'+String(md).padStart(2,'0');
+  logs.forEach((logEl,a)=>{
+    const z=2*k+a,at=videos[a].currentTime||0;
+    let i=0;
+    while(i+1<times[z].length&&times[z][i+1]<=at) i++;
+    if(last[a]===i) return;
+    last[a]=i;
+    counts[a].textContent=String(i+1).padStart(3,'0')+' / '+String(calls[z].length).padStart(3,'0');
+    const rows=logEl.children;
+    for(let j=0;j<rows.length;j++){
+      rows[j].classList.toggle('current',j===i);
+      rows[j].classList.toggle('done',j<i);
+    }
+    const cur=rows[i];
+    if(cur){
+      logEl.scrollTop=Math.max(0,cur.offsetTop-logEl.clientHeight/2+cur.offsetHeight/2);
+    }
+  });
+}
+
+function pause(){run=false;videos.forEach(e=>e.pause());$('#play').textContent='▶';}
+function seek(t){
+  const md=maxDur[k];
+  videos.forEach((e,a)=>{
+    const cap=Number.isFinite(e.duration)&&e.duration>0?e.duration:dur[2*k+a];
+    e.currentTime=Math.max(0,Math.min(cap,Math.min(md,t)));
+  });
+  update();
+}
+async function start(){
+  if(v.currentTime>=maxDur[k]-0.2) seek(0);
+  const id=revision;
+  run=true;$('#play').textContent='Ⅱ';
+  try{await Promise.all(videos.map(e=>{e.playbackRate=rate;return e.play();}));}
+  catch{if(id===revision) pause();}
+}
+function toggle(){if(run) pause(); else start();}
+
+function reportHeight(){
+  try{
+    const h=Math.ceil(document.body.getBoundingClientRect().height)+4;
+    if(window.parent&&window.parent!==window){
+      window.parent.postMessage({type:'replay-height',height:h},'*');
+    }
+  }catch{}
+}
+
+function load(i){
+  revision++;pause();k=i;last=[-1,-1];
+  document.body.classList.toggle('aki-real',i===2);
+  tabs.forEach((b,j)=>b.classList.toggle('chosen',i===j));
+  $('#depicted').textContent=models[i];
+  $('#intro').textContent=titles[k];
+  $('#prompt').textContent=tasks[k];
+  bar.max=maxDur[k];
+  many('.runtime').forEach((el,a)=>{el.textContent='Total time: '+secs[2*k+a];});
+  videos.forEach((e,a)=>{
+    populate(a,2*k+a);
+    e.src=mediaFiles[2*k+a];
+    e.muted=true;e.defaultPlaybackRate=rate;e.playbackRate=rate;
+  });
+  start();
+  setTimeout(reportHeight,120);
+  setTimeout(reportHeight,500);
+}
+
+function tick(){
+  if(run&&v.readyState>=3&&w.readyState>=3&&!w.seeking){
+    const target=Math.min(v.currentTime,w.duration||dur[2*k+1]);
+    if(Math.abs(target-w.currentTime)>.12) w.currentTime=target;
+  }
+  update();
+  requestAnimationFrame(tick);
+}
+
+videos.forEach(e=>e.onclick=toggle);
+v.onended=()=>{pause();seek(maxDur[k]);};
+$('#play').onclick=toggle;
+$('#reset').onclick=()=>{seek(0);start();};
+bar.oninput=()=>seek(+bar.value);
+tabs.forEach((b,i)=>b.onclick=()=>{if(k!==i) load(i);});
+speed.forEach(b=>b.onclick=()=>{
+  rate=parseFloat(b.textContent);
+  videos.forEach(e=>{e.defaultPlaybackRate=rate;e.playbackRate=rate;});
+  speed.forEach(x=>x.classList.toggle('chosen',x===b));
+});
+window.addEventListener('resize',reportHeight);
+load(0);
+tick();
+</script>
+</body>
+</html>
