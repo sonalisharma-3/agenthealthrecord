@@ -26,13 +26,13 @@ body{padding:6px 4px 10px}
 .station.dim{opacity:0.86}
 
 /* Compact Floating Step Label Pill */
-.step-pill{display:inline-flex;align-items:center;gap:7px;background:#ffffff;border:1.5px solid #dce4f2;border-radius:99px;padding:4px 12px 4px 5px;margin-bottom:7px;box-shadow:0 6px 16px rgba(15,23,42,0.08);transition:border-color .3s,box-shadow .3s}
+.step-pill{display:inline-flex;align-items:center;gap:7px;background:#ffffff;border:1.5px solid #dce4f2;border-radius:18px;padding:5px 12px 5px 6px;margin-bottom:7px;max-width:340px;box-shadow:0 6px 16px rgba(15,23,42,0.08);transition:border-color .3s,box-shadow .3s}
 .station.active .step-pill{border-color:#6ea4ff;box-shadow:0 8px 22px rgba(37,99,235,0.22)}
 .station.active.red .step-pill{border-color:#FF0A23;box-shadow:0 8px 22px rgba(255,10,35,0.18)}
 .station.active.purple .step-pill{border-color:#7c3aed;box-shadow:0 8px 22px rgba(124,58,237,0.2)}
 .s-num{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font:800 11px inherit;color:#fff;flex-shrink:0}
 .n1{background:#5c7cfa}.n2{background:#6d8dff}.n3{background:#7b88f8}.n4{background:#8b7ef4}.n5{background:#6366f1}.n6{background:#7e6af0}
-.s-lbl{font:800 12.5px/1 inherit;color:#1d1d1f;white-space:nowrap}
+.s-lbl{font:800 12px/1.22 inherit;color:#1d1d1f;white-space:normal;text-align:left}
 
 /* Floating Pair Container */
 .pair-float{display:flex;align-items:stretch;gap:8px}
@@ -155,7 +155,7 @@ body{padding:6px 4px 10px}
 
     <!-- STEP 1 -->
     <div class="station red" id="st-0" onclick="jumpTo(0)">
-      <div class="step-pill"><span class="s-num n1">1</span><span class="s-lbl">Try GUI &amp; read code</span></div>
+      <div class="step-pill"><span class="s-num n1">1</span><span class="s-lbl">Attempt clinical tasks through GUI EHR &amp; imaging system</span></div>
       <div class="pair-float">
         <div class="monitor">
           <div class="bezel">
@@ -185,7 +185,7 @@ body{padding:6px 4px 10px}
 
     <!-- STEP 2 -->
     <div class="station" id="st-1" onclick="jumpTo(1)">
-      <div class="step-pill"><span class="s-num n2">2</span><span class="s-lbl">Log frictions</span></div>
+      <div class="step-pill"><span class="s-num n2">2</span><span class="s-lbl">Log both experienced and predicted friction</span></div>
       <div class="term wide">
         <div class="term-bar">
           <div style="display:flex;align-items:center;"><span class="t-dots"><i></i><i></i><i></i></span><span class="t-lbl">Friction Log</span></div>
@@ -230,7 +230,7 @@ body{padding:6px 4px 10px}
 
     <!-- STEP 4: 4 Builder Agents in Yellow Hard Hats + MCP Terminal + Parallel Human Consolidation -->
     <div class="station" id="st-3" onclick="jumpTo(3)">
-      <div class="step-pill"><span class="s-num n4">4</span><span class="s-lbl">Agent Health Record tools</span></div>
+      <div class="step-pill"><span class="s-num n4">4</span><span class="s-lbl">Build and implement MCP tools in the EHR &amp; imaging system</span></div>
       <div class="step4-wrap">
         <div class="four-builders" id="fourBuilders" aria-label="Four designer agents in builder hats"></div>
         <div class="build-parallel">
@@ -259,7 +259,7 @@ body{padding:6px 4px 10px}
 
     <!-- STEP 5 -->
     <div class="station" id="st-4" onclick="jumpTo(4)">
-      <div class="step-pill"><span class="s-num n5">5</span><span class="s-lbl">Check if the GUI remains unmodified</span></div>
+      <div class="step-pill"><span class="s-num n5">5</span><span class="s-lbl">Verify that there have been no modifications to the GUI or underlying code</span></div>
       <div class="monitor">
         <div class="bezel">
           <div class="webcam"></div>
@@ -276,7 +276,7 @@ body{padding:6px 4px 10px}
 
     <!-- STEP 6 -->
     <div class="station purple" id="st-5" onclick="jumpTo(5)">
-      <div class="step-pill"><span class="s-num n6">6</span><span class="s-lbl">Re-test new agent</span></div>
+      <div class="step-pill"><span class="s-num n6">6</span><span class="s-lbl">Re-attempt tasks with a new agent</span></div>
       <div class="pair-float">
         <div class="monitor">
           <div class="bezel">
@@ -384,27 +384,27 @@ body{padding:6px 4px 10px}
 const STEPS = [
   {
     id: 'st-0', angle: -152, role: 'role-inspect',
-    html: "<strong>Use the live GUI:</strong> Sign in under the relevant clinical role (physician, radiologist, pathologist, insurance reviewer, or patient) and attempt the practice tasks in GHR while reading the application's source code."
+    html: "<strong>Attempt clinical tasks through GUI EHR &amp; imaging system:</strong> Sign in under the relevant clinical role (physician, radiologist, pathologist, insurance reviewer, or patient) and attempt the practice tasks in GHR while reading the application's source code."
   },
   {
     id: 'st-1', angle: -90, role: 'role-write',
-    html: "<strong>Log experienced and predicted friction:</strong> During the task, record both experienced friction (structural problems and usability difficulties encountered in the GUI that hindered task completion) and predicted friction (bottlenecks agents anticipated for similar tasks and future agents by inspecting the source code alongside their own GUI experience)."
+    html: "<strong>Log both experienced and predicted friction:</strong> During the task, record both experienced friction (structural problems and usability difficulties encountered in the GUI that hindered task completion) and predicted friction (bottlenecks agents anticipated for similar tasks and future agents by inspecting the source code alongside their own GUI experience)."
   },
   {
     id: 'st-2', angle: -28, role: 'role-architect',
-    html: "<strong>Design candidate MCP tools:</strong> Based on these friction records, propose and design MCP tools mapped to each logged friction and note any clinical safety constraints."
+    html: "<strong>Design MCP tools:</strong> Based on these friction records, propose and design MCP tools mapped to each logged friction and note any clinical safety constraints."
   },
   {
     id: 'st-3', angle: 28, role: 'role-build',
-    html: "<strong>Build MCP tools:</strong> Four designer agents implement live HTTP MCP tools routed through GHR's audited FHIR, DICOMweb, and payer APIs (preserving role-based access, consent, and audit logs), while humans audit and consolidate the 146 candidates into 78 Agent Health Record tools."
+    html: "<strong>Build and implement MCP tools in the EHR &amp; imaging system:</strong> Four designer agents implement live HTTP MCP tools routed through GHR's audited FHIR, DICOMweb, and payer APIs (preserving role-based access, consent, and audit logs), while humans audit and consolidate the 146 candidates into 78 Agent Health Record tools."
   },
   {
     id: 'st-4', angle: 90, role: 'role-inspect',
-    html: "<strong>Verify the GUI was unmodified:</strong> Confirm that zero GHR frontend files or baseline server routes were modified."
+    html: "<strong>Verify that there have been no modifications to the GUI or underlying code:</strong> Confirm that zero GHR frontend files or baseline server routes were modified."
   },
   {
     id: 'st-5', angle: 152, role: 'role-rocket',
-    html: "<strong>Re-test with a new agent:</strong> Re-run the practice tasks with a new agent that has no memory or experience of the discovery session and receives only the final task score to confirm that the new MCP tools resolve the friction."
+    html: "<strong>Re-attempt tasks with a new agent:</strong> Re-run the practice tasks with a new agent that has no memory or experience of the discovery session and receives only the final task score to confirm that the new MCP tools resolve the friction."
   }
 ];
 
